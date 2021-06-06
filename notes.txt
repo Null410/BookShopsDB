@@ -1,0 +1,14 @@
+DOMAINS:
++year
++phone_number
+
+TBI:
+authors: 
+ death ISNULL OR death > birthday
+books: 
+ authors[] is exist
+publish_books:
+ year_publish >= publish.year_open
+shop_books:
+ year_come >= MAX(publish_books.year_publish, shops.year_open)
+ 
