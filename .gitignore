@@ -1,9 +1,10 @@
-BookShops/bin
-BookShops/obj
-BookShops/Properties
-BookShops/*.vs
+**/bin
+**/obj
+**/Properties
+**/packages
+**/*.vs
 ~$*.doc*
 *.tmp
 *.suo
 *.sln
-App.config
+*.config
