@@ -12,3 +12,11 @@ publish_books:
 shop_books:
  year_come >= MAX(publish_books.year_publish, shops.year_open)
  
+TBD
+?publishes
++books
++authors
++publish_books
+
+
+(все книги, WHERE автор присутствует)  JOIN на издательства книг) и join на продажу

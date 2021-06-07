@@ -1,4 +1,3 @@
-/*
 --DOMAINS
 
 CREATE DOMAIN year AS smallint
@@ -23,7 +22,7 @@ CREATE TABLE cities (
 	id integer PRIMARY KEY,
 	city TEXT NOT NULL,
 	country_id integer NOT NULL,
-	FOREIGN KEY (country_id) REFERENCES countries (id),
+	FOREIGN KEY (country_id) REFERENCES countries (id) ON DELETE CASCADE,
 	UNIQUE(city, country_id)
 );
 
@@ -31,7 +30,7 @@ CREATE TABLE districts (
 	id integer PRIMARY KEY,
 	district TEXT NOT NULL,
 	city_id integer NOT NULL,
-	FOREIGN KEY (city_id) REFERENCES cities (id),
+	FOREIGN KEY (city_id) REFERENCES cities (id) ON DELETE CASCADE,
 	UNIQUE(district, city_id)
 );
 
@@ -53,8 +52,8 @@ CREATE TABLE shops (
 	district_id integer NOT NULL,
 	type_id integer NOT NULL,
 	year_open year NOT NULL,
-	FOREIGN KEY (district_id) REFERENCES districts (id),
-	FOREIGN KEY (type_id) REFERENCES types (id)
+	FOREIGN KEY (district_id) REFERENCES districts (id) ON DELETE CASCADE,
+	FOREIGN KEY (type_id) REFERENCES types (id) ON DELETE CASCADE
 );
 
 CREATE TABLE publishes (
@@ -63,7 +62,7 @@ CREATE TABLE publishes (
 	city_id integer NOT NULL,
 	year_open year NOT NULL,
 	phone phone_number NOT NULL,
-	FOREIGN KEY (city_id) REFERENCES cities (id)
+	FOREIGN KEY (city_id) REFERENCES cities (id) ON DELETE CASCADE
 );
 
 CREATE TABLE authors (
@@ -74,7 +73,7 @@ CREATE TABLE authors (
 	country_id integer NOT NULL,
 	birthday date NOT NULL,
 	death date,
-	FOREIGN KEY (country_id) REFERENCES countries (id)
+	FOREIGN KEY (country_id) REFERENCES countries (id) ON DELETE CASCADE
 );
 
 CREATE TABLE books (
@@ -82,7 +81,7 @@ CREATE TABLE books (
 	name TEXT NOT NULL,
 	language_id integer NOT NULL,
 	authors integer ARRAY,
-	FOREIGN KEY (language_id) REFERENCES languages (id)
+	FOREIGN KEY (language_id) REFERENCES languages (id) ON DELETE CASCADE
 );
 
 CREATE TABLE publish_books (
@@ -90,8 +89,8 @@ CREATE TABLE publish_books (
 	book_id integer NOT NULL,
 	publish_id integer NOT NULL,
 	year_publish year NOT NULL,
-	FOREIGN KEY (book_id) REFERENCES books (id),
-	FOREIGN KEY (publish_id) REFERENCES publishes (id)
+	FOREIGN KEY (book_id) REFERENCES books (id) ON DELETE CASCADE,
+	FOREIGN KEY (publish_id) REFERENCES publishes (id) ON DELETE CASCADE
 );
 
 CREATE TABLE shop_books (
@@ -101,7 +100,6 @@ CREATE TABLE shop_books (
 	price integer NOT NULL CHECK (price > 0),
 	count integer NOT NULL CHECK (count > 0),
 	date_come date NOT NULL,
-	FOREIGN KEY (shop_id) REFERENCES shops (id),
-	FOREIGN KEY (publish_book_id) REFERENCES publish_books (id)
+	FOREIGN KEY (shop_id) REFERENCES shops (id) ON DELETE CASCADE,
+	FOREIGN KEY (publish_book_id) REFERENCES publish_books (id) ON DELETE CASCADE
 );
-*/
