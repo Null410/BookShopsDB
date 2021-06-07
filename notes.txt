@@ -4,19 +4,19 @@ DOMAINS:
 
 TBI:
 authors: 
- death ISNULL OR death > birthday
++ death ISNULL OR death > birthday
 books: 
- authors[] is exist
++ authors[] is exists
 publish_books:
- year_publish >= publish.year_open
++ year_publish >= publish.year_open
 shop_books:
- year_come >= MAX(publish_books.year_publish, shops.year_open)
++ year_come >= MAX(publish_books.year_publish, shops.year_open)
  
 TBD
+наличие книг в продаже:
 ?publishes
 +books
-+authors
++authors удаление книг
 +publish_books
 
 
-(все книги, WHERE автор присутствует)  JOIN на издательства книг) и join на продажу
