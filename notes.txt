@@ -19,4 +19,8 @@ TBD
 +authors удаление книг
 +publish_books
 
+TBU
++books
++2 publish_books
+
 
