@@ -35,3 +35,26 @@ WHEN (OLD.year_publish IS DISTINCT FROM NEW.year_publish OR
 EXECUTE PROCEDURE check_year_publish ();
 */
 
+--shops
+CREATE OR REPLACE FUNCTION before_shops_update () 
+RETURNS trigger AS $$
+DECLARE year_come integer;
+BEGIN
+	year_come = (SELECT date_part('year', MAX(date_come)) 
+				 	FROM shop_books WHERE shop_id = OLD.id);
+	IF year_come IS NOT NULL
+	THEN
+		IF year_come < NEW.year_open
+		THEN
+			RAISE EXCEPTION 'Ошибка. Год открытия магазина не может быть больше
+			года последнего поступления книг в магазин!';
+		END IF;
+	END IF;	
+return NEW;
+END;
+$$ LANGUAGE  plpgsql;
+
+CREATE TRIGGER trigger_shops_update
+BEFORE UPDATE ON shops FOR EACH ROW
+WHEN (OLD.year_open IS DISTINCT FROM NEW.year_open)
+EXECUTE PROCEDURE before_shops_update ();
