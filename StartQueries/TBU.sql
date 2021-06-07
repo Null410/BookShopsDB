@@ -2,7 +2,7 @@
 DROP TRIGGER trigger_publish_books_year_come ON publish_books;
 DROP TRIGGER trigger_publish_books_update_publish ON publish_books;
 DROP TRIGGER trigger_shops_update ON shops;*/
---TRIGGERS BEFORE UPDATE
+/*--TRIGGERS BEFORE UPDATE
 --books
 CREATE TRIGGER trigger_books_update_authors
 BEFORE UPDATE ON books FOR EACH ROW
@@ -84,4 +84,11 @@ CREATE TRIGGER trigger_publishes_update
 BEFORE UPDATE ON publishes FOR EACH ROW
 WHEN (OLD.year_open IS DISTINCT FROM NEW.year_open)
 EXECUTE PROCEDURE before_publishes_update ();
+
+--shop_books
+CREATE TRIGGER trigger_shop_books_update
+BEFORE UPDATE ON shop_books FOR EACH ROW
+WHEN (OLD.date_come IS DISTINCT FROM NEW.date_come OR
+	 OLD.publish_book_id IS DISTINCT FROM NEW.publish_book_id)
+EXECUTE PROCEDURE check_year_come ();*/
 

@@ -24,6 +24,7 @@ TBU
 +2 publish_books
 +shops
 +publishes
-shop_books
++shop_books
+authors
 
 
