@@ -2,7 +2,7 @@
 DROP TRIGGER trigger_publish_books_year_come ON publish_books;
 DROP TRIGGER trigger_publish_books_update_publish ON publish_books;
 DROP TRIGGER trigger_shops_update ON shops;*/
-/*--TRIGGERS BEFORE UPDATE
+--TRIGGERS BEFORE UPDATE
 --books
 CREATE TRIGGER trigger_books_update_authors
 BEFORE UPDATE ON books FOR EACH ROW
@@ -90,5 +90,11 @@ CREATE TRIGGER trigger_shop_books_update
 BEFORE UPDATE ON shop_books FOR EACH ROW
 WHEN (OLD.date_come IS DISTINCT FROM NEW.date_come OR
 	 OLD.publish_book_id IS DISTINCT FROM NEW.publish_book_id)
-EXECUTE PROCEDURE check_year_come ();*/
+EXECUTE PROCEDURE check_year_come ();
 
+--authors
+CREATE TRIGGER trigger_authors_update
+BEFORE UPDATE ON authors FOR EACH ROW
+WHEN (OLD.birthday IS DISTINCT FROM NEW.birthday OR
+	 OLD.death IS DISTINCT FROM NEW.death)
+EXECUTE PROCEDURE check_author_death ();
