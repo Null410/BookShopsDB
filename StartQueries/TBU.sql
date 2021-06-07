@@ -1,4 +1,8 @@
-/*--TRIGGERS BEFORE UPDATE
+/*DROP TRIGGER trigger_books_update_authors ON books;
+DROP TRIGGER trigger_publish_books_year_come ON publish_books;
+DROP TRIGGER trigger_publish_books_update_publish ON publish_books;
+DROP TRIGGER trigger_shops_update ON shops;*/
+--TRIGGERS BEFORE UPDATE
 --books
 CREATE TRIGGER trigger_books_update_authors
 BEFORE UPDATE ON books FOR EACH ROW
@@ -10,7 +14,7 @@ CREATE OR REPLACE FUNCTION check_publish_books_year_come ()
 RETURNS trigger AS $$
 DECLARE year_come integer;
 BEGIN
-	year_come = (SELECT date_part('year', MAX(date_come)) 
+	year_come = (SELECT date_part('year', MIN(date_come)) 
 				 	FROM shop_books WHERE publish_book_id = OLD.id);
 	IF year_come IS NOT NULL
 	THEN
@@ -33,21 +37,20 @@ BEFORE UPDATE ON publish_books FOR EACH ROW
 WHEN (OLD.year_publish IS DISTINCT FROM NEW.year_publish OR
 	 	OLD.publish_id IS DISTINCT FROM NEW.publish_id)
 EXECUTE PROCEDURE check_year_publish ();
-*/
 
 --shops
 CREATE OR REPLACE FUNCTION before_shops_update () 
 RETURNS trigger AS $$
 DECLARE year_come integer;
 BEGIN
-	year_come = (SELECT date_part('year', MAX(date_come)) 
+	year_come = (SELECT date_part('year', MIN(date_come)) 
 				 	FROM shop_books WHERE shop_id = OLD.id);
 	IF year_come IS NOT NULL
 	THEN
 		IF year_come < NEW.year_open
 		THEN
 			RAISE EXCEPTION 'Ошибка. Год открытия магазина не может быть больше
-			года последнего поступления книг в магазин!';
+			года первого поступления книг в магазин!';
 		END IF;
 	END IF;	
 return NEW;
@@ -58,3 +61,27 @@ CREATE TRIGGER trigger_shops_update
 BEFORE UPDATE ON shops FOR EACH ROW
 WHEN (OLD.year_open IS DISTINCT FROM NEW.year_open)
 EXECUTE PROCEDURE before_shops_update ();
+
+--publishes
+CREATE OR REPLACE FUNCTION before_publishes_update () 
+RETURNS trigger AS $$
+DECLARE year_publish integer;
+BEGIN
+	year_publish = (SELECT MIN(year_publish) FROM publish_books WHERE publish_id = OLD.id);
+	IF year_publish IS NOT NULL
+	THEN
+		IF year_publish < NEW.year_open
+		THEN
+			RAISE EXCEPTION 'Ошибка. Год открытия издательства не может быть больше
+			года первой опубликованной им книги!';
+		END IF;
+	END IF;	
+return NEW;
+END;
+$$ LANGUAGE  plpgsql;
+
+CREATE TRIGGER trigger_publishes_update
+BEFORE UPDATE ON publishes FOR EACH ROW
+WHEN (OLD.year_open IS DISTINCT FROM NEW.year_open)
+EXECUTE PROCEDURE before_publishes_update ();
+

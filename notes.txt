@@ -23,7 +23,7 @@ TBU
 +books
 +2 publish_books
 +shops
-publish
++publishes
 shop_books
 
 
