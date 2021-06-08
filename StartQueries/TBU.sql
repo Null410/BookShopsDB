@@ -98,3 +98,26 @@ BEFORE UPDATE ON authors FOR EACH ROW
 WHEN (OLD.birthday IS DISTINCT FROM NEW.birthday OR
 	 OLD.death IS DISTINCT FROM NEW.death)
 EXECUTE PROCEDURE check_author_death ();
+
+CREATE OR REPLACE FUNCTION before_authors_update_birthday () 
+RETURNS trigger AS $$
+DECLARE year_publish_ integer;
+BEGIN
+	year_publish_ := (SELECT MIN(pb.year_publish) 
+					   FROM (SELECT * FROM books WHERE OLD.id = any(authors)) b 
+						 JOIN publish_books pb ON pb.book_id = b.id);
+	IF year_publish_ IS NOT NULL
+	THEN
+		IF date_part('year', NEW.birthday) > year_publish_
+		THEN
+			RAISE EXCEPTION 'Ошибка! Год рождения автора не может быть больше года первой публикации';
+		END IF;
+	END IF;	
+return NEW;
+END;
+$$ LANGUAGE  plpgsql;
+
+CREATE TRIGGER trigger_authors_update_birthday
+BEFORE UPDATE ON authors FOR EACH ROW
+WHEN (OLD.birthday IS DISTINCT FROM NEW.birthday)
+EXECUTE PROCEDURE before_authors_update_birthday ();
