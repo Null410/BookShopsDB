@@ -24,7 +24,7 @@ namespace Generation
             {
                 conn.Open();
                 
-                /*fill_types();           //types
+                fill_types();           //types
                 fill_languages();       //languages
                 fill_countries();       //countries
                 fill_cities();          //cities
@@ -32,10 +32,10 @@ namespace Generation
 
                 fill_table("authors", Author.parameters, get_authors());  
                 fill_table("books", Book.parameters, get_books());
-                fill_table("publishes", Publish.parameters, get_publishes());*/
+                fill_table("publishes", Publish.parameters, get_publishes());
                 fill_table("publish_books", Publish_Book.parameters, get_publish_books());
-                /*fill_table("shops", Shop.parameters, get_shops());
-                fill_table("shop_books", Shop_Book.parameters, get_shop_books());*/
+                fill_table("shops", Shop.parameters, get_shops());
+                fill_table("shop_books", Shop_Book.parameters, get_shop_books());
 
                 conn.Close();
             }
