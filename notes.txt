@@ -21,7 +21,7 @@ TBD
 
 TBU
 +books
-+2 publish_books
++3 publish_books
 +shops
 +publishes
 +shop_books

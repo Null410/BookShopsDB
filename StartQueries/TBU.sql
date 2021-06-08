@@ -38,6 +38,31 @@ WHEN (OLD.year_publish IS DISTINCT FROM NEW.year_publish OR
 	 	OLD.publish_id IS DISTINCT FROM NEW.publish_id)
 EXECUTE PROCEDURE check_year_publish ();
 
+CREATE OR REPLACE FUNCTION before_publish_books_update_authors () 
+RETURNS trigger AS $$
+DECLARE year_birthday_ integer;
+BEGIN
+	year_birthday_ := (SELECT MIN(date_part('year', a.birthday)) FROM books b
+						JOIN authors a ON a.id = any(b.authors)
+						WHERE b.id = NEW.book_id);
+	IF year_birthday_ IS NOT NULL
+	THEN
+		IF year_birthday_ > year_publish_
+		THEN
+			RAISE EXCEPTION 'Ошибка! Год публикации не может быть меньше 
+			года рождения хотя бы одного из авторов ';
+		END IF;
+	END IF;	
+return NEW;
+END;
+$$ LANGUAGE  plpgsql;
+
+CREATE TRIGGER trigger_publish_books_update_authors
+BEFORE UPDATE ON publish_books FOR EACH ROW
+WHEN (OLD.year_publish IS DISTINCT FROM NEW.year_publish
+		OR OLD.book_id IS DISTINCT FROM NEW.book_id)
+EXECUTE PROCEDURE before_publish_books_update_authors ();
+
 --shops
 CREATE OR REPLACE FUNCTION before_shops_update () 
 RETURNS trigger AS $$
