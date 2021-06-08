@@ -264,6 +264,47 @@ namespace Generation
             return publishes;
         }
 
+        static List<string> get_publish_books()
+        {
+            List<int> books = get_records_id("books", 1000);
+            List<int> publishes = get_records_id("publishes", 100);
+            var publish_books = new List<string>();
+            int numbers = 10000;
+            for (int i = 0; i < numbers; i++)
+            {
+                var rand = new Random();
+                var publish_book = new Publish_Book
+                {
+                    book_id = books.ElementAt(rand.Next(0, books.Count - 1)),
+                    publish_id = publishes.ElementAt(rand.Next(0, publishes.Count - 1)),
+                    year_publish = rand.Next(2000, 2010)
+                };
+                publish_books.Add(publish_book.to_string());
+            }
+            return publish_books;
+        }
+
+        static List<string> get_shop_books()
+        {
+            List<int> publish_books = get_records_id("publish_books", 1000);
+            List<int> shops = get_records_id("shops", 100);
+            var shop_books = new List<string>();
+            int numbers = 10000;
+            for (int i = 0; i < numbers; i++)
+            {
+                var rand = new Random();
+                var shop_book = new Shop_Book
+                {
+                    shop_id = shops.ElementAt(rand.Next(0, shops.Count - 1)),
+                    publish_book_id = publish_books.ElementAt(rand.Next(0, publish_books.Count - 1)),
+                    price = rand.Next(50, 1000),
+                    count = rand.Next(10, 5000),
+                    date_come = rand.Next(2011, 2020) + "-0" + rand.Next(1, 9) + "-" + rand.Next(10, 28)
+                };
+                shop_books.Add(shop_book.to_string());
+            }
+            return shop_books;
+        }
     }
 
     struct Author
