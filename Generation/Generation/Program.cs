@@ -23,6 +23,19 @@ namespace Generation
             try
             {
                 conn.Open();
+                
+                /*fill_types();           //types
+                fill_languages();       //languages
+                fill_countries();       //countries
+                fill_cities();          //cities
+                fill_districts();       //districts
+
+                fill_table("authors", Author.parameters, get_authors());  
+                fill_table("books", Book.parameters, get_books());
+                fill_table("publishes", Publish.parameters, get_publishes());*/
+                fill_table("publish_books", Publish_Book.parameters, get_publish_books());
+                /*fill_table("shops", Shop.parameters, get_shops());
+                fill_table("shop_books", Shop_Book.parameters, get_shop_books());*/
 
                 conn.Close();
             }
@@ -117,6 +130,7 @@ namespace Generation
                 Console.WriteLine("Город 'Донецк' не найден");
                 return;
             }
+            rdr.Close();
 
             foreach (var district in districts)
             {
@@ -159,6 +173,7 @@ namespace Generation
             {
                 records_id.Add(rdr.GetInt32(0));
             }
+            rdr.Close();
             return records_id;
         }
         static List<string> get_authors()
@@ -212,8 +227,9 @@ namespace Generation
                 Random rand = new Random();
                 var book = new Book
                 {
-                    title = "Книга" + i,
-                    language_id = languages_id.ElementAt(rand.Next(0, languages_id.Count - 1))
+                    title = "Книга" + (i + 1),
+                    language_id = languages_id.ElementAt(rand.Next(0, languages_id.Count - 1)),
+                    authors = new List<int>()
                 };
 
                 for (int j = 0; j < rand.Next(1, 3); j++)
@@ -318,7 +334,7 @@ namespace Generation
         public string death;
         public string to_string()
         {
-            return $"'{name}', '{surname}', '{patronage}', {country_id}, {birthday}, {death}";
+            return $"'{name}', '{surname}', '{patronage}', {country_id}, '{birthday}', '{death}'";
         }
     }
     struct Publish
@@ -378,7 +394,7 @@ namespace Generation
         public string date_come;
         public string to_string()
         {
-            return $"{shop_id}, {publish_book_id}, {price}, {count}, {date_come}";
+            return $"{shop_id}, {publish_book_id}, {price}, {count}, '{date_come}'";
         }
     }
     struct Publish_Book

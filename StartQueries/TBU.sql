@@ -12,13 +12,13 @@ EXECUTE PROCEDURE check_author_exists ();
 --publish_books
 CREATE OR REPLACE FUNCTION check_publish_books_year_come () 
 RETURNS trigger AS $$
-DECLARE year_come integer;
+DECLARE year_come_ integer;
 BEGIN
-	year_come = (SELECT date_part('year', MIN(date_come)) 
+	year_come_ := (SELECT date_part('year', MIN(date_come)) 
 				 	FROM shop_books WHERE publish_book_id = OLD.id);
-	IF year_come IS NOT NULL
+	IF year_come_ IS NOT NULL
 	THEN
-		IF year_come < NEW.year_publish
+		IF year_come_ < NEW.year_publish
 		THEN
 			RAISE EXCEPTION 'Ошибка. Год публикации книги не может быть больше года поступления в магазин!';
 		END IF;
@@ -41,13 +41,13 @@ EXECUTE PROCEDURE check_year_publish ();
 --shops
 CREATE OR REPLACE FUNCTION before_shops_update () 
 RETURNS trigger AS $$
-DECLARE year_come integer;
+DECLARE year_come_ integer;
 BEGIN
-	year_come = (SELECT date_part('year', MIN(date_come)) 
+	year_come_ := (SELECT date_part('year', MIN(date_come)) 
 				 	FROM shop_books WHERE shop_id = OLD.id);
-	IF year_come IS NOT NULL
+	IF year_come_ IS NOT NULL
 	THEN
-		IF year_come < NEW.year_open
+		IF year_come_ < NEW.year_open
 		THEN
 			RAISE EXCEPTION 'Ошибка. Год открытия магазина не может быть больше
 			года первого поступления книг в магазин!';
@@ -65,12 +65,12 @@ EXECUTE PROCEDURE before_shops_update ();
 --publishes
 CREATE OR REPLACE FUNCTION before_publishes_update () 
 RETURNS trigger AS $$
-DECLARE year_publish integer;
+DECLARE year_publish_ integer;
 BEGIN
-	year_publish = (SELECT MIN(year_publish) FROM publish_books WHERE publish_id = OLD.id);
-	IF year_publish IS NOT NULL
+	year_publish_ := (SELECT MIN(year_publish) FROM publish_books WHERE publish_id = OLD.id);
+	IF year_publish_ IS NOT NULL
 	THEN
-		IF year_publish < NEW.year_open
+		IF year_publish_ < NEW.year_open
 		THEN
 			RAISE EXCEPTION 'Ошибка. Год открытия издательства не может быть больше
 			года первой опубликованной им книги!';
