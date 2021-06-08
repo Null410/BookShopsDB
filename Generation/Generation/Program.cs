@@ -15,6 +15,7 @@ namespace Generation
 
         static void Main(string[] args)
         {
+            
             Console.Write("Password: ");
             conn_param = $"Server=127.0.0.1;Port={port};" +
                 $"User Id=postgres;Password={Console.ReadLine()};Database=book_shops;";
@@ -23,7 +24,7 @@ namespace Generation
             try
             {
                 conn.Open();
-                
+
                 fill_types();           //types
                 fill_languages();       //languages
                 fill_countries();       //countries
@@ -67,90 +68,135 @@ namespace Generation
         }
         static void fill_languages()
         {
-            var languages = new List<string> { "русский", "английский", "украинский", "польский","македонский",
-                "словацкий", "чешский", "белорусский", "испанский", "китайский"}; //10 
-            Console.WriteLine("\n---languages---");
-            foreach (var language in languages)
+            try
             {
-                var sql = $"INSERT INTO languages (language) VALUES('{language}');";
-                var cmd = new NpgsqlCommand(sql, conn);
-                cmd.ExecuteNonQuery();
-                Console.WriteLine($"+ {language}");
+                var languages = new List<string> { "русский", "английский", "украинский", "польский","македонский",
+                "словацкий", "чешский", "белорусский", "испанский", "китайский"}; //10 
+                Console.WriteLine("\n---languages---");
+                foreach (var language in languages)
+                {
+                    var sql = $"INSERT INTO languages (language) VALUES('{language}');";
+                    var cmd = new NpgsqlCommand(sql, conn);
+                    cmd.ExecuteNonQuery();
+                    Console.WriteLine($"+ {language}");
+                }
+            }
+            catch (Exception e)
+            {
+                Console.WriteLine(e.Message);
+                Console.ReadKey();
+                return;
             }
 
         }
         static void fill_countries()
         {
-            var countries = new List<string> { "Россия", "Беларусь", "Польша", "ДНР", "Украина",
-                "Чехия", "Швеция", "Испания", "Италия", "Китай"};//10
-            Console.WriteLine("\n---countries---");
-            foreach (var country in countries)
+            try 
+            { 
+                var countries = new List<string> { "Россия", "Беларусь", "Польша", "ДНР", "Украина",
+                    "Чехия", "Швеция", "Испания", "Италия", "Китай"};//10
+                Console.WriteLine("\n---countries---");
+                foreach (var country in countries)
+                {
+                    var sql = $"INSERT INTO countries (country) VALUES('{country}');";
+                    var cmd = new NpgsqlCommand(sql, conn);
+                    cmd.ExecuteNonQuery();
+                    Console.WriteLine($"+ {country}");
+                }
+            }
+            catch (Exception e)
             {
-                var sql = $"INSERT INTO countries (country) VALUES('{country}');";
-                var cmd = new NpgsqlCommand(sql, conn);
-                cmd.ExecuteNonQuery();
-                Console.WriteLine($"+ {country}");
+                Console.WriteLine(e.Message);
+                Console.ReadKey();
+                return;
             }
         }
         static void fill_cities()
         {
-            var cities = new List<string> { "Донецк", "Енакиево", "Шахтерск",
-                    "Харцызск", "Макеевка", };//5
-            var countries_id = get_records_id("countries", 2);
+            try
+            { 
+                var cities = new List<string> { "Донецк", "Енакиево", "Шахтерск",
+                        "Харцызск", "Макеевка", };//5
+                var countries_id = get_records_id("countries", 2);
 
-            Console.WriteLine("\n---cities---");
-            foreach (var country_id in countries_id)
-            {
-                foreach (var city in cities)
+                Console.WriteLine("\n---cities---");
+                foreach (var country_id in countries_id)
                 {
-                    var sql = $"INSERT INTO cities (city, country_id) VALUES('{city}', {country_id});";
-                    var cmd = new NpgsqlCommand(sql, conn);
-                    cmd.ExecuteNonQuery();
-                    Console.WriteLine($"+ {city}, {country_id}");
+                    foreach (var city in cities)
+                    {
+                        var sql = $"INSERT INTO cities (city, country_id) VALUES('{city}', {country_id});";
+                        var cmd = new NpgsqlCommand(sql, conn);
+                        cmd.ExecuteNonQuery();
+                        Console.WriteLine($"+ {city}, {country_id}");
+                    }
                 }
+            }
+            catch (Exception e)
+            {
+                Console.WriteLine(e.Message);
+                Console.ReadKey();
+                return;
             }
         }
         static void fill_districts()
         {
-            Console.WriteLine("\n---districts---");
-            var districts = new List<string>{ "Петровский", "Пролетарский", "Буденновский", "Киевский",
-                "Кировский", "Ворошиловский", "Ленинский", "Калининский", "Куйбышевский", "Цветочный"}; //10
+            try 
+            { 
+                Console.WriteLine("\n---districts---");
+                var districts = new List<string>{ "Петровский", "Пролетарский", "Буденновский", "Киевский",
+                    "Кировский", "Ворошиловский", "Ленинский", "Калининский", "Куйбышевский", "Цветочный"}; //10
 
-            var sql = $"SELECT id FROM cities WHERE city='Донецк';";
+                var sql = $"SELECT id FROM cities WHERE city='Донецк';";
 
-            var cmd = new NpgsqlCommand(sql, conn);
-            NpgsqlDataReader rdr = cmd.ExecuteReader();
-            int city_id;
-            if (rdr.Read())
-            {
-                city_id = rdr.GetInt32(0);
+                var cmd = new NpgsqlCommand(sql, conn);
+                NpgsqlDataReader rdr = cmd.ExecuteReader();
+                int city_id;
+                if (rdr.Read())
+                {
+                    city_id = rdr.GetInt32(0);
+                }
+                else
+                {
+                    Console.WriteLine("Город 'Донецк' не найден");
+                    return;
+                }
+                rdr.Close();
+
+                foreach (var district in districts)
+                {
+                    sql = $"INSERT INTO districts (district, city_id) VALUES('{district}', {city_id});";
+                    cmd = new NpgsqlCommand(sql, conn);
+                    cmd.ExecuteNonQuery();
+                    Console.WriteLine($"+ {district}, {city_id}");
+                }
             }
-            else
+            catch (Exception e)
             {
-                Console.WriteLine("Город 'Донецк' не найден");
+                Console.WriteLine(e.Message);
+                Console.ReadKey();
                 return;
-            }
-            rdr.Close();
-
-            foreach (var district in districts)
-            {
-                sql = $"INSERT INTO districts (district, city_id) VALUES('{district}', {city_id});";
-                cmd = new NpgsqlCommand(sql, conn);
-                cmd.ExecuteNonQuery();
-                Console.WriteLine($"+ {district}, {city_id}");
             }
         }
         static void fill_types()
         {
-            var types = new List<string> { "государственный", "частный", "ОАО", "ЗАО",
-                "ООО", "СПД", "ЧП", "ИП", "АО", "ПАО" };//10
-            Console.WriteLine("\n---types---");
-            foreach (var type in types)
+            try
             {
-                var sql = $"INSERT INTO types (type) VALUES('{type}');";
-                var cmd = new NpgsqlCommand(sql, conn);
-                cmd.ExecuteNonQuery();
-                Console.WriteLine($"+ {type}");
+                var types = new List<string> { "государственный", "частный", "ОАО", "ЗАО",
+                    "ООО", "СПД", "ЧП", "ИП", "АО", "ПАО" };//10
+                Console.WriteLine("\n---types---");
+                foreach (var type in types)
+                {
+                    var sql = $"INSERT INTO types (type) VALUES('{type}');";
+                    var cmd = new NpgsqlCommand(sql, conn);
+                    cmd.ExecuteNonQuery();
+                    Console.WriteLine($"+ {type}");
+                }
+            }
+            catch (Exception e)
+            {
+                Console.WriteLine(e.Message);
+                Console.ReadKey();
+                return;
             }
         }
         
@@ -190,6 +236,8 @@ namespace Generation
             "Алексеевич", "Петрович", "Валентинович", "Дмитриевич", "Даниилович", "Юрьевич", "Евгеньевич" };//10
 
             var authors = new List<string>();
+            var rand = new Random();
+
             foreach (var surname in surnames)
             {
                 foreach (var name in names)
@@ -198,7 +246,6 @@ namespace Generation
                     {
                         foreach (var country_id in countries_id)
                         {
-                            var rand = new Random();
                             var author = new Author //1910 - 1935
                             {
                                 name = name,
@@ -222,9 +269,9 @@ namespace Generation
 
             var books = new List<string>();
             int numbers = 10000;
+            Random rand = new Random();
             for (int i = 0; i < numbers; i++)
             {
-                Random rand = new Random();
                 var book = new Book
                 {
                     title = "Книга" + (i + 1),
@@ -232,7 +279,7 @@ namespace Generation
                     authors = new List<int>()
                 };
 
-                for (int j = 0; j < rand.Next(1, 3); j++)
+                for (int j = 0; j < rand.Next(1, 5); j++)
                 {
                     book.authors.Add(authors_id.ElementAt(rand.Next(0, authors_id.Count - 1)));
                 }
@@ -246,9 +293,9 @@ namespace Generation
             List<int> types = get_records_id("types", 10);
             var shops = new List<string>();
             int numbers = 10000;
+            var rand = new Random();
             for (int i = 0; i < numbers; i++)
             {
-                var rand = new Random();
                 var shop = new Shop
                 {
                     number_shop = "Магазин" + (i + 1),
@@ -265,9 +312,9 @@ namespace Generation
             List<int> cities = get_records_id("cities", 10);
             var publishes = new List<string>();
             int numbers = 10000;
+            var rand = new Random();
             for (int i = 0; i < numbers; i++)
             {
-                var rand = new Random();
                 var publish = new Publish
                 {
                     name = "Издательство" + (i + 1),
@@ -286,9 +333,9 @@ namespace Generation
             List<int> publishes = get_records_id("publishes", 100);
             var publish_books = new List<string>();
             int numbers = 10000;
+            var rand = new Random();
             for (int i = 0; i < numbers; i++)
             {
-                var rand = new Random();
                 var publish_book = new Publish_Book
                 {
                     book_id = books.ElementAt(rand.Next(0, books.Count - 1)),
@@ -306,9 +353,9 @@ namespace Generation
             List<int> shops = get_records_id("shops", 100);
             var shop_books = new List<string>();
             int numbers = 10000;
+            var rand = new Random();
             for (int i = 0; i < numbers; i++)
             {
-                var rand = new Random();
                 var shop_book = new Shop_Book
                 {
                     shop_id = shops.ElementAt(rand.Next(0, shops.Count - 1)),
