@@ -103,3 +103,14 @@ CREATE TABLE shop_books (
 	FOREIGN KEY (shop_id) REFERENCES shops (id) ON DELETE CASCADE,
 	FOREIGN KEY (publish_book_id) REFERENCES publish_books (id) ON DELETE CASCADE
 );
+
+--FOR ROLES
+CREATE TABLE workers (
+	id integer PRIMARY KEY,
+	login TEXT UNIQUE NOT NULL,
+	password TEXT NOT NULL,
+	role TEXT NOT NULL,
+	shop_id integer,
+	FOREIGN KEY (shop_id) REFERENCES shops (id) ON DELETE CASCADE
+);
+

@@ -19,7 +19,8 @@ namespace TablesSequence
             "authors",
             "books",
             "publish_books",
-            "shop_books"
+            "shop_books",
+            "workers"
         };
         static void Main(string[] args)
         {
