@@ -25,7 +25,9 @@ BEGIN
 	END IF;	
 return NEW;
 END;
-$$ LANGUAGE  plpgsql;
+$$ LANGUAGE  plpgsql
+SECURITY DEFINER
+SET search_path = public, pg_temp;
 
 CREATE TRIGGER trigger_publish_books_year_come
 BEFORE UPDATE ON publish_books FOR EACH ROW
@@ -80,7 +82,9 @@ BEGIN
 	END IF;	
 return NEW;
 END;
-$$ LANGUAGE  plpgsql;
+$$ LANGUAGE  plpgsql
+SECURITY DEFINER
+SET search_path = public, pg_temp;
 
 CREATE TRIGGER trigger_shops_update
 BEFORE UPDATE ON shops FOR EACH ROW

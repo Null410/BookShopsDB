@@ -294,7 +294,7 @@ namespace Generation
             List<int> districts = get_records_id("districts", 10);
             List<int> types = get_records_id("types", 10);
             var shops = new List<string>();
-            int numbers = 10000;
+            int numbers = 100;
             var rand = new Random();
             for (int i = 0; i < numbers; i++)
             {

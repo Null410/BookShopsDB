@@ -9,7 +9,9 @@ BEGIN
 	END IF;
 return OLD;
 END;
-$$ LANGUAGE  plpgsql;
+$$ LANGUAGE  plpgsql
+SECURITY DEFINER
+SET search_path = public, pg_temp;
 
 CREATE TRIGGER trigger_publish_books_delete
 BEFORE DELETE ON publish_books FOR EACH ROW
@@ -28,7 +30,9 @@ BEGIN
 	DELETE FROM books WHERE OLD.id = any(authors);
 return OLD;
 END;
-$$ LANGUAGE  plpgsql;
+$$ LANGUAGE  plpgsql
+SECURITY DEFINER
+SET search_path = public, pg_temp;
 
 CREATE TRIGGER trigger_authors_delete
 BEFORE DELETE ON authors FOR EACH ROW
@@ -46,7 +50,9 @@ BEGIN
 	END IF;
 return OLD;
 END;
-$$ LANGUAGE  plpgsql;
+$$ LANGUAGE  plpgsql
+SECURITY DEFINER
+SET search_path = public, pg_temp;
 
 CREATE TRIGGER trigger_books_delete
 BEFORE DELETE ON books FOR EACH ROW
