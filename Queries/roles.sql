@@ -21,9 +21,14 @@ GRANT INSERT, UPDATE, DELETE ON publish_books TO librarian;
 GRANT USAGE ON SEQUENCE serial_publish_books TO librarian;
 
 ALTER TABLE shop_books ENABLE ROW LEVEL SECURITY;
-CREATE POLICY shop_books_policy ON shop_books
+CREATE POLICY shop_books_seller_policy ON shop_books
 FOR ALL
-TO PUBLIC
+TO seller
+USING (shop_id = (SELECT shop_id FROM workers WHERE login = current_user));
+
+CREATE POLICY shop_books_librarian_policy ON shop_books
+FOR SELECT
+TO librarian
 USING (shop_id = (SELECT shop_id FROM workers WHERE login = current_user));
 
 /*CREATE USER seller1 PASSWORD 'seller1' CONNECTION LIMIT 1;
