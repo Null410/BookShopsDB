@@ -15,10 +15,12 @@ namespace Generation
 
         static void Main(string[] args)
         {
-            
+
+            Console.Write("Database: ");
+            string database = Console.ReadLine();
             Console.Write("Password: ");
             conn_param = $"Server=127.0.0.1;Port={port};" +
-                $"User Id=postgres;Password={Console.ReadLine()};Database=book_shops;";
+                $"User Id=postgres;Password={Console.ReadLine()};Database={database};";
             Console.Clear();
             conn = new NpgsqlConnection(conn_param);
             try
