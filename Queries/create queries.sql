@@ -105,12 +105,17 @@ CREATE TABLE shop_books (
 );
 
 --FOR ROLES
+CREATE TABLE roles (
+	id integer PRIMARY KEY,
+	role TEXT UNIQUE NOT NULL
+);
+
 CREATE TABLE workers (
 	id integer PRIMARY KEY,
 	login TEXT UNIQUE NOT NULL,
 	password TEXT NOT NULL,
-	role TEXT NOT NULL,
+	role_id integer NOT NULL,
 	shop_id integer,
+	FOREIGN KEY (role_id) REFERENCES roles (id) ON DELETE CASCADE,
 	FOREIGN KEY (shop_id) REFERENCES shops (id) ON DELETE CASCADE
 );
-

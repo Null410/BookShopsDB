@@ -11,8 +11,6 @@ publish_books:
 + year_publish >= publish.year_open
 shop_books:
 + year_come >= MAX(publish_books.year_publish, shops.year_open)
-workers:
- add role
  
 TBD
 наличие книг в продаже:
@@ -20,8 +18,6 @@ TBD
 +books
 +authors удаление книг
 +publish_books
-workers:
- drop role
 
 TBU
 +books
@@ -30,8 +26,8 @@ TBU
 +publishes
 +shop_books
 +2 authors
-workers:
- update role
+
++TB workers
 
 «апросы:
 * симметричное внутреннее соединение с условием 

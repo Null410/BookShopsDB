@@ -3,7 +3,7 @@
 CREATE OR REPLACE FUNCTION before_publish_books_delete () 
 RETURNS trigger AS $$
 BEGIN
-	IF EXISTS (SELECT id FROM shop_books WHERE publish_book_id = OLD.id LIMIT 1)
+	IF EXISTS (SELECT FROM shop_books WHERE publish_book_id = OLD.id LIMIT 1)
   	THEN
       RAISE EXCEPTION 'Невозможно удалить изданную книгу, находящуюся в продаже!';
 	END IF;
@@ -21,7 +21,7 @@ EXECUTE PROCEDURE before_publish_books_delete ();
 CREATE OR REPLACE FUNCTION before_authors_delete () 
 RETURNS trigger AS $$
 BEGIN
-	IF EXISTS (SELECT sb.id FROM (SELECT * FROM books WHERE OLD.id = any(authors)) b 
+	IF EXISTS (SELECT FROM (SELECT * FROM books WHERE OLD.id = any(authors)) b 
 		JOIN publish_books pb ON pb.book_id = b.id
 		JOIN shop_books sb ON sb.publish_book_id = pb.id LIMIT 1)
   	THEN
@@ -42,7 +42,7 @@ EXECUTE PROCEDURE before_authors_delete ();
 CREATE OR REPLACE FUNCTION before_books_delete () 
 RETURNS trigger AS $$
 BEGIN
-	IF EXISTS (SELECT sb.id FROM publish_books pb
+	IF EXISTS (SELECT FROM publish_books pb
 		JOIN shop_books sb ON sb.publish_book_id = pb.id
  		WHERE pb.book_id = OLD.id LIMIT 1)
   	THEN

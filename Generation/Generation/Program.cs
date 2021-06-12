@@ -32,6 +32,7 @@ namespace Generation
                 fill_countries();       //countries
                 fill_cities();          //cities
                 fill_districts();       //districts
+                fill_roles();
 
                 fill_table("authors", Author.parameters, get_authors());  
                 fill_table("books", Book.parameters, get_books());
@@ -68,6 +69,28 @@ namespace Generation
                 Console.WriteLine($"{++i}/{records.Count}");
             }
         }
+        static void fill_roles()
+        {
+            Console.WriteLine("\n---roles---");
+            var records = new List<string> { "admin", "seller", "librarian" };
+            foreach (var record in records)
+            {
+                try
+                {
+                    var sql = $"INSERT INTO roles (role) VALUES('{record}');";
+                    var cmd = new NpgsqlCommand(sql, conn);
+                    cmd.ExecuteNonQuery();
+                    Console.WriteLine($"+ {record}");
+                }
+                catch (Exception e)
+                {
+                    Console.WriteLine(e.Message);
+                    Console.ReadKey();
+                    continue;
+                }
+            }
+        }
+
         static void fill_languages()
         {
             try
