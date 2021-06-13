@@ -41,6 +41,12 @@ SELECT d.id "Идентификатор", d.district "Район", COUNT(*) "В�
 FROM districts d JOIN shops s ON d.id = s.district_id
 GROUP BY d.id;
 
---запрос на запросе по принципу итогового запроса;
+---запрос на запросе по принципу итогового запроса;
+--всего издательст для каждой книги
+CREATE OR REPLACE VIEW book_publishes_count AS
+SELECT b.id "Идентификатор", b.name "Название книги", COUNT(*) "Всего издательств"
+FROM books b JOIN (SELECT book_id FROM publish_books) pb ON b.id = pb.book_id
+GROUP BY b.id
+ORDER BY b.id;
 --запрос с использованием объединения;
 --запросы с подзапросами (с использованием  in, not in, case, операциями над итоговыми данными)
