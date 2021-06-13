@@ -2,9 +2,9 @@
 --DROP POLICY workers_policy ON workers;
 --ALTER TABLE publish_books DISABLE ROW LEVEL SECURITY;
 
-CREATE USER admin WITH CREATEROLE BYPASSRLS PASSWORD 'admin';
+/*CREATE USER admin WITH CREATEROLE BYPASSRLS PASSWORD 'admin';
 GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO admin;
-GRANT USAGE ON ALL SEQUENCES IN SCHEMA public TO admin;
+GRANT USAGE ON ALL SEQUENCES IN SCHEMA public TO admin;*/
 INSERT INTO workers(login, password, role_id) 
 VALUES ('admin', 'admin', (SELECT id FROM roles WHERE role = 'admin'));
 
