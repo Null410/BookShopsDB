@@ -97,7 +97,7 @@ CREATE TABLE shop_books (
 	id integer PRIMARY KEY,
 	shop_id integer NOT NULL,	
 	publish_book_id integer NOT NULL,
-	price integer NOT NULL CHECK (price > 0),
+	price numeric NOT NULL CHECK (price > 0),
 	count integer NOT NULL CHECK (count > 0),
 	date_come date NOT NULL,
 	FOREIGN KEY (shop_id) REFERENCES shops (id) ON DELETE CASCADE,

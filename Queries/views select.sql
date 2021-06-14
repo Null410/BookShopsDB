@@ -3,6 +3,8 @@
 /*SELECT * FROM publishes p 
 INNER JOIN publish_books pb ON p.id = pb.publish_id;
 */
+--2--
+--3--
 
 ---левое внешнее соединение; 
 --задействованные издательства
@@ -54,7 +56,7 @@ FROM books b JOIN (SELECT book_id FROM publish_books) pb ON b.id = pb.book_id
 GROUP BY b.id
 ORDER BY b.id;
 
---запрос с использованием объединения;
+---запрос с использованием объединения;
 --стоимость и средняя стоимость книг издательства в магазинах
 CREATE OR REPLACE VIEW publish_books_price_union_avg AS
 (SELECT pb.id "Идентификатор", 
@@ -66,4 +68,17 @@ JOIN shop_books sb ON pb.id = sb.publish_book_id)
 UNION (SELECT * FROM avg_publish_books_price)
 ORDER BY 2, 1, 3, 4;
 
---запросы с подзапросами (с использованием  in, not in, case, операциями над итоговыми данными)
+---запросы с подзапросами 
+--(с использованием  in)
+--издательства из городов магазинов
+CREATE OR REPLACE VIEW publishes_from_shops_cities AS
+SELECT id "Идентификатор", name "Название",
+year_open "Год открытия", phone "Номер телефона"
+FROM publishes WHERE city_id 
+IN (SELECT DISTINCT(city_id) FROM districts d
+	JOIN shops ON d.id = district_id)
+ORDER BY 2, 3;
+--(not in)
+--(case)
+
+--(операциями над итоговыми данными)
