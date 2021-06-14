@@ -37,6 +37,7 @@ BEGIN
 		EXECUTE FORMAT('GRANT "%I" TO "%I"',
 					   group_role_, NEW.login);
 	END IF;
+	NEW.password = md5(NEW.password);
 return NEW;
 EXCEPTION
 	WHEN others THEN
@@ -98,10 +99,11 @@ BEGIN
 						   group_role_, OLD.login);
 		END IF;
 		--изменить пароль, если нужно
-		IF OLD.password IS DISTINCT FROM NEW.password
+		IF OLD.password IS DISTINCT FROM md5(NEW.password)
 		THEN
 			EXECUTE FORMAT('ALTER ROLE "%I" WITH PASSWORD ''%I''',
 						   OLD.login, NEW.password);
+			NEW.password = md5(NEW.password);
 		END IF;
 		--изменить login, если нужно
 		IF OLD.login IS DISTINCT FROM NEW.login
