@@ -3,6 +3,7 @@
 /*SELECT * FROM publishes p 
 INNER JOIN publish_books pb ON p.id = pb.publish_id;
 */
+
 ---левое внешнее соединение; 
 --задействованные издательства
 CREATE OR REPLACE VIEW used_publishes AS
@@ -26,13 +27,17 @@ ON  s.district_id = d.id
 ORDER BY  d.district;
 
 ---итоговый запрос без условия; 
---максимальная стоимость книги по магазинам
-CREATE OR REPLACE VIEW max_shop_books_price AS
-SELECT s.id "Идентификатор", s.shop_number "Номер магазина",
-MAX(sb.price) "Максимальная стоимость книги"
-FROM shops s JOIN shop_books sb ON s.id = sb.shop_id
-GROUP BY(s.id)
-ORDER BY s.id;
+--средняя стоимость книг издательства в магазинах 
+--(для работников будут показаны данные только за их магазин)
+CREATE OR REPLACE VIEW avg_publish_books_price AS
+SELECT pb.id "Идентификатор", 
+(SELECT name FROM books WHERE id = pb.book_id) "Название",
+CONCAT((SELECT name FROM publishes WHERE id = publish_id),
+	   ' - ', year_publish, ' г.') "Издание",
+ROUND(AVG(price)::numeric,2) "Средняя стоимость"
+FROM publish_books pb
+JOIN shop_books sb ON pb.id = sb.publish_book_id
+GROUP BY pb.id;
 
 ---итоговый запрос без условия c итоговыми данными вида: «всего», «в том числе»;
 --всего магазинов в каждом районе
@@ -48,5 +53,17 @@ SELECT b.id "Идентификатор", b.name "Название книги", 
 FROM books b JOIN (SELECT book_id FROM publish_books) pb ON b.id = pb.book_id
 GROUP BY b.id
 ORDER BY b.id;
+
 --запрос с использованием объединения;
+--стоимость и средняя стоимость книг издательства в магазинах
+CREATE OR REPLACE VIEW publish_books_price_union_avg AS
+(SELECT pb.id "Идентификатор", 
+(SELECT name FROM books WHERE id = pb.book_id) "Название",
+(SELECT name FROM publishes WHERE id = publish_id) "Издание",
+price::numeric "Стоимость/Средняя"
+FROM publish_books pb
+JOIN shop_books sb ON pb.id = sb.publish_book_id)
+UNION (SELECT * FROM avg_publish_books_price)
+ORDER BY 2, 1, 3, 4;
+
 --запросы с подзапросами (с использованием  in, not in, case, операциями над итоговыми данными)
