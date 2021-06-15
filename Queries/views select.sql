@@ -3,6 +3,7 @@
 /*SELECT * FROM publishes p 
 INNER JOIN publish_books pb ON p.id = pb.publish_id;
 */
+
 --2--
 --3--
 
@@ -62,7 +63,7 @@ CREATE OR REPLACE VIEW publish_books_price_union_avg AS
 (SELECT pb.id "Идентификатор", 
 (SELECT name FROM books WHERE id = pb.book_id) "Название",
 (SELECT name FROM publishes WHERE id = publish_id) "Издание",
-price::numeric "Стоимость/Средняя"
+price "Стоимость/Средняя"
 FROM publish_books pb
 JOIN shop_books sb ON pb.id = sb.publish_book_id)
 UNION (SELECT * FROM avg_publish_books_price)
@@ -79,6 +80,34 @@ IN (SELECT DISTINCT(city_id) FROM districts d
 	JOIN shops ON d.id = district_id)
 ORDER BY 2, 3;
 --(not in)
+--мазазины без работников
+CREATE OR REPLACE VIEW shops_without_workers AS
+SELECT s.id "Идентификатор", shop_number "Номер магазина",
+district "Район", type "Тип собственности",
+year_open "Год открытия" FROM shops s 
+JOIN districts d ON d.id = district_id
+JOIN types t ON t.id = type_id
+WHERE s.id NOT IN (SELECT DISTINCT(shop_id) 
+				 FROM workers 
+				 WHERE shop_id IS NOT NULL);
 --(case)
-
+--аворы - возраст/прожито лет
+CREATE OR REPLACE VIEW authors_age AS
+SELECT a.id "Идентификатор", surname "Фамилия",
+name "Имя", patronymic "Отчество",
+CASE WHEN death IS NULL
+THEN date_part('year', age(birthday))
+ELSE date_part('year', age(death, birthday))
+END "Возраст/Прожито лет",
+CASE WHEN death IS NULL
+THEN '-'
+ELSE death::TEXT
+END "Дата смерти"
+FROM authors a
+ORDER BY 2, 3, 4, 5;
 --(операциями над итоговыми данными)
+--процент книг по каждому языку
+CREATE OR REPLACE VIEW percent_books_languages AS
+SELECT l.id "Идентификатор", language "Язык", (SELECT COUNT(*) FROM books 
+WHERE language_id=l.id)::float * 100/(SELECT COUNT(*) c FROM books) "Книг, %"
+FROM languages l;

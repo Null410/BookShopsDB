@@ -345,7 +345,7 @@ namespace Generation
                     name = "Издательство" + (i + 1),
                     city_id = cities.ElementAt(rand.Next(0, cities.Count - 1)),
                     year_open = rand.Next(1935, 1999),
-                    phone = "071" + rand.Next(10, 99) + rand.Next(10, 99) + rand.Next(100, 999)
+                    phone = "38071" + rand.Next(10, 99) + rand.Next(10, 99) + rand.Next(100, 999)
                 };
                 publishes.Add(publish.to_string());
             }
