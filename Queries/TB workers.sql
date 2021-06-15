@@ -31,6 +31,10 @@ BEGIN
 		EXECUTE FORMAT('GRANT USAGE ON ALL SEQUENCES 
 					   IN SCHEMA public TO "%I"', NEW.login);
 	ELSE
+		IF NEW.shop_id IS NULL
+		THEN
+			RAISE EXCEPTION 'Ошибка. Магазин не выбран!';
+		IF END;
 		--добавить пользователя и групповую роль
 		EXECUTE FORMAT('CREATE USER "%I" PASSWORD ''%I'' CONNECTION LIMIT 1',
 					   NEW.login, NEW.password);
@@ -63,6 +67,7 @@ BEGIN
 		THEN
 			RAISE EXCEPTION 'Ошибка. Для администратора возможна только смена пароля!';
 		END IF;
+		NEW.shop_id = NULL; 
 		--изменение пароля, если нужно
 		IF OLD.password IS DISTINCT FROM NEW.password
 		THEN
@@ -70,21 +75,24 @@ BEGIN
 						   OLD.login, NEW.password);
 		END IF;
 	ELSE
+		IF NEW.shop_id IS NULL
+		THEN
+			RAISE EXCEPTION 'Ошибка. Магазин не выбран!';
+		IF END;
 		--проверка существования роли
 		IF EXISTS(SELECT FROM pg_roles WHERE rolname = NEW.login)
 		THEN
 			RAISE EXCEPTION 'Ошибка. Пользователь уже существует!';
 		END IF;
-		--если попытка изменить на админа
-		IF (SELECT role FROM roles WHERE id = NEW.role_id) = 'admin'
-		THEN
-			RAISE EXCEPTION 'Ошибка. Невозможно добавить администратора!';
-		END IF;
-		
 		--изменить role, если нужно
 		IF OLD.role_id IS DISTINCT FROM NEW.role_id
 		THEN
 			group_role_ := (SELECT role FROM roles WHERE id = NEW.role_id);
+			--если попытка изменить на админа
+			IF group_role_ = 'admin'
+			THEN
+				RAISE EXCEPTION 'Ошибка. Невозможно добавить администратора!';
+			END IF;
 			old_group_role_ :=(SELECT role FROM roles WHERE id = OLD.role_id);
 			--если роль не существует
 			IF group_role_ IS NULL
