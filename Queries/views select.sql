@@ -1,10 +1,14 @@
 --симметричное внутреннее соединение без условия (три запроса); 
 --1--
+--работники магазинов
+CREATE VIEW shops_workers AS
+SELECT r.id "Идентификатор", login "Логин",
+role "Роль", shop_id "Магазин" FROM workers  w
+INNER JOIN roles r ON role_id = r.id;
+--2--
 /*SELECT * FROM publishes p 
 INNER JOIN publish_books pb ON p.id = pb.publish_id;
 */
-
---2--
 --3--
 
 ---левое внешнее соединение; 
@@ -80,7 +84,7 @@ IN (SELECT DISTINCT(city_id) FROM districts d
 	JOIN shops ON d.id = district_id)
 ORDER BY 2, 3;
 --(not in)
---мазазины без работников
+--магазины без работников
 CREATE OR REPLACE VIEW shops_without_workers AS
 SELECT s.id "Идентификатор", shop_number "Номер магазина",
 district "Район", type "Тип собственности",

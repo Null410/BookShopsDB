@@ -11,6 +11,10 @@ CHECK(
    VALUE SIMILAR TO '[0-9]+'
 );
 
+--INDEXES
+CREATE INDEX books_authors_idx ON books(authors);
+
+
 ---TABLES справочники
 
 CREATE TABLE countries (
