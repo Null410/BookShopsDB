@@ -1,7 +1,53 @@
+--***последнее издательство книги(год)
+
 ---симметричное внутреннее соединение с условием 
 --(два запроса с условием отбора по внешнему ключу, два – по датам); 
----итоговые запросы с условием на данные (по значению, по маске, 
---с использованием индекса, без использования индекса); 
+--1--по внешнему ключу
+/*SELECT * shops
+INNER JOIN districts d ON d.id = district_id*/
+
+
+---итоговые запросы с условием на данные 
+--(по значению, 
+--число работников (выбранной роли) по магазинам
+CREATE OR REPLACE FUNCTION mask_author_books_count(role_id_ integer)
+RETURNS TABLE ("Идентификатор" integer,
+			   "Номер магазина" TEXT,
+			   "Число выбранных работников" integer) AS $$
+BEGIN
+    RETURN QUERY 
+		SELECT s.id, shop_number, COUNT(workers.id) FROM  shops s 
+		LEFT JOIN workers
+		ON shop_id = s.id
+		WHERE role_id = role_id_
+		GROUP BY (s.id)
+		ORDER BY 2;
+END
+$$ LANGUAGE plpgsql;
+--по маске, 
+--число книг у авторов с маской по фамилии/части
+CREATE OR REPLACE FUNCTION mask_author_books_count(surname_part_ TEXT)
+RETURNS TABLE ("Идентификатор" integer,
+			   "Фамилия" TEXT,
+			   "Имя" TEXT,
+			   "Отчество" TEXT,
+			   "Страна" TEXT,
+			   "Число книг" integer) AS $$
+BEGIN
+    RETURN QUERY 
+		SELECT a.id, 
+		surname, a.name, patronymic,
+		country, COUNT(b.id)::integer FROM
+		authors a
+		JOIN books b ON a.id = any(authors)
+		JOIN countries c ON c.id = country_id
+		WHERE surname LIKE '%'||surname_part_||'%'
+		GROUP BY (a.id, country)
+		ORDER BY 2, 3, 4;
+END
+$$ LANGUAGE plpgsql;
+--с использованием индекса, 
+--без использования индекса); 
 
 ---итоговый запрос с условием на группы; 
 --максимальная стоимость книги по магазинам > заданной
