@@ -1,11 +1,18 @@
---***последнее издательство книги(год)
-
 ---симметричное внутреннее соединение с условием 
---(два запроса с условием отбора по внешнему ключу, два – по датам); 
---1--по внешнему ключу
-/*SELECT * shops
-INNER JOIN districts d ON d.id = district_id*/
-
+--(два запроса с условием отбора по внешнему ключу, 
+--1--города указанной страны
+CREATE OR REPLACE FUNCTION country_cities(country_id_ integer)
+RETURNS TABLE ("Идентификатор" integer,
+			   "Город" TEXT,
+			   "Страна" TEXT) AS $$
+BEGIN
+    RETURN QUERY 
+		SELECT ci.id, city, country FROM cities ci
+		INNER JOIN countries c ON country_id = c.id
+		WHERE c.id = country_id_;
+END
+$$ LANGUAGE plpgsql;
+--два – по датам); 
 
 ---итоговые запросы с условием на данные 
 --(по значению, 
