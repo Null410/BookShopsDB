@@ -102,8 +102,36 @@ BEGIN
 		ORDER BY 2, 3, 4;
 END
 $$ LANGUAGE plpgsql;
---с использованием индекса, 
+--с использованием индекса, (book_id)
+--минимальный-максимальный год издания книги
+CREATE OR REPLACE FUNCTION min_max_book_year_publish(book_id_ integer)
+RETURNS TABLE ("Книга" integer,
+			   "Минимальный год издания" smallint,
+			   "Максимальный год издания" smallint) AS $$
+BEGIN
+    RETURN QUERY 
+		SELECT (SELECT name FROM books WHERE id = book_id_),
+		MIN(year_publish), MAX(year_publish) 
+		FROM  publish_books pb 
+		WHERE book_id = book_id_; 
+END
+$$ LANGUAGE plpgsql;
 --без использования индекса); 
+--открыто магазинов в указанный год по районам
+CREATE OR REPLACE FUNCTION shops_count_year_open(year_open_ smallint )
+RETURNS TABLE ("Идентификатор" integer,
+			   "Район" TEXT,
+			   "Открыто магазинов" integer) AS $$
+BEGIN
+    RETURN QUERY 
+		SELECT d.id, district, COUNT(*) FROM shops 
+		JOIN districts d ON d.id = district_id
+		WHERE year_open = year_open_
+		GROUP BY d.id
+		ORDER BY district;
+END
+$$ LANGUAGE plpgsql;
+
 
 ---итоговый запрос с условием на группы; 
 --максимальная стоимость книги по магазинам > заданной
