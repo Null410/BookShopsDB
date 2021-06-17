@@ -12,6 +12,9 @@ CHECK(
 );
 
 --INDEXES
+CREATE INDEX shop_id_idx ON shop_books(shop_id);
+CREATE INDEX book_id_idx ON publish_books(book_id);
+CREATE INDEX role_id_idx ON workers(role_id);
 CREATE INDEX books_authors_idx ON books(authors);
 
 
