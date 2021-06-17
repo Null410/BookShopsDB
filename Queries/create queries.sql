@@ -11,13 +11,6 @@ CHECK(
    VALUE SIMILAR TO '[0-9]+'
 );
 
---INDEXES
-CREATE INDEX shop_id_idx ON shop_books(shop_id);
-CREATE INDEX book_id_idx ON publish_books(book_id);
-CREATE INDEX role_id_idx ON workers(role_id);
-CREATE INDEX books_authors_idx ON books(authors);
-
-
 ---TABLES справочники
 
 CREATE TABLE countries (
@@ -126,3 +119,9 @@ CREATE TABLE workers (
 	FOREIGN KEY (role_id) REFERENCES roles (id) ON DELETE CASCADE,
 	FOREIGN KEY (shop_id) REFERENCES shops (id) ON DELETE CASCADE
 );
+
+--INDEXES
+CREATE INDEX shop_id_idx ON shop_books(shop_id);
+CREATE INDEX book_id_idx ON publish_books(book_id);
+CREATE INDEX role_id_idx ON workers(role_id);
+CREATE INDEX books_authors_idx ON books(authors);
