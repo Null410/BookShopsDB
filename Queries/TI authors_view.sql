@@ -46,4 +46,17 @@ $$ LANGUAGE  plpgsql;
 
 CREATE TRIGGER trigger_authors_view_update
 INSTEAD OF UPDATE ON authors_view FOR EACH ROW
-EXECUTE PROCEDURE update_authors_view ();*/
+EXECUTE PROCEDURE update_authors_view ();
+
+--TRIGGER INSTEAD DELETE authors_view
+CREATE OR REPLACE FUNCTION delete_authors_view () 
+RETURNS trigger AS $$
+BEGIN
+	DELETE FROM authors WHERE id = OLD."Идентификатор";
+RETURN OLD;
+END;
+$$ LANGUAGE  plpgsql;
+
+CREATE TRIGGER trigger_authors_view_delete
+INSTEAD OF DELETE ON authors_view FOR EACH ROW
+EXECUTE PROCEDURE delete_authors_view ();
