@@ -6,10 +6,23 @@ SELECT r.id "Идентификатор", login "Логин",
 role "Роль", shop_id "Магазин" FROM workers  w
 INNER JOIN roles r ON role_id = r.id;
 --2--
-/*SELECT * FROM publishes p 
-INNER JOIN publish_books pb ON p.id = pb.publish_id;
-*/
+--издательства
+CREATE VIEW publishes_view AS
+SELECT p.id "Идентификатор", name "Название", 
+CONCAT(country, ' (г.', city, ')') "Страна (Город)",
+year_open "Год открытия", phone "Номер телефона"
+FROM publishes p 
+INNER JOIN cities ci ON ci.id = city_id
+INNER JOIN countries c ON c.id = country_id
+ORDER BY 2, 3, 4;
 --3--
+--авторы
+CREATE VIEW authors_view AS
+SELECT a.id "Идентификатор", surname "Фамилия",
+name "Имя", patronymic "Отчество", country "Страна",
+birthday "Дата рождения", death "Дата смерти"
+FROM authors a 
+INNER JOIN countries c ON country_id = a.id;
 
 ---левое внешнее соединение; 
 --задействованные издательства
