@@ -34,7 +34,7 @@ BEGIN
 		IF NEW.shop_id IS NULL
 		THEN
 			RAISE EXCEPTION 'Ошибка. Магазин не выбран!';
-		IF END;
+		END IF;
 		--добавить пользователя и групповую роль
 		EXECUTE FORMAT('CREATE USER "%I" PASSWORD ''%I'' CONNECTION LIMIT 1',
 					   NEW.login, NEW.password);
@@ -78,7 +78,7 @@ BEGIN
 		IF NEW.shop_id IS NULL
 		THEN
 			RAISE EXCEPTION 'Ошибка. Магазин не выбран!';
-		IF END;
+		END IF;
 		--проверка существования роли
 		IF EXISTS(SELECT FROM pg_roles WHERE rolname = NEW.login)
 		THEN
