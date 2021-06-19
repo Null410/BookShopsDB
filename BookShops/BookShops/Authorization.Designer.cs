@@ -43,7 +43,7 @@
             this.button1.Location = new System.Drawing.Point(12, 81);
             this.button1.Name = "button1";
             this.button1.Size = new System.Drawing.Size(224, 23);
-            this.button1.TabIndex = 3;
+            this.button1.TabIndex = 9;
             this.button1.Text = "Войти";
             this.button1.UseVisualStyleBackColor = true;
             this.button1.Click += new System.EventHandler(this.button1_Click);
@@ -67,8 +67,8 @@
             // 
             // login_tb
             // 
-            this.login_tb.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.login_tb.Location = new System.Drawing.Point(62, 3);
+            this.login_tb.Anchor = System.Windows.Forms.AnchorStyles.Left;
+            this.login_tb.Location = new System.Drawing.Point(62, 5);
             this.login_tb.MaxLength = 30;
             this.login_tb.Name = "login_tb";
             this.login_tb.Size = new System.Drawing.Size(159, 20);
@@ -76,8 +76,9 @@
             // 
             // label4
             // 
+            this.label4.Anchor = System.Windows.Forms.AnchorStyles.Left;
             this.label4.AutoSize = true;
-            this.label4.Location = new System.Drawing.Point(3, 0);
+            this.label4.Location = new System.Drawing.Point(3, 8);
             this.label4.Name = "label4";
             this.label4.Size = new System.Drawing.Size(38, 13);
             this.label4.TabIndex = 3;
@@ -85,8 +86,9 @@
             // 
             // label5
             // 
+            this.label5.Anchor = System.Windows.Forms.AnchorStyles.Left;
             this.label5.AutoSize = true;
-            this.label5.Location = new System.Drawing.Point(3, 30);
+            this.label5.Location = new System.Drawing.Point(3, 40);
             this.label5.Name = "label5";
             this.label5.Size = new System.Drawing.Size(45, 13);
             this.label5.TabIndex = 5;
@@ -94,8 +96,8 @@
             // 
             // password_tb
             // 
-            this.password_tb.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.password_tb.Location = new System.Drawing.Point(62, 33);
+            this.password_tb.Anchor = System.Windows.Forms.AnchorStyles.Left;
+            this.password_tb.Location = new System.Drawing.Point(62, 36);
             this.password_tb.Name = "password_tb";
             this.password_tb.PasswordChar = '*';
             this.password_tb.Size = new System.Drawing.Size(159, 20);
@@ -103,7 +105,7 @@
             // 
             // progressBar
             // 
-            this.progressBar.Location = new System.Drawing.Point(12, 81);
+            this.progressBar.Location = new System.Drawing.Point(12, 82);
             this.progressBar.Name = "progressBar";
             this.progressBar.Size = new System.Drawing.Size(224, 23);
             this.progressBar.Style = System.Windows.Forms.ProgressBarStyle.Marquee;
