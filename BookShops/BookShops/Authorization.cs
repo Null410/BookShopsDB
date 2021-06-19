@@ -1,11 +1,5 @@
 ﻿using Npgsql;
 using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
@@ -62,17 +56,19 @@ namespace BookShops
                 var sql = "SELECT role FROM roles WHERE id = (SELECT role_id FROM workers" +
                     $" WHERE login = '{login}');";
                 var cmd = new NpgsqlCommand(sql, conn);
-                NpgsqlDataReader rdr = cmd.ExecuteReader();
-                if (!rdr.Read())
+                using (NpgsqlDataReader rdr = cmd.ExecuteReader())
                 {
-                    MessageBox.Show("Пользователь не найден!",
-                            "Ошибка",
-                            MessageBoxButtons.OK,
-                            MessageBoxIcon.Warning);
-                    return false;
+                    if (!rdr.Read())
+                    {
+                        MessageBox.Show("Пользователь не найден!",
+                                "Ошибка",
+                                MessageBoxButtons.OK,
+                                MessageBoxIcon.Warning);
+                        return false;
+                    }
+                    role = rdr.GetString(0);
+                    rdr.Close();
                 }
-                role = rdr.GetString(0);
-                rdr.Close();
                 conn.Close();
             }
             catch (Exception ex)
@@ -84,20 +80,6 @@ namespace BookShops
                 return false;
             }
             return true;
-        }
-
-        private void Authorization_Deactivate(object sender, EventArgs e)
-        {
-            /*try
-            {
-                if (conn is null) 
-                    return;
-                if (conn.State == ConnectionState.Open)
-                    conn.Close();
-            }
-            catch (Exception ex)
-            {
-            }*/
         }
     }
 }
