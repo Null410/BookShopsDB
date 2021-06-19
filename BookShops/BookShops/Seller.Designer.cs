@@ -73,6 +73,7 @@
             this.button2.TabIndex = 13;
             this.button2.Text = "button2";
             this.button2.UseVisualStyleBackColor = true;
+            this.button2.Click += new System.EventHandler(this.button2_Click);
             // 
             // button1
             // 
@@ -81,8 +82,9 @@
             this.button1.Name = "button1";
             this.button1.Size = new System.Drawing.Size(75, 23);
             this.button1.TabIndex = 12;
-            this.button1.Text = "button1";
+            this.button1.Text = "Удалить";
             this.button1.UseVisualStyleBackColor = true;
+            this.button1.Click += new System.EventHandler(this.button1_Click);
             // 
             // panel1
             // 
@@ -369,7 +371,6 @@
             this.shop_books_dgv.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.shop_books_dgv.Size = new System.Drawing.Size(290, 368);
             this.shop_books_dgv.TabIndex = 9;
-            this.shop_books_dgv.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.shop_books_dgv_CellClick);
             this.shop_books_dgv.CellDoubleClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.shop_books_dgv_CellDoubleClick);
             // 
             // id_pb
@@ -392,11 +393,11 @@
             // button7
             // 
             this.button7.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.button7.Location = new System.Drawing.Point(238, 3);
+            this.button7.Location = new System.Drawing.Point(230, 3);
             this.button7.Name = "button7";
-            this.button7.Size = new System.Drawing.Size(67, 23);
+            this.button7.Size = new System.Drawing.Size(75, 23);
             this.button7.TabIndex = 13;
-            this.button7.Text = "button6";
+            this.button7.Text = "Фильтр";
             this.button7.UseVisualStyleBackColor = true;
             this.button7.Click += new System.EventHandler(this.button7_Click);
             // 

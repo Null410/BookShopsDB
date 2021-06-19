@@ -13,11 +13,10 @@ namespace BookShops
 {
     public partial class Seller : UserControl
     {
-        NpgsqlConnection conn = null;
+        NpgsqlConnection conn = null;        
         public Seller(string conn_param)
         {
             InitializeComponent();
-            
             conn = new NpgsqlConnection(conn_param);
             updateBooks();
             panel1.Enabled = false;
@@ -50,6 +49,7 @@ namespace BookShops
             year_publish_tb.Clear();
             language_tb.Clear();
             authors_lb.Items.Clear();
+            come_info_dgv.DataSource = null;
             come_info_dgv.Rows.Clear();
             panel1.Enabled = false;
 ;       }
@@ -59,9 +59,10 @@ namespace BookShops
            try
            {
                 conn.Open();
-                string sql = "SELECT pb.id \"№\", b.name \"Книга\" FROM shop_books sb" +
+                string sql = "SELECT DISTINCT(pb.id) \"№\", b.name \"Книга\" FROM shop_books sb" +
                     " JOIN publish_books pb ON pb.id = publish_book_id" +
                     " JOIN books b ON b.id = pb.book_id;";
+                var cmd = new NpgsqlCommand(sql, conn);
                 using (var da = new NpgsqlDataAdapter(sql, conn))
                 {
                     DataSet ds = new DataSet();
@@ -75,13 +76,13 @@ namespace BookShops
            }
            catch(Exception ex)
            {
-                
-           }
-            
-        }
-
-        private void shop_books_dgv_CellClick(object sender, DataGridViewCellEventArgs e)
-        {
+                MessageBox.Show("Что-то пошло не так: " + ex.Message,
+                    "Ошибка",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+                conn.Close();
+                this.ParentForm.Close();
+            }
             
         }
 
@@ -157,14 +158,19 @@ namespace BookShops
                 conn.Close();
                 panel1.Enabled = true;
                 come_info_dgv.Enabled = true;
+                
             }
             catch (Exception ex)
             {
                 MessageBox.Show(ex.Message);
-
+            }
+            finally
+            {
+                conn.Close();
             }
 
         }
+       
         private string arrayToString(int[] array)
         {
             string arr = string.Empty;
@@ -177,6 +183,59 @@ namespace BookShops
             }
             arr += array[arrayLength - 1];
             return arr;
+        }
+
+        private void button2_Click(object sender, EventArgs e)
+        {
+            //Добавление книги в магазин
+        }
+
+        private void button1_Click(object sender, EventArgs e)
+        {
+            //Удаление книги из магазина
+            NpgsqlTransaction trans = null;
+            try
+            {
+                conn.Open();
+                trans = conn.BeginTransaction();
+                int selectedCount = shop_books_dgv.SelectedRows.Count;
+                if (selectedCount == 0) return;
+
+                foreach (DataGridViewRow row in shop_books_dgv.SelectedRows)
+                {
+                    
+                    //удаляем
+                    string pb_id = row.Cells[0].Value.ToString();
+                    var sql = $"DELETE FROM shop_books WHERE publish_book_id = {pb_id};";
+                    //shop_books_dgv.Rows.RemoveAt(row.Index);
+                    var cmd = new NpgsqlCommand(sql, conn);
+                    cmd.Transaction = trans;
+                    cmd.ExecuteNonQuery();
+                }
+                trans.Commit();
+                conn.Close();
+                updateBooks();
+                panel1.Enabled = false;
+                come_info_dgv.Enabled = false;
+                clearInfo();
+                MessageBox.Show("Выбранные книги удалены из магазина!",
+                    "Успешно",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information);
+            }
+            catch(Exception ex)
+            {
+                if (trans != null)
+                    trans.Rollback();
+                MessageBox.Show("Что-то пошло не так! Обновление данных...",
+                    "Ошибка",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+                updateBooks();
+                panel1.Enabled = false;
+                clearInfo();
+            }
+
         }
     }
 }

@@ -48,7 +48,8 @@ namespace BookShops
 
         private bool tryLogin()
         {
-            var conn = new NpgsqlConnection(conn_param);
+            var conn = new NpgsqlConnection(conn_param + "Pooling=false;");
+            
             try
             {
                 conn.Open();
@@ -78,6 +79,10 @@ namespace BookShops
                             MessageBoxButtons.OK,
                             MessageBoxIcon.Warning);
                 return false;
+            }
+            finally
+            {
+                conn.Close();
             }
             return true;
         }
