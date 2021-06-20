@@ -273,8 +273,53 @@ namespace BookShops
 
         private void button3_Click(object sender, EventArgs e)
         {
-            /*int selectedCount = come_info_dgv.SelectedRows.Count;
-            if (selectedCount == 0) return;*/ 
+            int selectedCount = come_info_dgv.SelectedRows.Count;
+            if (selectedCount == 0) return;
+            if (selectedCount == come_info_dgv.Rows.Count)
+            {
+                MessageBox.Show("Для удаление всей информации о поступлении удалите книгу из магазина.",
+                    "Внимание",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+                return;
+            }
+            NpgsqlTransaction trans = null;
+            try
+            {
+                conn.Open();
+                trans = conn.BeginTransaction();
+
+                foreach (DataGridViewRow row in come_info_dgv.SelectedRows)
+                {
+
+                    //удаляем
+                    string sb_id = row.Cells[0].Value.ToString();
+                    var sql = $"DELETE FROM shop_books WHERE id = {sb_id};";
+                    //shop_books_dgv.Rows.RemoveAt(row.Index);
+                    var cmd = new NpgsqlCommand(sql, conn);
+                    cmd.Transaction = trans;
+                    cmd.ExecuteNonQuery();
+                }
+                trans.Commit();
+                conn.Close();
+                UpdateBookInfo();
+                MessageBox.Show("Выбранные данные удалены из поступления книг!",
+                    "Успешно",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information);
+
+            }
+            catch (Exception ex)
+            {
+                if (trans != null)
+                    trans.Rollback();
+                MessageBox.Show("Что-то пошло не так! Обновление данных...",
+                    "Ошибка",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+                conn.Close();
+                updateBooks();
+            }
         }
 
         private void button5_Click(object sender, EventArgs e)
@@ -286,6 +331,10 @@ namespace BookShops
                     return;
             }
             UpdateBookInfo();
+            MessageBox.Show("Данные о поступлении книги добавлены!",
+                    "Успешно",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information);
         }
 
         private void button4_Click(object sender, EventArgs e)
@@ -307,6 +356,10 @@ namespace BookShops
                     return;
             }
             UpdateBookInfo();
+            MessageBox.Show("Данные о поступлении книги изменены!",
+                    "Успешно",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information);
 
         }
     }
