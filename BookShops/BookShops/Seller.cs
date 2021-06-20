@@ -70,7 +70,7 @@ namespace BookShops
                     //добавить параметры фильтра
                     sql += " WHERE true";
                     if (sbFilter.Name != null)
-                        sql += $" b.name = '{sbFilter.Name}'";
+                        sql += $" AND b.name = '{sbFilter.Name}'";
                     if (sbFilter.Language_id != -1)
                         sql += $" AND b.language_id = {sbFilter.Language_id}";
                     if (sbFilter.Author_id != -1)
@@ -129,7 +129,6 @@ namespace BookShops
 
         private void UpdateBookInfo()
         {
-            
             try
             {
                 conn.Open();

@@ -32,11 +32,8 @@
             this.label1 = new System.Windows.Forms.Label();
             this.label6 = new System.Windows.Forms.Label();
             this.publish_book_cb = new System.Windows.Forms.ComboBox();
-            this.publish_l = new System.Windows.Forms.Label();
             this.label4 = new System.Windows.Forms.Label();
             this.language_l = new System.Windows.Forms.Label();
-            this.label8 = new System.Windows.Forms.Label();
-            this.year_publish_l = new System.Windows.Forms.Label();
             this.tableLayoutPanel2 = new System.Windows.Forms.TableLayoutPanel();
             this.date_come_dtp = new System.Windows.Forms.DateTimePicker();
             this.price_nud = new System.Windows.Forms.NumericUpDown();
@@ -50,6 +47,7 @@
             this.label10 = new System.Windows.Forms.Label();
             this.label11 = new System.Windows.Forms.Label();
             this.splitContainer1 = new System.Windows.Forms.SplitContainer();
+            this.publish_cb = new System.Windows.Forms.ComboBox();
             this.tableLayoutPanel1.SuspendLayout();
             this.tableLayoutPanel2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.price_nud)).BeginInit();
@@ -70,30 +68,28 @@
             this.tableLayoutPanel1.Controls.Add(this.label1, 0, 1);
             this.tableLayoutPanel1.Controls.Add(this.label6, 0, 0);
             this.tableLayoutPanel1.Controls.Add(this.publish_book_cb, 1, 0);
-            this.tableLayoutPanel1.Controls.Add(this.publish_l, 1, 1);
-            this.tableLayoutPanel1.Controls.Add(this.label4, 0, 3);
-            this.tableLayoutPanel1.Controls.Add(this.language_l, 1, 3);
-            this.tableLayoutPanel1.Controls.Add(this.label8, 0, 2);
-            this.tableLayoutPanel1.Controls.Add(this.year_publish_l, 1, 2);
+            this.tableLayoutPanel1.Controls.Add(this.label4, 0, 2);
+            this.tableLayoutPanel1.Controls.Add(this.language_l, 1, 2);
+            this.tableLayoutPanel1.Controls.Add(this.publish_cb, 1, 1);
             this.tableLayoutPanel1.Location = new System.Drawing.Point(12, 30);
             this.tableLayoutPanel1.Name = "tableLayoutPanel1";
-            this.tableLayoutPanel1.RowCount = 4;
-            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 24.99896F));
-            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 25.00146F));
-            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 25.00145F));
-            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 24.99813F));
-            this.tableLayoutPanel1.Size = new System.Drawing.Size(429, 105);
+            this.tableLayoutPanel1.RowCount = 3;
+            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 33.33259F));
+            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 33.33592F));
+            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 33.33149F));
+            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 20F));
+            this.tableLayoutPanel1.Size = new System.Drawing.Size(429, 76);
             this.tableLayoutPanel1.TabIndex = 11;
             // 
             // label1
             // 
             this.label1.Anchor = System.Windows.Forms.AnchorStyles.Left;
             this.label1.AutoSize = true;
-            this.label1.Location = new System.Drawing.Point(3, 32);
+            this.label1.Location = new System.Drawing.Point(3, 31);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(82, 13);
+            this.label1.Size = new System.Drawing.Size(54, 13);
             this.label1.TabIndex = 0;
-            this.label1.Text = "Издательство:";
+            this.label1.Text = "Издание:";
             // 
             // label6
             // 
@@ -115,21 +111,11 @@
             this.publish_book_cb.TabIndex = 2;
             this.publish_book_cb.SelectedIndexChanged += new System.EventHandler(this.publish_book_cb_SelectedIndexChanged);
             // 
-            // publish_l
-            // 
-            this.publish_l.Anchor = System.Windows.Forms.AnchorStyles.Left;
-            this.publish_l.AutoSize = true;
-            this.publish_l.Location = new System.Drawing.Point(123, 32);
-            this.publish_l.Name = "publish_l";
-            this.publish_l.Size = new System.Drawing.Size(48, 13);
-            this.publish_l.TabIndex = 3;
-            this.publish_l.Text = "publish_l";
-            // 
             // label4
             // 
             this.label4.Anchor = System.Windows.Forms.AnchorStyles.Left;
             this.label4.AutoSize = true;
-            this.label4.Location = new System.Drawing.Point(3, 85);
+            this.label4.Location = new System.Drawing.Point(3, 56);
             this.label4.Name = "label4";
             this.label4.Size = new System.Drawing.Size(38, 13);
             this.label4.TabIndex = 1;
@@ -139,31 +125,11 @@
             // 
             this.language_l.Anchor = System.Windows.Forms.AnchorStyles.Left;
             this.language_l.AutoSize = true;
-            this.language_l.Location = new System.Drawing.Point(123, 85);
+            this.language_l.Location = new System.Drawing.Point(123, 56);
             this.language_l.Name = "language_l";
             this.language_l.Size = new System.Drawing.Size(59, 13);
             this.language_l.TabIndex = 3;
             this.language_l.Text = "language_l";
-            // 
-            // label8
-            // 
-            this.label8.Anchor = System.Windows.Forms.AnchorStyles.Left;
-            this.label8.AutoSize = true;
-            this.label8.Location = new System.Drawing.Point(3, 58);
-            this.label8.Name = "label8";
-            this.label8.Size = new System.Drawing.Size(73, 13);
-            this.label8.TabIndex = 0;
-            this.label8.Text = "Год издания:";
-            // 
-            // year_publish_l
-            // 
-            this.year_publish_l.Anchor = System.Windows.Forms.AnchorStyles.Left;
-            this.year_publish_l.AutoSize = true;
-            this.year_publish_l.Location = new System.Drawing.Point(123, 58);
-            this.year_publish_l.Name = "year_publish_l";
-            this.year_publish_l.Size = new System.Drawing.Size(74, 13);
-            this.year_publish_l.TabIndex = 3;
-            this.year_publish_l.Text = "year_publish_l";
             // 
             // tableLayoutPanel2
             // 
@@ -178,7 +144,7 @@
             this.tableLayoutPanel2.Controls.Add(this.label15, 0, 1);
             this.tableLayoutPanel2.Controls.Add(this.label3, 0, 2);
             this.tableLayoutPanel2.Controls.Add(this.count_nud, 1, 1);
-            this.tableLayoutPanel2.Location = new System.Drawing.Point(12, 35);
+            this.tableLayoutPanel2.Location = new System.Drawing.Point(12, 49);
             this.tableLayoutPanel2.Name = "tableLayoutPanel2";
             this.tableLayoutPanel2.RowCount = 3;
             this.tableLayoutPanel2.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 33.33435F));
@@ -277,7 +243,7 @@
             // button5
             // 
             this.button5.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
-            this.button5.Location = new System.Drawing.Point(366, 118);
+            this.button5.Location = new System.Drawing.Point(366, 132);
             this.button5.Name = "button5";
             this.button5.Size = new System.Drawing.Size(75, 23);
             this.button5.TabIndex = 13;
@@ -291,7 +257,7 @@
             this.authors_lb.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.authors_lb.Enabled = false;
             this.authors_lb.FormattingEnabled = true;
-            this.authors_lb.Location = new System.Drawing.Point(135, 141);
+            this.authors_lb.Location = new System.Drawing.Point(135, 112);
             this.authors_lb.Name = "authors_lb";
             this.authors_lb.Size = new System.Drawing.Size(306, 54);
             this.authors_lb.TabIndex = 15;
@@ -299,7 +265,7 @@
             // label7
             // 
             this.label7.AutoSize = true;
-            this.label7.Location = new System.Drawing.Point(15, 141);
+            this.label7.Location = new System.Drawing.Point(15, 112);
             this.label7.Name = "label7";
             this.label7.Size = new System.Drawing.Size(48, 13);
             this.label7.TabIndex = 14;
@@ -319,7 +285,7 @@
             // 
             this.label11.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
             this.label11.AutoSize = true;
-            this.label11.Location = new System.Drawing.Point(15, 10);
+            this.label11.Location = new System.Drawing.Point(15, 24);
             this.label11.Name = "label11";
             this.label11.Size = new System.Drawing.Size(128, 13);
             this.label11.TabIndex = 16;
@@ -345,15 +311,25 @@
             this.splitContainer1.Panel2.Controls.Add(this.label11);
             this.splitContainer1.Panel2.Controls.Add(this.button5);
             this.splitContainer1.Panel2.Controls.Add(this.tableLayoutPanel2);
-            this.splitContainer1.Size = new System.Drawing.Size(453, 360);
-            this.splitContainer1.SplitterDistance = 203;
+            this.splitContainer1.Size = new System.Drawing.Size(453, 351);
+            this.splitContainer1.SplitterDistance = 180;
             this.splitContainer1.TabIndex = 17;
+            // 
+            // publish_cb
+            // 
+            this.publish_cb.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.publish_cb.FormattingEnabled = true;
+            this.publish_cb.Location = new System.Drawing.Point(123, 28);
+            this.publish_cb.Name = "publish_cb";
+            this.publish_cb.Size = new System.Drawing.Size(303, 21);
+            this.publish_cb.TabIndex = 4;
+            this.publish_cb.SelectedIndexChanged += new System.EventHandler(this.publish_cb_SelectedIndexChanged);
             // 
             // ShopBooksAdd
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(453, 360);
+            this.ClientSize = new System.Drawing.Size(453, 351);
             this.Controls.Add(this.splitContainer1);
             this.Name = "ShopBooksAdd";
             this.Text = "ShopBooksAdd";
@@ -380,7 +356,6 @@
         private System.Windows.Forms.Label label4;
         private System.Windows.Forms.Label label6;
         private System.Windows.Forms.ComboBox publish_book_cb;
-        private System.Windows.Forms.Label publish_l;
         private System.Windows.Forms.Label language_l;
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanel2;
         private System.Windows.Forms.DateTimePicker date_come_dtp;
@@ -392,10 +367,9 @@
         private System.Windows.Forms.Button button5;
         private System.Windows.Forms.ListBox authors_lb;
         private System.Windows.Forms.Label label7;
-        private System.Windows.Forms.Label label8;
-        private System.Windows.Forms.Label year_publish_l;
         private System.Windows.Forms.Label label10;
         private System.Windows.Forms.Label label11;
         private System.Windows.Forms.SplitContainer splitContainer1;
+        private System.Windows.Forms.ComboBox publish_cb;
     }
 }

@@ -73,5 +73,9 @@ namespace BookShops
             if (id > 0) return id + ") " + value;
             return value;
         }
+        public string getValue()
+        {
+            return value;
+        }
     }
 }

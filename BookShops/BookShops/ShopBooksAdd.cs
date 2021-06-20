@@ -15,6 +15,7 @@ namespace BookShops
     {
         NpgsqlConnection conn = null;
         int publish_book_id = 0;
+        int book_id = 0;
         int shop_book_id = 0;
         ComeInfo comeInfo;
         
@@ -46,6 +47,7 @@ namespace BookShops
                     new EventHandler(button5_Click_Change);
                 button5.Text = "Изменить";
             Text = "Изменить поступление книги";
+            loadComeInfo();
         }
 
         //добавление новой книги издательства в магазин
@@ -60,7 +62,7 @@ namespace BookShops
         }
         private void loadBooks()
         {
-            clearBookInfo(); 
+            publish_book_cb.Items.Clear();
             publish_book_cb.Items.Add(new IndexItem(0, "не выбрана"));
             publish_book_cb.SelectedIndex = 0;
             try
@@ -69,13 +71,18 @@ namespace BookShops
                 //основная информация
                 /*string sql = "SELECT pb.id, b.name " +
                     " FROM publish_books pb" +
-                    " JOIN books b ON b.id = pb.book_id;";*/
+                    " JOIN books b ON b.id = pb.book_id;";
                 string sql = "SELECT DISTINCT(pb.id), b.name " +
                     " FROM publish_books pb" +
                     " JOIN books b ON b.id = pb.book_id " +
                     " WHERE pb.id NOT IN " +
                     " (SELECT DISTINCT(publish_book_id) FROM shop_books)" +
-                    " ORDER BY 2; ";
+                    " ORDER BY 2; ";//изменить*/
+                string sql = "SELECT DISTINCT(b.id), b.name" +
+                    " FROM publish_books pb" +
+                    " JOIN books b ON b.id = pb.book_id" +
+                    " WHERE pb.id NOT IN (SELECT DISTINCT(publish_book_id) " +
+                    " FROM shop_books); ";
                 var cmd = new NpgsqlCommand(sql, conn);
                 using (NpgsqlDataReader rdr = cmd.ExecuteReader())
                 {
@@ -99,13 +106,66 @@ namespace BookShops
             }
         }
 
+        private void loadPublishes()
+        {
+            if (book_id == 0) return;
+
+            publish_cb.Items.Clear();
+            try
+            {
+                conn.Open();
+                //издательства книги
+                string sql = "SELECT pb.id, p.name, pb.year_publish FROM publish_books pb" +
+                    " JOIN publishes p ON p.id = pb.publish_id" +
+                    " WHERE pb.id NOT IN(SELECT DISTINCT(publish_book_id)" +
+                    " FROM shop_books) AND"+
+                   $" pb.book_id = {book_id};";
+                var cmd = new NpgsqlCommand(sql, conn);
+                using (NpgsqlDataReader rdr = cmd.ExecuteReader())
+                {
+                    while (rdr.Read())
+                    {
+                        publish_cb.Items.Add(new IndexItem(rdr.GetInt32(0),
+                           $" {rdr.GetString(1)} - {rdr.GetInt32(2)} г."));
+                    }
+                    publish_cb.SelectedIndex = 0;
+                    publish_cb.Visible = true;
+
+                    rdr.Close();
+                }
+                conn.Close();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message,
+                            "Ошибка",
+                            MessageBoxButtons.OK,
+                            MessageBoxIcon.Error);
+                conn.Close();
+                Close();
+            }
+
+        }
+
         private void clearBookInfo()
         {
-            publish_l.Text = "";
-            year_publish_l.Text = "";
             language_l.Text = "";
             authors_lb.Items.Clear();
             authors_lb.Enabled = false;
+            clearPublishes();
+        }
+
+        private void clearPublishes()
+        {
+            publish_cb.Items.Clear();
+            publish_cb.Visible = false;
+            publish_book_id = 0;
+        }
+
+        private void loadComeInfo()
+        {
+            
+
         }
 
         private void button5_Click_Change(object sender, EventArgs e)
@@ -143,8 +203,8 @@ namespace BookShops
             if (publish_book_id == 0)
             {
                 //книга не выбрана
-                MessageBox.Show("Ошибка",
-                    "Книга издательства не выбрана!",
+                MessageBox.Show("Книга издательства не выбрана!",
+                    "Ошибка",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Warning);
                 return;
@@ -178,22 +238,28 @@ namespace BookShops
 
         private void publish_book_cb_SelectedIndexChanged(object sender, EventArgs e)
         {
-            publish_book_id = publish_book_cb.SelectedIndex;
-            if (publish_book_cb.SelectedIndex == 0)
+            book_id = ((IndexItem)publish_book_cb.SelectedItem).id;
+            if (book_id == 0)
             {
                 clearBookInfo();
                 return;
             }
+            //загрузка издательств
+            loadPublishes();
+            //загрузка информации о книге
             try
             {
                 conn.Open();
                 //основная информация
-                string sql = "SELECT p.name, l.language, pb.year_publish," +
+                string sql = "SELECT l.language, b.authors FROM books b" +
+                    " JOIN languages l ON l.id = b.language_id" +
+                    $" WHERE b.id = {book_id}";
+                /*string sql = "SELECT p.name, l.language, pb.year_publish," +
                     " b.authors FROM publish_books pb" +
                     " JOIN books b ON b.id = pb.book_id" +
                     " JOIN publishes p ON p.id = pb.publish_id" +
                     " JOIN languages l ON l.id = b.language_id" +
-                   $" WHERE pb.id = {publish_book_id};";
+                   $" WHERE pb.id = {publish_book_id};";*/
                 var cmd = new NpgsqlCommand(sql, conn);
                 int[] authors;
                 using (NpgsqlDataReader rdr = cmd.ExecuteReader())
@@ -209,10 +275,8 @@ namespace BookShops
                         loadBooks();
                         return;
                     }
-                    publish_l.Text = rdr.GetString(0);
-                    language_l.Text = rdr.GetString(1);
-                    year_publish_l.Text = rdr.GetInt32(2).ToString();
-                    authors = (int[])rdr.GetValue(3);
+                    language_l.Text = rdr.GetString(0);
+                    authors = (int[])rdr.GetValue(1);
                     rdr.Close();
                 }
                 //авторы
@@ -230,7 +294,7 @@ namespace BookShops
                             string birthday = rdr.GetDateTime(3).ToString("dd.MM.yyy");
                             authors_lb.Items.Add($"{rdr.GetString(0)} {rdr.GetString(1)}" +
                                 $" {rdr.GetString(2)} ({birthday})");
-                        }   
+                        }
                         rdr.Close();
                     }
                 }
@@ -245,6 +309,11 @@ namespace BookShops
                 conn.Close();
                 Close();
             }
+        }
+
+        private void publish_cb_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            publish_book_id = ((IndexItem)publish_cb.SelectedItem).id;
         }
     }
 }
