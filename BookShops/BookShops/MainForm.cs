@@ -43,7 +43,7 @@ namespace BookShops
                     user = new Seller(conn);
                     break;
                 case "librarian":
-                    user = new Librarian();
+                    user = new Librarian(conn);
                     break;
                 default:
                     Close();

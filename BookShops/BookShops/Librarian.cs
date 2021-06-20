@@ -7,14 +7,171 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using Npgsql;
 
 namespace BookShops
 {
     public partial class Librarian : UserControl
     {
-        public Librarian()
+        NpgsqlConnection conn = null;
+        int selected_book_id = 0;
+        BFilterParams bFilter = null;
+        public Librarian(NpgsqlConnection conn)
         {
             InitializeComponent();
+            this.conn = conn;
+            updateBooks();
+        }
+
+        private void clearInfo()
+        {
+            selected_book_id = 0;
+            name_tb.Clear();
+            language_tb.Clear();
+            authors_dgv.DataSource = null;
+            authors_dgv.Rows.Clear();
+            authors_dgv.Enabled = false;
+            publishes_dgv.DataSource = null;
+            publishes_dgv.Rows.Clear();
+            publishes_dgv.Enabled = false;
+            panel1.Enabled = false;
+        }
+
+        private void updateBooks()
+        {
+            clearInfo();
+            try
+            {
+                conn.Open();
+                string sql = "SELECT id \"№\", name \"Книга\" FROM books b LIMIT 100;";
+                if (bFilter != null)
+                {
+                    /*
+                    //добавить параметры фильтра
+                    sql += " WHERE true";
+                    if (sbFilter.Name != null)
+                        sql += $" AND b.name = '{sbFilter.Name}'";
+                    if (sbFilter.Language_id != -1)
+                        sql += $" AND b.language_id = {sbFilter.Language_id}";
+                    if (sbFilter.Author_id != -1)
+                    {
+                        if (sbFilter.Author_id == 0)
+                        {
+                            sql += $" AND array_length(b.authors, 1) = 0";
+                        }
+                        else
+                        {
+                            sql += $" AND {sbFilter.Author_id} = any(b.authors)";
+                        }
+                    }
+                    if (sbFilter.Publish_id != -1)
+                        sql += $" AND pb.publish_id = {sbFilter.Publish_id}";
+                    if (sbFilter.Year_publish != -1)
+                        sql += $" AND pb.year_publish = {sbFilter.Year_publish}";
+                    if (sbFilter.Price != -1)
+                        sql += $" AND sb.price = {sbFilter.Price}";
+                    if (sbFilter.Count != -1)
+                        sql += $" AND sb.count = {sbFilter.Count}";
+                    if (sbFilter.Date_come != null)
+                        sql += $" AND date_come = '{sbFilter.Date_come}'";
+                    */
+                }
+                var cmd = new NpgsqlCommand(sql, conn);
+                using (var da = new NpgsqlDataAdapter(sql, conn))
+                {
+                    DataSet ds = new DataSet();
+                    da.Fill(ds);
+                    books_dgv.Columns.Clear();
+                    books_dgv.DataSource = ds.Tables[0];
+                    books_dgv.Columns[0].AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
+                }
+                conn.Close();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Что-то пошло не так: " + ex.Message,
+                    "Ошибка",
+                     MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+                conn.Close();
+            }
+
+        }
+        private void UpdateBookInfo()
+        {
+            try
+            {
+                conn.Open();
+                //основная информация
+                string sql = "SELECT name, (SELECT language FROM languages " +
+                    " WHERE id = language_id)," +
+                    " b.authors FROM books b" +
+                   $" WHERE b.id = {selected_book_id};";
+                var cmd = new NpgsqlCommand(sql, conn);
+                int[] authors;
+                using (NpgsqlDataReader rdr = cmd.ExecuteReader())
+                {
+                    if (!rdr.Read())
+                    {
+                        //книга удалена
+                        return;
+                    }
+                    name_tb.Text = rdr.GetString(0);
+                    language_tb.Text = rdr.GetString(1);
+                    authors = (int[])rdr.GetValue(2);
+                    rdr.Close();
+                }
+                //авторы
+                if (authors.Length != 0)
+                {
+                    sql = "SELECT id \"№\", surname \"Фамилия\", name \"Имя\", patronymic \"Отчество\"," +
+                        " birthday \"Дата рождения\", death \"Дата смерти\" FROM authors" +
+                        $" WHERE id = any(ARRAY[{Seller.arrayToString(authors)}]);";
+                    cmd = new NpgsqlCommand(sql, conn);
+                    using (var da = new NpgsqlDataAdapter(sql, conn))
+                    {
+                        DataSet ds = new DataSet();
+                        da.Fill(ds);
+                        authors_dgv.Columns.Clear();
+                        authors_dgv.DataSource = ds.Tables[0];
+                        authors_dgv.Columns[0].AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
+                    }
+                }
+                //издательства
+                sql = "SELECT pb.id \"№\", p.name \"Издательство\"," +
+                    " pb.year_publish \"Год издания\" " +
+                    " FROM publish_books pb" +
+                    " JOIN publishes p ON p.id = pb.publish_id " +
+                   $" WHERE book_id = {selected_book_id};";
+                using (var da = new NpgsqlDataAdapter(sql, conn))
+                {
+                    DataSet ds = new DataSet();
+                    da.Fill(ds);
+                    publishes_dgv.Columns.Clear();
+
+                    publishes_dgv.DataSource = ds.Tables[0];
+                    publishes_dgv.Columns[0].AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
+                }
+
+                panel1.Enabled = true;
+                publishes_dgv.Enabled = true;
+                authors_dgv.Enabled = true;
+                conn.Close();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message);
+                conn.Close();
+            }
+        }
+
+        private void books_dgv_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
+        {
+            //информация
+            if (e.RowIndex < 0) return;
+            //string pb_id = shop_books_dgv.Rows[e.RowIndex].Cells[0].Value.ToString();
+            selected_book_id = (int)books_dgv.Rows[e.RowIndex].Cells[0].Value;
+            UpdateBookInfo();
         }
     }
 }
