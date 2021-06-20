@@ -18,6 +18,11 @@ CREATE TABLE countries (
 	country TEXT UNIQUE NOT NULL
 );
 
+CREATE DOMAIN correct_date AS date
+CHECK(
+   VALUE <= CURRENT_DATE
+);
+
 CREATE TABLE cities (
 	id integer PRIMARY KEY,
 	city TEXT NOT NULL,
@@ -71,8 +76,8 @@ CREATE TABLE authors (
 	surname TEXT NOT NULL,
 	patronymic TEXT NOT NULL,
 	country_id integer NOT NULL,
-	birthday date NOT NULL,
-	death date,
+	birthday correct_date NOT NULL,
+	death correct_date,
 	FOREIGN KEY (country_id) REFERENCES countries (id) ON DELETE CASCADE
 );
 
@@ -99,7 +104,7 @@ CREATE TABLE shop_books (
 	publish_book_id integer NOT NULL,
 	price numeric NOT NULL CHECK (price > 0),
 	count integer NOT NULL CHECK (count > 0),
-	date_come date NOT NULL,
+	date_come correct_date NOT NULL,
 	FOREIGN KEY (shop_id) REFERENCES shops (id) ON DELETE CASCADE,
 	FOREIGN KEY (publish_book_id) REFERENCES publish_books (id) ON DELETE CASCADE
 );
