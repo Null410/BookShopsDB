@@ -13,55 +13,88 @@ namespace BookShops
 {
     public partial class Seller : UserControl
     {
-        NpgsqlConnection conn = null;        
-        public Seller(string conn_param)
+        NpgsqlConnection conn = null;
+        SBFilterParams sbFilter = null;
+        int selected_publish_book_id;
+        public Seller(NpgsqlConnection conn)
         {
             InitializeComponent();
-            conn = new NpgsqlConnection(conn_param);
-            updateBooks();
-            panel1.Enabled = false;
-            come_info_dgv.Enabled = false;
+            this.conn = conn;
+            updateBooks();            
         }
 
         private void button7_Click(object sender, EventArgs e)
         {
-            
-            /*try
+            //параметры фильтра
+            if (sbFilter != null)
             {
-                var sql = "DELETE FROM books;";
-                var cmd = new NpgsqlCommand(sql, conn);
-                cmd.ExecuteNonQuery();
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show(ex.Message,
-                            "Ошибка",
-                            MessageBoxButtons.OK,
-                            MessageBoxIcon.Error);
+                button7.Text = "Фильтр";
+                sbFilter = null;
+                updateBooks();
                 return;
-            }*/
+            }
+            //выбор параметров
+            using (var Filter = new ShopBooksFilter(conn))
+            {
+                if (Filter.ShowDialog() != DialogResult.OK)
+                    return;
+                sbFilter = Filter.SBFilter;
+            }
+            button7.Text = "Сбросить";
+            updateBooks();
         }
 
         private void clearInfo()
         {
+            selected_publish_book_id = 0;
             name_tb.Clear();
             publish_tb.Clear();
             year_publish_tb.Clear();
             language_tb.Clear();
             authors_lb.Items.Clear();
             come_info_dgv.DataSource = null;
-            come_info_dgv.Rows.Clear();
             panel1.Enabled = false;
-;       }
+        }
 
         private void updateBooks()
         {
-           try
-           {
+            clearInfo();
+            try
+            {
                 conn.Open();
                 string sql = "SELECT DISTINCT(pb.id) \"№\", b.name \"Книга\" FROM shop_books sb" +
                     " JOIN publish_books pb ON pb.id = publish_book_id" +
-                    " JOIN books b ON b.id = pb.book_id;";
+                    " JOIN books b ON b.id = pb.book_id ";
+                if (sbFilter != null)
+                {
+                    //добавить параметры фильтра
+                    sql += " WHERE true";
+                    if (sbFilter.Name != null)
+                        sql += $" b.name = '{sbFilter.Name}'";
+                    if (sbFilter.Language_id != -1)
+                        sql += $" AND b.language_id = {sbFilter.Language_id}";
+                    if (sbFilter.Author_id != -1)
+                    {
+                        if (sbFilter.Author_id == 0)
+                        {
+                            sql += $" AND array_length(b.authors, 1) = 0";
+                        }
+                        else
+                        {
+                            sql += $" AND {sbFilter.Author_id} = any(b.authors)";
+                        }
+                    }
+                    if (sbFilter.Publish_id != -1)
+                        sql += $" AND pb.publish_id = {sbFilter.Publish_id}";
+                    if (sbFilter.Year_publish != -1)
+                        sql += $" AND pb.year_publish = {sbFilter.Year_publish}";
+                    if (sbFilter.Price != -1)
+                        sql += $" AND sb.price = {sbFilter.Price}";
+                    if (sbFilter.Count != -1)
+                        sql += $" AND sb.count = {sbFilter.Count}";
+                    if (sbFilter.Date_come != null)
+                        sql += $" AND date_come = '{sbFilter.Date_come}'";
+                }
                 var cmd = new NpgsqlCommand(sql, conn);
                 using (var da = new NpgsqlDataAdapter(sql, conn))
                 {
@@ -73,25 +106,24 @@ namespace BookShops
                     shop_books_dgv.Columns[0].AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
                 }
                 conn.Close();
-           }
-           catch(Exception ex)
-           {
-                MessageBox.Show("Что-то пошло не так: " + ex.Message,
-                    "Ошибка",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Error);
+            }
+            catch(Exception ex)
+            {
+                 MessageBox.Show("Что-то пошло не так: " + ex.Message,
+                     "Ошибка",
+                      MessageBoxButtons.OK,
+                     MessageBoxIcon.Error);
                 conn.Close();
-                this.ParentForm.Close();
             }
             
         }
 
         private void shop_books_dgv_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
         {
-            //MessageBox.Show("Строка: "+e.RowIndex);
             //информация
             if (e.RowIndex < 0) return;
             string pb_id = shop_books_dgv.Rows[e.RowIndex].Cells[0].Value.ToString();
+            selected_publish_book_id = (int)shop_books_dgv.Rows[e.RowIndex].Cells[0].Value;
             try
             {
                 conn.Open();
@@ -155,17 +187,13 @@ namespace BookShops
                     come_info_dgv.Columns[0].AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
                 }
 
-                conn.Close();
                 panel1.Enabled = true;
                 come_info_dgv.Enabled = true;
-                
+                conn.Close();
             }
             catch (Exception ex)
             {
                 MessageBox.Show(ex.Message);
-            }
-            finally
-            {
                 conn.Close();
             }
 
@@ -193,13 +221,13 @@ namespace BookShops
         private void button1_Click(object sender, EventArgs e)
         {
             //Удаление книги из магазина
+            int selectedCount = shop_books_dgv.SelectedRows.Count;
+            if (selectedCount == 0) return;
             NpgsqlTransaction trans = null;
             try
             {
                 conn.Open();
                 trans = conn.BeginTransaction();
-                int selectedCount = shop_books_dgv.SelectedRows.Count;
-                if (selectedCount == 0) return;
 
                 foreach (DataGridViewRow row in shop_books_dgv.SelectedRows)
                 {
@@ -215,13 +243,11 @@ namespace BookShops
                 trans.Commit();
                 conn.Close();
                 updateBooks();
-                panel1.Enabled = false;
-                come_info_dgv.Enabled = false;
-                clearInfo();
                 MessageBox.Show("Выбранные книги удалены из магазина!",
                     "Успешно",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Information);
+                
             }
             catch(Exception ex)
             {
@@ -231,11 +257,21 @@ namespace BookShops
                     "Ошибка",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Error);
+                conn.Close();
                 updateBooks();
-                panel1.Enabled = false;
-                clearInfo();
             }
 
+        }
+
+        private void button3_Click(object sender, EventArgs e)
+        {
+            /*int selectedCount = come_info_dgv.SelectedRows.Count;
+            if (selectedCount == 0) return;*/ 
+        }
+
+        private void button5_Click(object sender, EventArgs e)
+        {
+            //добавление поступления
         }
     }
 }
