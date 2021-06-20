@@ -173,5 +173,48 @@ namespace BookShops
             selected_book_id = (int)books_dgv.Rows[e.RowIndex].Cells[0].Value;
             UpdateBookInfo();
         }
+
+        private void button1_Click(object sender, EventArgs e)
+        {
+            //Удаление книги
+            int selectedCount = books_dgv.SelectedRows.Count;
+            if (selectedCount == 0) return;
+            NpgsqlTransaction trans = null;
+            try
+            {
+                conn.Open();
+                trans = conn.BeginTransaction();
+
+                foreach (DataGridViewRow row in books_dgv.SelectedRows)
+                {
+                    //удаляем
+                    string b_id = row.Cells[0].Value.ToString();
+                    var sql = $"DELETE FROM books WHERE id = {b_id};";
+                    //shop_books_dgv.Rows.RemoveAt(row.Index);
+                    var cmd = new NpgsqlCommand(sql, conn);
+                    cmd.Transaction = trans;
+                    cmd.ExecuteNonQuery();
+                }
+                trans.Commit();
+                conn.Close();
+                updateBooks();
+                MessageBox.Show("Выбранные книги удалены!",
+                    "Успешно",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information);
+
+            }
+            catch (Exception ex)
+            {
+                if (trans != null)
+                    trans.Rollback();
+                MessageBox.Show(ex.Message,
+                    "Ошибка",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+                conn.Close();
+                updateBooks();
+            }
+        }
     }
 }

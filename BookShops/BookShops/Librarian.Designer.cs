@@ -215,7 +215,7 @@
             // button6
             // 
             this.button6.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
-            this.button6.Location = new System.Drawing.Point(401, 227);
+            this.button6.Location = new System.Drawing.Point(401, 236);
             this.button6.Name = "button6";
             this.button6.Size = new System.Drawing.Size(75, 23);
             this.button6.TabIndex = 13;
@@ -258,7 +258,7 @@
             this.authors_dgv.Name = "authors_dgv";
             this.authors_dgv.ReadOnly = true;
             this.authors_dgv.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.authors_dgv.Size = new System.Drawing.Size(471, 110);
+            this.authors_dgv.Size = new System.Drawing.Size(471, 119);
             this.authors_dgv.TabIndex = 15;
             // 
             // tableLayoutPanel1
@@ -329,8 +329,9 @@
             this.button1.Name = "button1";
             this.button1.Size = new System.Drawing.Size(75, 23);
             this.button1.TabIndex = 17;
-            this.button1.Text = "button1";
+            this.button1.Text = "Удалить";
             this.button1.UseVisualStyleBackColor = true;
+            this.button1.Click += new System.EventHandler(this.button1_Click);
             // 
             // button2
             // 
