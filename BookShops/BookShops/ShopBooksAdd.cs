@@ -62,9 +62,9 @@ namespace BookShops
         }
         private void loadBooks()
         {
-            publish_book_cb.Items.Clear();
-            publish_book_cb.Items.Add(new IndexItem(0, "не выбрана"));
-            publish_book_cb.SelectedIndex = 0;
+            book_cb.Items.Clear();
+            book_cb.Items.Add(new IndexItem(0, "не выбрана"));
+            book_cb.SelectedIndex = 0;
             try
             {
                 conn.Open();
@@ -88,7 +88,7 @@ namespace BookShops
                 {
                     while(rdr.Read())
                     {
-                        publish_book_cb.Items.Add(new IndexItem(rdr.GetInt32(0),
+                        book_cb.Items.Add(new IndexItem(rdr.GetInt32(0),
                             rdr.GetString(1)));
                     }
                     rdr.Close();
@@ -110,7 +110,7 @@ namespace BookShops
         {
             if (book_id == 0) return;
 
-            publish_cb.Items.Clear();
+            publish_book_cb.Items.Clear();
             try
             {
                 conn.Open();
@@ -125,11 +125,11 @@ namespace BookShops
                 {
                     while (rdr.Read())
                     {
-                        publish_cb.Items.Add(new IndexItem(rdr.GetInt32(0),
+                        publish_book_cb.Items.Add(new IndexItem(rdr.GetInt32(0),
                            $" {rdr.GetString(1)} - {rdr.GetInt32(2)} г."));
                     }
-                    publish_cb.SelectedIndex = 0;
-                    publish_cb.Visible = true;
+                    publish_book_cb.SelectedIndex = 0;
+                    publish_book_cb.Visible = true;
 
                     rdr.Close();
                 }
@@ -157,15 +157,16 @@ namespace BookShops
 
         private void clearPublishes()
         {
-            publish_cb.Items.Clear();
-            publish_cb.Visible = false;
+            publish_book_cb.Items.Clear();
+            publish_book_cb.Visible = false;
             publish_book_id = 0;
         }
 
         private void loadComeInfo()
         {
-            
-
+            price_nud.Value = comeInfo.price;
+            count_nud.Value = comeInfo.count;
+            date_come_dtp.Value = comeInfo.date_come;
         }
 
         private void button5_Click_Change(object sender, EventArgs e)
@@ -177,7 +178,7 @@ namespace BookShops
                 string price = price_nud.Value.ToString().Replace(',', '.');
                 int count = (int)count_nud.Value;
                 string date_come = date_come_dtp.Value.ToString("yyyy-MM-dd");
-                string sql = $"UDPATE shop_books SET" +
+                string sql = $"UPDATE shop_books SET" +
                     $" price = {price}, count = {count}," +
                     $" date_come = '{date_come}'" +
                     $" WHERE id = {shop_book_id}";
@@ -238,7 +239,7 @@ namespace BookShops
 
         private void publish_book_cb_SelectedIndexChanged(object sender, EventArgs e)
         {
-            book_id = ((IndexItem)publish_book_cb.SelectedItem).id;
+            book_id = ((IndexItem)book_cb.SelectedItem).id;
             if (book_id == 0)
             {
                 clearBookInfo();
@@ -254,12 +255,6 @@ namespace BookShops
                 string sql = "SELECT l.language, b.authors FROM books b" +
                     " JOIN languages l ON l.id = b.language_id" +
                     $" WHERE b.id = {book_id}";
-                /*string sql = "SELECT p.name, l.language, pb.year_publish," +
-                    " b.authors FROM publish_books pb" +
-                    " JOIN books b ON b.id = pb.book_id" +
-                    " JOIN publishes p ON p.id = pb.publish_id" +
-                    " JOIN languages l ON l.id = b.language_id" +
-                   $" WHERE pb.id = {publish_book_id};";*/
                 var cmd = new NpgsqlCommand(sql, conn);
                 int[] authors;
                 using (NpgsqlDataReader rdr = cmd.ExecuteReader())
@@ -313,7 +308,7 @@ namespace BookShops
 
         private void publish_cb_SelectedIndexChanged(object sender, EventArgs e)
         {
-            publish_book_id = ((IndexItem)publish_cb.SelectedItem).id;
+            publish_book_id = ((IndexItem)publish_book_cb.SelectedItem).id;
         }
     }
 }

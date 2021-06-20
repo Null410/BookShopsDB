@@ -287,6 +287,28 @@ namespace BookShops
             }
             UpdateBookInfo();
         }
+
+        private void button4_Click(object sender, EventArgs e)
+        {
+            int selectedCount = come_info_dgv.SelectedRows.Count;
+            if (selectedCount == 0) return;
+            var selectedRow = come_info_dgv.SelectedRows[0];
+            ComeInfo comeInfo = new ComeInfo()
+            {
+                shop_book_id = (int)selectedRow.Cells[0].Value,
+                date_come = (DateTime)selectedRow.Cells[1].Value,
+                count = (int)selectedRow.Cells[2].Value,
+                price = (decimal)selectedRow.Cells[3].Value
+            };           
+
+            using (var ShopBookChange = new ShopBooksAdd(conn, selected_publish_book_id, comeInfo))
+            {
+                if (ShopBookChange.ShowDialog() != DialogResult.OK)
+                    return;
+            }
+            UpdateBookInfo();
+
+        }
     }
 
     public struct ComeInfo
