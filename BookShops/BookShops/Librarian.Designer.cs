@@ -350,8 +350,9 @@
             this.button7.Name = "button7";
             this.button7.Size = new System.Drawing.Size(67, 23);
             this.button7.TabIndex = 18;
-            this.button7.Text = "button6";
+            this.button7.Text = "Фильтр";
             this.button7.UseVisualStyleBackColor = true;
+            this.button7.Click += new System.EventHandler(this.button7_Click);
             // 
             // id_author
             // 

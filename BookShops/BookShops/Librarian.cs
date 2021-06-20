@@ -43,39 +43,38 @@ namespace BookShops
             try
             {
                 conn.Open();
-                string sql = "SELECT id \"№\", name \"Книга\" FROM books b LIMIT 100;";
+                string sql = "SELECT id \"№\", name \"Книга\" FROM books b";
                 if (bFilter != null)
                 {
-                    /*
-                    //добавить параметры фильтра
-                    sql += " WHERE true";
-                    if (sbFilter.Name != null)
-                        sql += $" AND b.name = '{sbFilter.Name}'";
-                    if (sbFilter.Language_id != -1)
-                        sql += $" AND b.language_id = {sbFilter.Language_id}";
-                    if (sbFilter.Author_id != -1)
+                    if (bFilter.Publish_id != -1 || bFilter.Year_publish != -1)
                     {
-                        if (sbFilter.Author_id == 0)
+                        sql = "SELECT DISTINCT(b.id) \"№\", name \"Книга\" FROM books b" +
+                            " JOIN publish_books pb ON b.id = pb.book_id";
+                    }
+                        //добавить параметры фильтра
+                        sql += " WHERE true";
+                    if (bFilter.Name != null)
+                        sql += $" AND b.name = '{bFilter.Name}'";
+                    if (bFilter.Language_id != -1)
+                        sql += $" AND b.language_id = {bFilter.Language_id}";
+                    if (bFilter.Author_id != -1)
+                    {
+                        if (bFilter.Author_id == 0)
                         {
                             sql += $" AND array_length(b.authors, 1) = 0";
                         }
                         else
                         {
-                            sql += $" AND {sbFilter.Author_id} = any(b.authors)";
+                            sql += $" AND {bFilter.Author_id} = any(b.authors)";
                         }
                     }
-                    if (sbFilter.Publish_id != -1)
-                        sql += $" AND pb.publish_id = {sbFilter.Publish_id}";
-                    if (sbFilter.Year_publish != -1)
-                        sql += $" AND pb.year_publish = {sbFilter.Year_publish}";
-                    if (sbFilter.Price != -1)
-                        sql += $" AND sb.price = {sbFilter.Price}";
-                    if (sbFilter.Count != -1)
-                        sql += $" AND sb.count = {sbFilter.Count}";
-                    if (sbFilter.Date_come != null)
-                        sql += $" AND date_come = '{sbFilter.Date_come}'";
-                    */
+                    if (bFilter.Publish_id != -1)
+                        sql += $" AND pb.publish_id = {bFilter.Publish_id}";
+                    if (bFilter.Year_publish != -1)
+                        sql += $" AND pb.year_publish = {bFilter.Year_publish}";
+                    
                 }
+                sql += " LIMIT 100";
                 var cmd = new NpgsqlCommand(sql, conn);
                 using (var da = new NpgsqlDataAdapter(sql, conn))
                 {
@@ -215,6 +214,27 @@ namespace BookShops
                 conn.Close();
                 updateBooks();
             }
+        }
+
+        private void button7_Click(object sender, EventArgs e)
+        {
+            //параметры фильтра
+            if (bFilter != null)
+            {
+                button7.Text = "Фильтр";
+                bFilter = null;
+                updateBooks();
+                return;
+            }
+            //выбор параметров
+            using (var Filter = new BooksFilter(conn))
+            {
+                if (Filter.ShowDialog() != DialogResult.OK)
+                    return;
+                bFilter = Filter.BFilter;
+            }
+            button7.Text = "Сбросить";
+            updateBooks();
         }
     }
 }

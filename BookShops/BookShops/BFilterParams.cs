@@ -36,8 +36,6 @@ namespace BookShops
                     f.Author_id == Author_id &&
                     f.Publish_id == Publish_id &&
                     f.Year_publish == Year_publish;
-
-
         }
     }
 }
