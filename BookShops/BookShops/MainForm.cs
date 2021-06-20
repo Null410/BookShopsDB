@@ -17,12 +17,14 @@ namespace BookShops
         string conn_param;
         NpgsqlConnection conn = null;
         string role;
-        public MainForm(string conn_param, string role)
+        static public int shop_id;
+        public MainForm(string conn_param, string role, int shop_id = 0)
         {
             InitializeComponent();
             //this.conn = conn;
             this.role = role;
             this.conn_param = conn_param;
+            MainForm.shop_id = shop_id;
             conn = new NpgsqlConnection(conn_param);
             //conn.Open();
             setUserForm();

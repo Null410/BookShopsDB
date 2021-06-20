@@ -122,8 +122,14 @@ namespace BookShops
         {
             //информация
             if (e.RowIndex < 0) return;
-            string pb_id = shop_books_dgv.Rows[e.RowIndex].Cells[0].Value.ToString();
+            //string pb_id = shop_books_dgv.Rows[e.RowIndex].Cells[0].Value.ToString();
             selected_publish_book_id = (int)shop_books_dgv.Rows[e.RowIndex].Cells[0].Value;
+            UpdateBookInfo();
+        }
+
+        private void UpdateBookInfo()
+        {
+            
             try
             {
                 conn.Open();
@@ -133,7 +139,7 @@ namespace BookShops
                     " JOIN books b ON b.id = pb.book_id" +
                     " JOIN publishes p ON p.id = pb.publish_id" +
                     " JOIN languages l ON l.id = b.language_id" +
-                   $" WHERE pb.id = {pb_id};";
+                   $" WHERE pb.id = {selected_publish_book_id};";
                 var cmd = new NpgsqlCommand(sql, conn);
                 int[] authors;
                 using (NpgsqlDataReader rdr = cmd.ExecuteReader())
@@ -153,12 +159,7 @@ namespace BookShops
                 //авторы
                 if (authors.Length != 0)
                 {
-                    /*sql = "SELECT a.surname, a.name, a.patronymic" +
-                        " FROM publish_books pb" +
-                        " JOIN books b ON b.id = pb.book_id" +
-                        " JOIN authors a ON a.id = any(b.authors)" +
-                       $" WHERE pb.id = {pb_id};";*/
-                    sql = "SELECT surname, name, patronymic FROM authors" +
+                    sql = "SELECT surname, name, patronymic, birthday FROM authors" +
                         $" WHERE id = any(ARRAY[{arrayToString(authors)}]);";
                     cmd = new NpgsqlCommand(sql, conn);
                     using (NpgsqlDataReader rdr = cmd.ExecuteReader())
@@ -166,8 +167,9 @@ namespace BookShops
                         authors_lb.Items.Clear();
                         while (rdr.Read())
                         {
-                            authors_lb.Items.Add( $"{rdr.GetString(0)} {rdr.GetString(1)}" +
-                                $" {rdr.GetString(2)}");
+                            string birthday = rdr.GetDateTime(3).ToString("dd.MM.yyy");
+                            authors_lb.Items.Add($"{rdr.GetString(0)} {rdr.GetString(1)}" +
+                                $" {rdr.GetString(2)} ({birthday})");
                         }
 
                         rdr.Close();
@@ -176,7 +178,7 @@ namespace BookShops
                 //поступление
                 sql = "SELECT id \"№\", date_come \"Дата поступления\"," +
                     " count \"Количество\", price \"Цена\" FROM shop_books" +
-                        $" WHERE publish_book_id = {pb_id};";
+                        $" WHERE publish_book_id = {selected_publish_book_id};";
                 using (var da = new NpgsqlDataAdapter(sql, conn))
                 {
                     DataSet ds = new DataSet();
@@ -196,10 +198,9 @@ namespace BookShops
                 MessageBox.Show(ex.Message);
                 conn.Close();
             }
-
         }
        
-        private string arrayToString(int[] array)
+        static public string arrayToString(int[] array)
         {
             string arr = string.Empty;
             int arrayLength = array.Length;
@@ -216,6 +217,14 @@ namespace BookShops
         private void button2_Click(object sender, EventArgs e)
         {
             //Добавление книги в магазин
+            using (var ShopBookAdd = new ShopBooksAdd(conn))
+            {
+                if (ShopBookAdd.ShowDialog() != DialogResult.OK)
+                    return;
+            }
+            updateBooks();
+            MessageBox.Show("Книга добавлена в магазин!", "Успешно",
+                MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
 
         private void button1_Click(object sender, EventArgs e)
@@ -272,6 +281,28 @@ namespace BookShops
         private void button5_Click(object sender, EventArgs e)
         {
             //добавление поступления
+            using (var ShopBookAdd = new ShopBooksAdd(conn, selected_publish_book_id))
+            {
+                if (ShopBookAdd.ShowDialog() != DialogResult.OK)
+                    return;
+            }
+            UpdateBookInfo();
+        }
+    }
+
+    public struct ComeInfo
+    {
+        public int shop_book_id;
+        public decimal price;
+        public int count;
+        public DateTime date_come;
+        public ComeInfo(int shop_book_id, decimal price, int count,
+            DateTime date_come)
+        {
+            this.shop_book_id = shop_book_id;
+            this.price = price;
+            this.count = count;
+            this.date_come = date_come;
         }
     }
 }

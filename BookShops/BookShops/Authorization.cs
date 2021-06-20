@@ -10,6 +10,7 @@ namespace BookShops
         string conn_param;
         string role;
         string login;
+        int shop_id = 0;
 
         public Authorization()
         {
@@ -42,7 +43,7 @@ namespace BookShops
             this.Hide();
             login_tb.Clear();
             password_tb.Clear();
-            new MainForm(conn_param, role).ShowDialog();
+            new MainForm(conn_param, role, shop_id).ShowDialog();
             this.Show();
         }
 
@@ -53,9 +54,10 @@ namespace BookShops
             try
             {
                 conn.Open();
-                //роль пользователя
-                var sql = "SELECT role FROM roles WHERE id = (SELECT role_id FROM workers" +
-                    $" WHERE login = '{login}');";
+                //роль пользователя и магазин
+                var sql = "SELECT r.role, w.shop_id FROM workers w" +
+                    " JOIN roles r ON r.id = w.role_id" +
+                    $" WHERE w.login = '{login}';";
                 var cmd = new NpgsqlCommand(sql, conn);
                 using (NpgsqlDataReader rdr = cmd.ExecuteReader())
                 {
@@ -68,6 +70,7 @@ namespace BookShops
                         return false;
                     }
                     role = rdr.GetString(0);
+                    shop_id = rdr.GetInt32(1);
                     rdr.Close();
                 }
                 conn.Close();

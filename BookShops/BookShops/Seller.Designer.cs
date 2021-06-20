@@ -70,7 +70,7 @@
             this.button2.Name = "button2";
             this.button2.Size = new System.Drawing.Size(75, 23);
             this.button2.TabIndex = 13;
-            this.button2.Text = "button2";
+            this.button2.Text = "Добавить";
             this.button2.UseVisualStyleBackColor = true;
             this.button2.Click += new System.EventHandler(this.button2_Click);
             // 
@@ -275,6 +275,8 @@
             this.price});
             this.come_info_dgv.Location = new System.Drawing.Point(3, 238);
             this.come_info_dgv.Name = "come_info_dgv";
+            this.come_info_dgv.ReadOnly = true;
+            this.come_info_dgv.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.come_info_dgv.Size = new System.Drawing.Size(405, 158);
             this.come_info_dgv.TabIndex = 5;
             // 
