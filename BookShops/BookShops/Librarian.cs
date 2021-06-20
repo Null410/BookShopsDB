@@ -236,5 +236,48 @@ namespace BookShops
             button7.Text = "Сбросить";
             updateBooks();
         }
+
+        private void button3_Click(object sender, EventArgs e)
+        {
+            int selectedCount = publishes_dgv.SelectedRows.Count;
+            if (selectedCount == 0) return;
+            NpgsqlTransaction trans = null;
+            try
+            {
+                conn.Open();
+                trans = conn.BeginTransaction();
+
+                foreach (DataGridViewRow row in publishes_dgv.SelectedRows)
+                {
+
+                    //удаляем
+                    string pb_id = row.Cells[0].Value.ToString();
+                    var sql = $"DELETE FROM publish_books WHERE id = {pb_id};";
+                    //shop_books_dgv.Rows.RemoveAt(row.Index);
+                    var cmd = new NpgsqlCommand(sql, conn);
+                    cmd.Transaction = trans;
+                    cmd.ExecuteNonQuery();
+                }
+                trans.Commit();
+                conn.Close();
+                UpdateBookInfo();
+                MessageBox.Show("Выбранные издательства книги удалены!",
+                    "Успешно",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information);
+
+            }
+            catch (Exception ex)
+            {
+                if (trans != null)
+                    trans.Rollback();
+                MessageBox.Show(ex.Message,
+                    "Ошибка",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+                conn.Close();
+                //updateBooks();
+            }
+        }
     }
 }
