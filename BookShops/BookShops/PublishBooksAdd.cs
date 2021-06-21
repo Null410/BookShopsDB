@@ -17,7 +17,6 @@ namespace BookShops
         int publish_book_id = 0;
         int publish_id = 0;
         int book_id = 0;
-        public SBFilterParams SBFilter {get; set; }
         
         public PublishBooksAdd(NpgsqlConnection conn, int book_id)
         {
@@ -54,7 +53,7 @@ namespace BookShops
             try
             {
                 conn.Open();
-                //авторы
+                
                 string sql = "SELECT publish_id, year_publish FROM publish_books" +
                     $" WHERE id = {publish_book_id}";
                 var cmd = new NpgsqlCommand(sql, conn);

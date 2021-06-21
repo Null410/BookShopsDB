@@ -43,9 +43,9 @@ BEGIN
 	END IF;
 	NEW.password = md5(NEW.password);
 return NEW;
-EXCEPTION
+/*EXCEPTION
 	WHEN others THEN
-	RAISE EXCEPTION 'Ошибка. Что-то пошло не так!';
+	RAISE EXCEPTION 'Ошибка. Что-то пошло не так!';*/
 END;
 $$ LANGUAGE  plpgsql;
 
@@ -121,9 +121,10 @@ BEGIN
 		END IF;
 	END IF;
 return NEW;
-EXCEPTION
+/*EXCEPTION
 	WHEN others THEN
 	RAISE EXCEPTION 'Ошибка. Что-то пошло не так!';
+*/
 END;
 $$ LANGUAGE  plpgsql;
 
@@ -143,9 +144,9 @@ BEGIN
 	--удаляем пользователя
 	EXECUTE FORMAT('DROP USER "%I"', OLD.login);
 return OLD;
-EXCEPTION
+/*EXCEPTION
 	WHEN others THEN
-	RAISE EXCEPTION 'Ошибка. Что-то пошло не так!';
+	RAISE EXCEPTION 'Ошибка. Что-то пошло не так!';*/
 END;
 $$ LANGUAGE  plpgsql;
 

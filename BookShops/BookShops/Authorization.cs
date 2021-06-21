@@ -70,7 +70,10 @@ namespace BookShops
                         return false;
                     }
                     role = rdr.GetString(0);
-                    shop_id = rdr.GetInt32(1);
+                    var s = rdr.GetValue(1);
+                    
+                    if (rdr.GetValue(1) != DBNull.Value)
+                        shop_id = rdr.GetInt32(1);
                     rdr.Close();
                 }
                 conn.Close();

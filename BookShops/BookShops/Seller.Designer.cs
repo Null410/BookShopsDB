@@ -358,11 +358,11 @@
             this.shop_books_dgv.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.id_pb,
             this.name});
-            this.shop_books_dgv.Location = new System.Drawing.Point(15, 31);
+            this.shop_books_dgv.Location = new System.Drawing.Point(15, 34);
             this.shop_books_dgv.Name = "shop_books_dgv";
             this.shop_books_dgv.ReadOnly = true;
             this.shop_books_dgv.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.shop_books_dgv.Size = new System.Drawing.Size(290, 368);
+            this.shop_books_dgv.Size = new System.Drawing.Size(290, 365);
             this.shop_books_dgv.TabIndex = 9;
             this.shop_books_dgv.CellDoubleClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.shop_books_dgv_CellDoubleClick);
             // 

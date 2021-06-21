@@ -14,6 +14,7 @@ namespace BookShops
     public partial class MainForm : Form
     {
         // NpgsqlConnection conn;
+        UserControl user = null;
         string conn_param;
         NpgsqlConnection conn = null;
         string role;
@@ -32,12 +33,10 @@ namespace BookShops
 
         private void setUserForm()
         {
-            UserControl user = null;
-            
             switch (role)
             {
                 case "admin":
-                    //user = new Admin();
+                    user = new Admin(conn);
                     Text = "Администратор";
                     break;
                 case "seller":

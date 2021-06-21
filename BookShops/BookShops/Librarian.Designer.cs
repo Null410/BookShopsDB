@@ -94,11 +94,11 @@
             this.books_dgv.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.id_pb,
             this.name});
-            this.books_dgv.Location = new System.Drawing.Point(19, 44);
+            this.books_dgv.Location = new System.Drawing.Point(19, 47);
             this.books_dgv.Name = "books_dgv";
             this.books_dgv.ReadOnly = true;
             this.books_dgv.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.books_dgv.Size = new System.Drawing.Size(313, 427);
+            this.books_dgv.Size = new System.Drawing.Size(313, 424);
             this.books_dgv.TabIndex = 14;
             this.books_dgv.CellDoubleClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.books_dgv_CellDoubleClick);
             // 
@@ -135,7 +135,8 @@
             // publishes_dgv
             // 
             this.publishes_dgv.AllowUserToAddRows = false;
-            this.publishes_dgv.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left) 
+            this.publishes_dgv.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.publishes_dgv.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.publishes_dgv.BackgroundColor = System.Drawing.Color.White;
@@ -179,8 +180,10 @@
             // 
             // label3
             // 
+            this.label3.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left)));
             this.label3.AutoSize = true;
-            this.label3.Location = new System.Drawing.Point(3, 258);
+            this.label3.Location = new System.Drawing.Point(3, 261);
             this.label3.Name = "label3";
             this.label3.Size = new System.Drawing.Size(82, 13);
             this.label3.TabIndex = 7;
@@ -211,7 +214,7 @@
             // label7
             // 
             this.label7.AutoSize = true;
-            this.label7.Location = new System.Drawing.Point(7, 86);
+            this.label7.Location = new System.Drawing.Point(7, 89);
             this.label7.Name = "label7";
             this.label7.Size = new System.Drawing.Size(48, 13);
             this.label7.TabIndex = 1;
@@ -219,8 +222,8 @@
             // 
             // button6
             // 
-            this.button6.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
-            this.button6.Location = new System.Drawing.Point(401, 236);
+            this.button6.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.button6.Location = new System.Drawing.Point(401, 239);
             this.button6.Name = "button6";
             this.button6.Size = new System.Drawing.Size(75, 23);
             this.button6.TabIndex = 13;
@@ -251,8 +254,7 @@
             // authors_dgv
             // 
             this.authors_dgv.AllowUserToAddRows = false;
-            this.authors_dgv.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
+            this.authors_dgv.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.authors_dgv.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.authors_dgv.BackgroundColor = System.Drawing.Color.White;
@@ -262,7 +264,7 @@
             this.FIO,
             this.birthday,
             this.Column1});
-            this.authors_dgv.Location = new System.Drawing.Point(5, 111);
+            this.authors_dgv.Location = new System.Drawing.Point(5, 114);
             this.authors_dgv.Name = "authors_dgv";
             this.authors_dgv.ReadOnly = true;
             this.authors_dgv.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
