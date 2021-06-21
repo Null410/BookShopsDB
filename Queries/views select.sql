@@ -60,15 +60,21 @@ JOIN shop_books sb ON pb.id = sb.publish_book_id
 GROUP BY pb.id;
 
 ---итоговый запрос без условия c итоговыми данными вида: «всего», «в том числе»;
---всего магазинов в каждом районе
-CREATE OR REPLACE VIEW district_shops_count("Идентификатор", "Район",
-											"Всего магазинов") AS
-SELECT d.id, d.district, COUNT(*)
+--всего магазинов в каждом районе и отдельно для каждого типа
+CREATE OR REPLACE VIEW district_shops_all_and_types_count
+("Идентификатор", "Район", "Всего магазинов", "Тип", "Всего по типу") AS
+SELECT d.id, d.district,ds.count, t.type, COUNT(*)
 FROM districts d JOIN shops s ON d.id = s.district_id
-GROUP BY d.id;
+JOIN types t ON t.id = s.type_id
+JOIN	(SELECT d.id d_id, COUNT(*) count
+		FROM districts d JOIN shops s ON d.id = s.district_id
+		GROUP BY d.id) ds 
+ON ds.d_id = d.id
+GROUP BY d.id, t.type, ds.count
+ORDER BY 2, 4;
 
 ---запрос на запросе по принципу итогового запроса;
---всего издательст для каждой книги
+--всего издательств для каждой книги
 CREATE OR REPLACE VIEW book_publishes_count("Идентификатор", "Название книги",
 										    "Всего издательств") AS
 SELECT b.id, b.name, COUNT(*)
