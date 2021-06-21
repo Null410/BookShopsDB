@@ -38,12 +38,15 @@ namespace BookShops
             {
                 case "admin":
                     //user = new Admin();
+                    Text = "Администратор";
                     break;
                 case "seller":
                     user = new Seller(conn);
+                    Text = "Продавец";
                     break;
                 case "librarian":
                     user = new Librarian(conn);
+                    Text = "Библиотекарь";
                     break;
                 default:
                     Close();

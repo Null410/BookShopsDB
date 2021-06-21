@@ -69,6 +69,7 @@ namespace BookShops
                 {
                     if (language_id != ((IndexItem)item).id) continue;
                     language_cb.SelectedItem = item;
+                    break;
                 }
                 if (authors_arr.Length == 0)
                 {
@@ -306,12 +307,5 @@ namespace BookShops
                 conn.Close();
             }
         }
-
-        private void button5_Click(object sender, EventArgs e)
-        {
-
-        }
     }
-
-
 }

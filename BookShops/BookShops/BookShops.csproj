@@ -126,6 +126,12 @@
     <Compile Include="BooksFilter.Designer.cs">
       <DependentUpon>BooksFilter.cs</DependentUpon>
     </Compile>
+    <Compile Include="PublishBooksAdd.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="PublishBooksAdd.Designer.cs">
+      <DependentUpon>PublishBooksAdd.cs</DependentUpon>
+    </Compile>
     <Compile Include="ShopBooksFilter.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -161,6 +167,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="BooksFilter.resx">
       <DependentUpon>BooksFilter.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PublishBooksAdd.resx">
+      <DependentUpon>PublishBooksAdd.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="ShopBooksFilter.resx">
       <DependentUpon>ShopBooksFilter.cs</DependentUpon>

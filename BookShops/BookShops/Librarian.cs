@@ -264,6 +264,13 @@ namespace BookShops
                 }
                 trans.Commit();
                 conn.Close();
+                
+                if (bFilter != null)
+                    if (bFilter.Publish_id != -1 ||
+                        bFilter.Year_publish != -1)
+                    {
+                        updateBooks(false);
+                    }
                 UpdateBookInfo();
                 MessageBox.Show("Выбранные издательства книги удалены!",
                     "Успешно",
@@ -316,6 +323,47 @@ namespace BookShops
                 }
             UpdateBookInfo();
             MessageBox.Show("Данные книги изменены!",
+                    "Успешно",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information);
+        }
+
+        private void button5_Click(object sender, EventArgs e)
+        {
+            //добавление поступления
+            using (var PublishBookAdd = new PublishBooksAdd(conn, selected_book_id))
+            {
+                if (PublishBookAdd.ShowDialog() != DialogResult.OK)
+                    return;
+            }
+            UpdateBookInfo();
+            MessageBox.Show("Данные об издательстве книги добавлены!",
+                    "Успешно",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information);
+        }
+
+        private void button4_Click(object sender, EventArgs e)
+        {
+            int selectedCount = publishes_dgv.SelectedRows.Count;
+            if (selectedCount == 0) return;
+            int publish_book_id = (int)publishes_dgv.SelectedRows[0].Cells[0].Value;
+            
+            using (var PublishBookChange = new PublishBooksAdd(conn,
+                selected_book_id, publish_book_id))
+            {
+                if (PublishBookChange.ShowDialog() != DialogResult.OK)
+                    return;
+            }
+            if (bFilter != null)
+                if (bFilter.Publish_id != -1 ||
+                    bFilter.Year_publish != -1)
+                {
+                    updateBooks(false);
+                }
+
+            UpdateBookInfo();
+            MessageBox.Show("Данные о поступлении книги изменены!",
                     "Успешно",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Information);
