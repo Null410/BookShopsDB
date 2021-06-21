@@ -20,7 +20,6 @@ namespace BookShops
         {
             InitializeComponent();
             this.conn = conn;
-            this.conn = conn;
             this.button5.Click += new EventHandler(button5_Click_Add);
             //button5.Text = "Добавить";
             Text = "Добавить новую книгу";
@@ -30,37 +29,75 @@ namespace BookShops
 
         public BooksAdd(NpgsqlConnection conn, int book_id)
         {
+            InitializeComponent();
             this.book_id = book_id;
+            this.conn = conn;
             this.button5.Click +=
                     new EventHandler(button5_Click_Change);
             button5.Text = "Изменить";
             Text = "Изменить книгу";
+            fillParams();
             //загрузить данные книги по id
+            loadBooksInfo();
         }
-        /*
-        private void loadBooks()
+        
+        private void loadBooksInfo()
         {
-            book_cb.Items.Clear();
-            book_cb.Items.Add(new IndexItem(0, "не выбрана"));
-            book_cb.SelectedIndex = 0;
+            if (book_id == 0) return;
             try
             {
                 conn.Open();
-                string sql = "SELECT DISTINCT(b.id), b.name" +
-                    " FROM publish_books pb" +
-                    " JOIN books b ON b.id = pb.book_id" +
-                    " WHERE pb.id NOT IN (SELECT DISTINCT(publish_book_id) " +
-                    " FROM shop_books); ";
+                string sql = "SELECT name, language_id, authors" +
+                    $" FROM books WHERE id = {book_id} ";
                 var cmd = new NpgsqlCommand(sql, conn);
+                var language_id = 0;
+                int[] authors_arr;
+                using (NpgsqlDataReader rdr = cmd.ExecuteReader())
+                {
+                    if (!rdr.Read())
+                    {
+                        //удалена книга, вероятно
+                        throw (new Exception("Книга не найдена!"));
+                    }
+                    var name = rdr.GetString(0);
+                    language_id = rdr.GetInt32(1);
+                    authors_arr = (int[])rdr.GetValue(2);
+                    name_tb.Text = name;
+                    rdr.Close();
+                }
+                foreach (var item in language_cb.Items)
+                {
+                    if (language_id != ((IndexItem)item).id) continue;
+                    language_cb.SelectedItem = item;
+                }
+                if (authors_arr.Length == 0)
+                {
+                    conn.Close();
+                    return;
+                }
+                sql = "SELECT a.id, a.surname, a.name, a.patronymic," +
+                    " (SELECT country FROM countries WHERE id = a.country_id), " +
+                    " a.birthday, a.death FROM authors a " +
+                    $" WHERE a.id = any(ARRAY[{Seller.arrayToString(authors_arr)}]) ";
+                cmd = new NpgsqlCommand(sql, conn);
                 using (NpgsqlDataReader rdr = cmd.ExecuteReader())
                 {
                     while (rdr.Read())
                     {
-                        book_cb.Items.Add(new IndexItem(rdr.GetInt32(0),
-                            rdr.GetString(1)));
+                        var death = rdr.GetValue(6);
+                        if (death != null)
+                        {
+                            death = rdr.GetDateTime(6);
+                        }
+                        authors_dgv.Rows.Add(rdr.GetInt32(0),
+                            $"{rdr.GetString(1)} {rdr.GetString(2)} {rdr.GetString(3)}",
+                            rdr.GetString(4), rdr.GetDateTime(5).ToString("dd.MM.yyyy"),
+                            ((DateTime)death).ToString("dd.MM.yyyy"));
+                        authors.Add(rdr.GetInt32(0));
                     }
                     rdr.Close();
                 }
+
                 conn.Close();
             }
             catch (Exception ex)
@@ -72,8 +109,7 @@ namespace BookShops
                 conn.Close();
                 Close();
             }
-        }*/
-
+        }
         private void fillParams()
         {
             authors = new List<int>();
@@ -120,26 +156,31 @@ namespace BookShops
             }
         }
 
-        /*private void loadComeInfo()
-        {
-            price_nud.Value = comeInfo.price;
-            count_nud.Value = comeInfo.count;
-            date_come_dtp.Value = comeInfo.date_come;
-        }*/
-
         private void button5_Click_Change(object sender, EventArgs e)
         {
             if (book_id == 0) return;
-            /*try
+            var name = getName();
+            if (name == null) return;
+            var language_id = getLanguageId();
+            if (language_id == 0) return;
+            int[] authors_arr = authors.ToArray();
+            try
             {
                 conn.Open();
-                string price = price_nud.Value.ToString().Replace(',', '.');
-                int count = (int)count_nud.Value;
-                string date_come = date_come_dtp.Value.ToString("yyyy-MM-dd");
-                string sql = $"UPDATE shop_books SET" +
-                    $" price = {price}, count = {count}," +
-                    $" date_come = '{date_come}'" +
-                    $" WHERE id = {shop_book_id}";
+                string sql = $"UPDATE books SET" +
+                    $" name= '{name}'," +
+                    $" language_id = {language_id}," +
+                    $" authors = ";
+                if (authors_arr.Length == 0)
+                {
+                    sql += "null";
+                }
+                else
+                {
+                    sql += $"ARRAY[{Seller.arrayToString(authors_arr)}]";
+                }
+
+                    sql += $" WHERE id = {book_id}";
                 var cmd = new NpgsqlCommand(sql, conn);
                 cmd.ExecuteNonQuery();
                 conn.Close();
@@ -153,7 +194,7 @@ namespace BookShops
                     MessageBoxIcon.Error);
                 conn.Close();
                 Close();
-            }*/
+            }
 
         }
 
@@ -264,6 +305,11 @@ namespace BookShops
                 MessageBox.Show(ex.Message);
                 conn.Close();
             }
+        }
+
+        private void button5_Click(object sender, EventArgs e)
+        {
+
         }
     }
 

@@ -96,8 +96,11 @@ namespace BookShops
             }
 
         }
+
         private void UpdateBookInfo()
         {
+            authors_dgv.DataSource = null;
+            authors_dgv.Rows.Clear();
             try
             {
                 conn.Open();
@@ -161,6 +164,7 @@ namespace BookShops
             {
                 MessageBox.Show(ex.Message);
                 conn.Close();
+                updateBooks();
             }
         }
 
@@ -293,20 +297,24 @@ namespace BookShops
                 MessageBoxButtons.OK, MessageBoxIcon.Information);
             
         }
-    }
-    /*public struct BookInfo
-    {
-        public int id;
-        public int language_id;
-        public int count;
-        public DateTime date_come;
-        public BookInfo(int shop_book_id, decimal price, int count,
-            DateTime date_come)
+
+        private void button6_Click(object sender, EventArgs e)
         {
-            this.shop_book_id = shop_book_id;
-            this.price = price;
-            this.count = count;
-            this.date_come = date_come;
+            if (selected_book_id == 0) return;
+
+            using (var BookChange = new BooksAdd(conn, selected_book_id))
+            {
+                if (BookChange.ShowDialog() != DialogResult.OK)
+                    return;
+            }
+            var id = selected_book_id;
+            updateBooks();
+            selected_book_id = id;
+            UpdateBookInfo();
+            MessageBox.Show("Данные книги изменены!",
+                    "Успешно",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information);
         }
-    }*/
+    }
 }
