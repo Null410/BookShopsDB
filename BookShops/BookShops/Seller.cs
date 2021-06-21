@@ -89,7 +89,7 @@ namespace BookShops
                     if (sbFilter.Year_publish != -1)
                         sql += $" AND pb.year_publish = {sbFilter.Year_publish}";
                     if (sbFilter.Price != -1)
-                        sql += $" AND sb.price = {sbFilter.Price}";
+                        sql += $" AND sb.price = {sbFilter.Price.ToString().Replace(',', '.')}";
                     if (sbFilter.Count != -1)
                         sql += $" AND sb.count = {sbFilter.Count}";
                     if (sbFilter.Date_come != null)
