@@ -46,9 +46,9 @@ namespace BookShops
 
         private void fillParams()
         {
-            publish_cb.Items.Add(new IndexItem(-1, "не указано"));
-            language_cb.Items.Add(new IndexItem(-1, "не указан"));
-            author_cb.Items.Add(new IndexItem(-1, "не указан"));
+            publish_cb.Items.Add(new IndexItem(-1, "не выбрано"));
+            language_cb.Items.Add(new IndexItem(-1, "не выбран"));
+            author_cb.Items.Add(new IndexItem(-1, "не выбран"));
             author_cb.Items.Add(new IndexItem(0, "отсутствует"));
             publish_cb.SelectedIndex = author_cb.SelectedIndex 
                 = language_cb.SelectedIndex = 0;
@@ -96,8 +96,9 @@ namespace BookShops
                 {
                     while (rdr.Read())
                     {
-                        IndexItem author = new IndexItem(rdr.GetInt32(0), rdr.GetString(1));
-                        publish_cb.Items.Add(author);
+                        IndexItem publish = new IndexItem(rdr.GetInt32(0), 
+                           $"{rdr.GetString(1)},  {rdr.GetInt32(2)} г.о.");
+                        publish_cb.Items.Add(publish);
                     }
                     rdr.Close();
                 }

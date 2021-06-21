@@ -87,6 +87,12 @@
       <DependentUpon>Authorization.cs</DependentUpon>
     </Compile>
     <Compile Include="BFilterParams.cs" />
+    <Compile Include="BooksAdd.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="BooksAdd.Designer.cs">
+      <DependentUpon>BooksAdd.cs</DependentUpon>
+    </Compile>
     <Compile Include="Librarian.cs">
       <SubType>UserControl</SubType>
     </Compile>
@@ -128,6 +134,9 @@
     </Compile>
     <EmbeddedResource Include="Authorization.resx">
       <DependentUpon>Authorization.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="BooksAdd.resx">
+      <DependentUpon>BooksAdd.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Librarian.resx">
       <DependentUpon>Librarian.cs</DependentUpon>

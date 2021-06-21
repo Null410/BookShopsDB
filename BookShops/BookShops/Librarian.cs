@@ -74,7 +74,7 @@ namespace BookShops
                         sql += $" AND pb.year_publish = {bFilter.Year_publish}";
                     
                 }
-                sql += " LIMIT 100";
+                //sql += " LIMIT 100";
                 var cmd = new NpgsqlCommand(sql, conn);
                 using (var da = new NpgsqlDataAdapter(sql, conn))
                 {
@@ -279,5 +279,34 @@ namespace BookShops
                 //updateBooks();
             }
         }
+
+        private void button2_Click(object sender, EventArgs e)
+        {
+            //Добавление книги
+            using (var BookAdd = new BooksAdd(conn))
+            {
+                if (BookAdd.ShowDialog() != DialogResult.OK)
+                    return;
+            }
+            updateBooks();
+            MessageBox.Show("Книга добавлена!", "Успешно",
+                MessageBoxButtons.OK, MessageBoxIcon.Information);
+            
+        }
     }
+    /*public struct BookInfo
+    {
+        public int id;
+        public int language_id;
+        public int count;
+        public DateTime date_come;
+        public BookInfo(int shop_book_id, decimal price, int count,
+            DateTime date_come)
+        {
+            this.shop_book_id = shop_book_id;
+            this.price = price;
+            this.count = count;
+            this.date_come = date_come;
+        }
+    }*/
 }
