@@ -37,9 +37,9 @@ namespace BookShops
             panel1.Enabled = false;
         }
 
-        private void updateBooks()
+        private void updateBooks(bool isClearInto = true)
         {
-            clearInfo();
+            if (isClearInto) clearInfo();
             try
             {
                 conn.Open();
@@ -307,9 +307,13 @@ namespace BookShops
                 if (BookChange.ShowDialog() != DialogResult.OK)
                     return;
             }
-            var id = selected_book_id;
-            updateBooks();
-            selected_book_id = id;
+            if (bFilter != null)
+                if (bFilter.Name != null ||
+                    bFilter.Language_id != -1 ||
+                    bFilter.Author_id != -1)
+                {
+                    updateBooks(false);
+                }
             UpdateBookInfo();
             MessageBox.Show("Данные книги изменены!",
                     "Успешно",
