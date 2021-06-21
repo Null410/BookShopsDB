@@ -49,7 +49,7 @@ BEGIN
 						WHERE b.id = NEW.book_id);
 	IF year_birthday_ IS NOT NULL
 	THEN
-		IF year_birthday_ > year_publish_
+		IF year_birthday_ > NEW.year_publish
 		THEN
 			RAISE EXCEPTION 'Ошибка! Год публикации не может быть меньше 
 			года рождения хотя бы одного из авторов ';

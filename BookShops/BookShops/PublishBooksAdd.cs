@@ -179,17 +179,15 @@ namespace BookShops
 
         private void button5_Click_Change(object sender, EventArgs e)
         {
-            /*if (shop_book_id == 0) return;
+            if (publish_book_id == 0) return;
             try
             {
                 conn.Open();
-                string price = price_nud.Value.ToString().Replace(',', '.');
-                int count = (int)count_nud.Value;
-                string date_come = date_come_dtp.Value.ToString("yyyy-MM-dd");
-                string sql = $"UPDATE shop_books SET" +
-                    $" price = {price}, count = {count}," +
-                    $" date_come = '{date_come}'" +
-                    $" WHERE id = {shop_book_id}";
+                
+                string sql = $"UPDATE publish_books SET" +
+                    $" publish_id = {publish_id}," +
+                    $" year_publish = {(int)year_publish_nud.Value}" +
+                    $" WHERE id = {publish_book_id}";
                 var cmd = new NpgsqlCommand(sql, conn);
                 cmd.ExecuteNonQuery();
                 conn.Close();
@@ -202,26 +200,21 @@ namespace BookShops
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Error);
                 conn.Close();
-            DialogResult = DialogResult.Abort;
-                Close();
-            }*/
+           /* DialogResult = DialogResult.Abort;
+                Close();*/
+            }
 
         }
         private void button5_Click_Add(object sender, EventArgs e)
         {
-            /*
+            if (!checkPublish() || book_id == 0) return;
             try
             {
                 conn.Open();
-                string price = price_nud.Value.ToString().Replace(',', '.');
-                int count = (int)count_nud.Value;
-                string date_come = date_come_dtp.Value.ToString("yyyy-MM-dd");
-                string sql = $"INSERT INTO shop_books(shop_id, publish_book_id," +
-                    $" price, count, date_come) " +
-                    $"VALUES({MainForm.shop_id}, {publish_book_id}," +
-                    $" {price}," +
-                    $" {count}," +
-                    $" '{date_come}')";
+                string sql = $"INSERT INTO publish_books(book_id, publish_id," +
+                    $" year_publish) " +
+                    $"VALUES({book_id}, {publish_id}," +
+                    $" {(int)year_publish_nud.Value})";
                 var cmd = new NpgsqlCommand(sql, conn);
                 cmd.ExecuteNonQuery();
                 conn.Close();
@@ -235,7 +228,21 @@ namespace BookShops
                     MessageBoxIcon.Error);
 
                 conn.Close();
-            }*/
+            }
+        }
+
+        private bool checkPublish()
+        {
+            if (publish_id == 0)
+            {
+                MessageBox.Show(
+                    "Издательство не выбрано", "Ошибка",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+                return false;
+            }
+            return true;
+            
         }
         private void publish_cb_SelectedIndexChanged_1(object sender, EventArgs e)
         {
