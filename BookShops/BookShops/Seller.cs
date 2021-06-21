@@ -56,9 +56,9 @@ namespace BookShops
             panel1.Enabled = false;
         }
 
-        private void updateBooks()
+        private void updateBooks(bool isClearInfo = true)
         {
-            clearInfo();
+            if (isClearInfo) clearInfo();
             try
             {
                 conn.Open();
@@ -302,6 +302,13 @@ namespace BookShops
                 }
                 trans.Commit();
                 conn.Close();
+                if (sbFilter != null)
+                    if (sbFilter.Count != -1 ||
+                        sbFilter.Date_come != null ||
+                        sbFilter.Price != -1)
+                    {
+                        updateBooks(false);
+                    }
                 UpdateBookInfo();
                 MessageBox.Show("Выбранные данные удалены из поступления книг!",
                     "Успешно",
@@ -355,12 +362,19 @@ namespace BookShops
                 if (ShopBookChange.ShowDialog() != DialogResult.OK)
                     return;
             }
+            if (sbFilter != null)
+            if (sbFilter.Count != -1 ||
+                sbFilter.Date_come != null ||
+                sbFilter.Price != -1)
+            {
+                updateBooks(false);
+            }
+            
             UpdateBookInfo();
             MessageBox.Show("Данные о поступлении книги изменены!",
                     "Успешно",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Information);
-
         }
     }
 
