@@ -58,6 +58,16 @@ ROUND(AVG(price)::numeric,2)
 FROM publish_books pb
 JOIN shop_books sb ON pb.id = sb.publish_book_id
 GROUP BY pb.id;
+--число и общая стоимость поступивших в магазины книг, по годам
+--(для работников конкретно по их магазину)
+CREATE OR REPLACE VIEW shop_books_years_statistic ("Год",
+				"Количество","Общая стоимость (тыс.)") AS
+SELECT date_part('year', sb.date_come),
+SUM(sb.count),
+SUM(ROUND(price * count/1000, 2))
+FROM shop_books sb
+GROUP BY 1
+ORDER BY 1;
 
 ---итоговый запрос без условия c итоговыми данными вида: «всего», «в том числе»;
 --всего магазинов в каждом районе и отдельно для каждого типа
@@ -116,7 +126,7 @@ WHERE s.id NOT IN (SELECT DISTINCT(shop_id)
 				 FROM workers 
 				 WHERE shop_id IS NOT NULL);
 --(case)
---аворы - возраст/прожито лет
+--авторы - возраст/прожито лет
 CREATE OR REPLACE VIEW authors_age("Идентификатор", "Фамилия", 
 	"Имя", "Отчество", "Возраст/Прожито лет", "Дата смерти") AS
 SELECT a.id, surname, name, patronymic,
@@ -132,7 +142,7 @@ FROM authors a
 ORDER BY 2, 3, 4, 5;
 --(операциями над итоговыми данными)
 --процент книг по каждому языку
-CREATE OR REPLACE VIEW percent_books_languages("Идентификатор", "Язык", "Книг, %") AS
+CREATE OR REPLACE VIEW percent_books_languages("Идентификатор", "Язык", "Процент книг") AS
 SELECT l.id, language, (SELECT COUNT(*) FROM books 
 WHERE language_id=l.id)::float * 100/(SELECT COUNT(*) c FROM books)
 FROM languages l;
