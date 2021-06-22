@@ -60,6 +60,21 @@ namespace BookShops
         {
             conn.Close();
         }
+
+        private void выходToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            Close();
+        }
+
+        private void диаграммаToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            new ChartForm(conn, role).ShowDialog();
+        }
+
+        private void экспортToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+
+        }
     }
     struct IndexItem
     {
