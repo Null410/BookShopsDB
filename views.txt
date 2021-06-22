@@ -1,0 +1,28 @@
+Книги в продаже
+shop_books_view
+Издательства
+publishes_view
+Авторы
+authors_view
+Задействованные издательства
+used_publishes
+Задействованные языки
+used_languages
+Задействованные районы
+used_districts
+Число и общая стоимость поступивших в магазины книг, по годам
+shop_books_years_statistic
+Всего магазинов в каждом районе и отдельно для каждого типа
+district_shops_all_and_types_count
+Всего издательств для каждой книги
+book_publishes_count
+Стоимость и средняя стоимость книг издательства в магазинах
+publish_books_price_union_avg
+Издательства из городов магазинов
+publishes_from_shops_cities
+Магазины без работников
+shops_without_workers
+Авторы - возраст/прожито лет
+authors_age
+Процент книг по каждому языку
+percent_books_languages

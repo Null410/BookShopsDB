@@ -18,6 +18,7 @@ namespace BookShops
         NpgsqlConnection conn = null;
         string role;
         static public int shop_id;
+        string viewsFile = "views.txt";
         public MainForm(string conn_param, string role, int shop_id = 0)
         {
             InitializeComponent();
@@ -74,18 +75,28 @@ namespace BookShops
             if (role == "librarian")
             {
                 sql = "SELECT * FROM percent_books_languages";
-            } 
-            using (var da = new NpgsqlDataAdapter(sql, conn))
+            }
+            try
             {
-                DataTable dt = new DataTable();
-                da.Fill(dt);
-                var saveFileDialog = new SaveFileDialog();
-                saveFileDialog.Filter = "Excel(*.xlsx)|*.xlsx";
-                if (saveFileDialog.ShowDialog() == DialogResult.Cancel)
-                    return;
-                // получаем выбранный файл
-                string filename = saveFileDialog.FileName;
-                ExportToExcel(dt, filename);
+                using (var da = new NpgsqlDataAdapter(sql, conn))
+                {
+                    DataTable dt = new DataTable();
+                    da.Fill(dt);
+                    var saveFileDialog = new SaveFileDialog();
+                    saveFileDialog.Filter = "Excel(*.xlsx)|*.xlsx";
+                    if (saveFileDialog.ShowDialog() == DialogResult.Cancel)
+                        return;
+                    // получаем выбранный файл
+                    string filename = saveFileDialog.FileName;
+                    ExportToExcel(dt, filename);
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message,
+                        "Ошибка",
+                         MessageBoxButtons.OK,
+                        MessageBoxIcon.Error);
             }
         }
         private void ExportToExcel(DataTable tbl, string excelFilePath = null)
@@ -145,6 +156,21 @@ namespace BookShops
                       MessageBoxButtons.OK,
                      MessageBoxIcon.Error);
             }
+        }
+
+        private void toolStripMenuItem3_Click(object sender, EventArgs e)
+        {
+            MainPanel.Controls.Clear();
+        }
+
+        private void toolStripMenuItem4_Click(object sender, EventArgs e)
+        {
+            MainPanel.Controls.Add(user);
+        }
+
+        private void представленияToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            new Queries(conn, viewsFile).ShowDialog();
         }
     }
 

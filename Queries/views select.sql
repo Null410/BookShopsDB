@@ -1,10 +1,22 @@
 --симметричное внутреннее соединение без условия (три запроса); 
---1--
+/*(--1--
 --работники магазинов
 CREATE OR REPLACE VIEW shops_workers ("Идентификатор", "Логин") AS
 SELECT r.id, login,
 role "Роль", shop_id "Магазин" FROM workers  w
 INNER JOIN roles r ON role_id = r.id;
+--)*/
+--1--
+--Книги магазинов
+--(для работника конкретно по его магазину)
+CREATE OR REPLACE VIEW shop_books_view ("Идентификатор", "Магазин",
+			"Название книги", "Издательство", "Год издания") AS
+SELECT pb.id, s.shop_number, b.name, p.name, pb.year_publish
+FROM shop_books sb 
+INNER JOIN publish_books pb ON pb.id = sb.publish_book_id
+INNER JOIN shops s ON s.id = sb.shop_id
+INNER JOIN books b ON b.id = pb.book_id
+INNER JOIN publishes p ON p.id = pb.publish_id;
 --2--
 --издательства
 CREATE OR REPLACE VIEW publishes_view("Идентификатор", "Название",

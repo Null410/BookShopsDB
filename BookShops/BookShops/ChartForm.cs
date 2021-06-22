@@ -125,6 +125,7 @@ namespace BookShops
                 chart1.Series[1].LabelBorderColor = Color.Black;
             chart1.Series[0].BorderColor =
                 chart1.Series[1].BorderColor = Color.Black;
+            chart1.Palette = ChartColorPalette.SeaGreen;
         }
     }
 }
