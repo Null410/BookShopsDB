@@ -58,7 +58,8 @@ CREATE TABLE shops (
 	type_id integer NOT NULL,
 	year_open year NOT NULL,
 	FOREIGN KEY (district_id) REFERENCES districts (id) ON DELETE CASCADE,
-	FOREIGN KEY (type_id) REFERENCES types (id) ON DELETE CASCADE
+	FOREIGN KEY (type_id) REFERENCES types (id) ON DELETE CASCADE,
+	UNIQUE(shop_number, district_id)
 );
 
 CREATE TABLE publishes (

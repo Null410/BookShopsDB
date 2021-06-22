@@ -80,7 +80,7 @@ namespace BookShops
                     while (rdr.Read())
                     {
                         var death = rdr.GetValue(6);
-                        if (death != null)
+                        if (death != DBNull.Value)
                         {
                             death = rdr.GetDateTime(6);
                         }

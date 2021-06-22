@@ -264,17 +264,15 @@ namespace BookShops
         {
             if (selected_shop_id == 0) return;
 
-            using (var BookChange = new BooksAdd(conn, selected_shop_id))
+            using (var ShopChange = new Shops(conn, selected_shop_id))
             {
-                if (BookChange.ShowDialog() != DialogResult.OK)
+                if (ShopChange.ShowDialog() != DialogResult.OK)
                     return;
             }
-            /*if (sFilter != null)
-                if (sFilter.Publish_id != -1 ||
-                    sFilter.Year_publish != -1)
+            if (sFilter != null)
                 {
                     updateShops(false);
-                }*/
+                }
             UpdateShopInfo();
             MessageBox.Show("Данные магазина изменены!",
                     "Успешно",

@@ -62,12 +62,63 @@ namespace BookShops
                 button5.Text = "Изменить";
                 checkBox1.Checked = false;
                 this.shop_id = shop_id;
-                /*this.button5.Click += new
-                EventHandler(this.button5_Click_Filter);*/
-                //fillParams();
+                this.button5.Click += new
+                EventHandler(this.button5_Click_Change);
+                fillParams();
             }
         }
 
+        private void fillParams()
+        {
+            if (shop_id == 0) return;
+            try
+            {
+                conn.Open();
+                string sql = "SELECT shop_number, district_id," +
+                    " type_id, year_open FROM shops" +
+                   $" WHERE id = {shop_id} ";
+                var cmd = new NpgsqlCommand(sql, conn);
+
+                using (NpgsqlDataReader rdr = cmd.ExecuteReader())
+                {
+                    if (!rdr.Read())
+                    {
+                        //удален магазин, вероятно
+                        throw (new Exception("магазин не найден!"));
+                    }
+                    var name = rdr.GetString(0);
+                    district_id = rdr.GetInt32(1);
+                    type_id = rdr.GetInt32(2);
+                    year_open_nud.Value = rdr.GetInt32(3);
+                    name_tb.Text = name;
+                    rdr.Close();
+                }
+                foreach (var item in district_cb.Items)
+                {
+                    if (district_id != ((IndexItem)item).id) continue;
+                    district_cb.SelectedItem = item;
+                    break;
+                }
+
+                foreach (var item in type_cb.Items)
+                {
+                    if (type_id != ((IndexItem)item).id) continue;
+                    type_cb.SelectedItem = item;
+                    break;
+                }
+                
+                conn.Close();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message,
+                            "Ошибка",
+                            MessageBoxButtons.OK,
+                            MessageBoxIcon.Error);
+                conn.Close();
+                Close();
+            }
+        }
 
         private void checkBox1_CheckedChanged(object sender, EventArgs e)
         {
@@ -148,6 +199,39 @@ namespace BookShops
             DialogResult = DialogResult.OK;
         }
 
+        private void button5_Click_Change(object sender, EventArgs e)
+        {
+            if (shop_id == 0) return;
+            var name = getName();
+            if (name == null) return;
+            if (!checkParams()) return;
+
+            try
+            {
+                conn.Open();
+                string sql = $"UPDATE shops SET" +
+                    $" shop_number = '{name}'," +
+                    $" district_id = {district_id}," +
+                    $" type_id = {type_id}," +
+                    $" year_open = {(int)year_open_nud.Value}" +
+                    $" WHERE id = {shop_id}";
+
+                var cmd = new NpgsqlCommand(sql, conn);
+                cmd.ExecuteNonQuery();
+                conn.Close();
+                DialogResult = DialogResult.OK;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    ex.Message, "Ошибка",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+                conn.Close();
+                Close();
+            }
+
+        }
         private void button5_Click_Add(object sender, EventArgs e)
         {
             var name = getName();
