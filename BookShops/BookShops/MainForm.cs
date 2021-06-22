@@ -13,7 +13,6 @@ namespace BookShops
 {
     public partial class MainForm : Form
     {
-        // NpgsqlConnection conn;
         UserControl user = null;
         string conn_param;
         NpgsqlConnection conn = null;
@@ -22,12 +21,10 @@ namespace BookShops
         public MainForm(string conn_param, string role, int shop_id = 0)
         {
             InitializeComponent();
-            //this.conn = conn;
             this.role = role;
             this.conn_param = conn_param;
             MainForm.shop_id = shop_id;
             conn = new NpgsqlConnection(conn_param);
-            //conn.Open();
             setUserForm();
         }
 
@@ -73,9 +70,84 @@ namespace BookShops
 
         private void экспортToolStripMenuItem_Click(object sender, EventArgs e)
         {
+            var sql = "SELECT * FROM shop_books_years_statistic";
+            if (role == "librarian")
+            {
+                sql = "SELECT * FROM percent_books_languages";
+            } 
+            using (var da = new NpgsqlDataAdapter(sql, conn))
+            {
+                DataTable dt = new DataTable();
+                da.Fill(dt);
+                var saveFileDialog = new SaveFileDialog();
+                saveFileDialog.Filter = "Excel(*.xlsx)|*.xlsx";
+                if (saveFileDialog.ShowDialog() == DialogResult.Cancel)
+                    return;
+                // получаем выбранный файл
+                string filename = saveFileDialog.FileName;
+                ExportToExcel(dt, filename);
+            }
+        }
+        private void ExportToExcel(DataTable tbl, string excelFilePath = null)
+        {
+            try
+            {
+                if (tbl == null || tbl.Columns.Count == 0)
+                    throw new Exception("Пустая таблица!\n");
+                var excelApp = new Microsoft.Office.Interop.Excel.Application();
+                excelApp.Workbooks.Add();
+                Microsoft.Office.Interop.Excel._Worksheet workSheet = excelApp.ActiveSheet;
 
+                // Заголовки
+                for (var i = 0; i < tbl.Columns.Count; i++)
+                {
+                    workSheet.Cells[1, i + 1] = tbl.Columns[i].ColumnName;
+                }
+                // данные
+                for (var i = 0; i < tbl.Rows.Count; i++)
+                {
+                    // ? формат даты
+                    for (var j = 0; j < tbl.Columns.Count; j++)
+                    {
+                        workSheet.Cells[i + 2, j + 1] = tbl.Rows[i][j];
+                    }
+                }
+
+                if (!string.IsNullOrEmpty(excelFilePath))
+                {
+                    try
+                    {
+                        workSheet.SaveAs(excelFilePath);
+                        excelApp.Quit();
+                        MessageBox.Show("Экспорт данных завершен!",
+                         "Успешно",
+                          MessageBoxButtons.OK,
+                         MessageBoxIcon.Information);
+                    }
+                    catch (Exception ex) 
+                    {
+                        MessageBox.Show("Файл не создан!",
+                         "Внимание",
+                          MessageBoxButtons.OK,
+                         MessageBoxIcon.Information);
+                    }
+                }
+                else
+                { 
+                    //файл не указан, вывод результата
+                    excelApp.Visible = true;
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Что-то пошло не так: " + ex.Message,
+                     "Ошибка",
+                      MessageBoxButtons.OK,
+                     MessageBoxIcon.Error);
+            }
         }
     }
+
     struct IndexItem
     {
         public int id;

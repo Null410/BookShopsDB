@@ -23,7 +23,11 @@ namespace BookShops
             {
                 SetLanguagesChart();
             }
-            SetStatisticChart();
+            else
+            {
+                SetStatisticChart();
+            }
+            
         }
 
         private void SetLanguagesChart()
