@@ -27,12 +27,17 @@ namespace Generation
             {
                 conn.Open();
 
+                Console.Write("Fill roles? y/n: ");
+                if (Console.ReadLine() == "y")
+                {
+                    fill_roles();
+                }
                 fill_types();           //types
                 fill_languages();       //languages
                 fill_countries();       //countries
                 fill_cities();          //cities
                 fill_districts();       //districts
-                fill_roles();
+                
 
                 fill_table("authors", Author.parameters, get_authors());  
                 fill_table("books", Book.parameters, get_books());
@@ -263,8 +268,8 @@ namespace Generation
             var authors = new List<string>();
             var rand = new Random();
 
-            foreach (var surname in surnames)
-            {
+            //foreach (var surname in surnames)
+            //{
                 foreach (var name in names)
                 {
                     foreach (var patronage in patronages)
@@ -274,7 +279,7 @@ namespace Generation
                             var author = new Author //1910 - 1935
                             {
                                 name = name,
-                                surname = surname,
+                                surname = surnames.ElementAt(rand.Next(0, surnames.Count - 1)),
                                 patronage = patronage,
                                 country_id = country_id,
                                 birthday = "19" + rand.Next(10, 35) + "-0" + rand.Next(1, 9) + "-" + rand.Next(10, 28),
@@ -284,8 +289,8 @@ namespace Generation
                         }
                     }
                 }
-            }
-            return authors; //10 000
+            //}
+            return authors; //10 00
         }
         static List<string> get_books()
         {
@@ -336,7 +341,7 @@ namespace Generation
         {
             List<int> cities = get_records_id("cities", 10);
             var publishes = new List<string>();
-            int numbers = 10000;
+            int numbers = 1000;
             var rand = new Random();
             for (int i = 0; i < numbers; i++)
             {
