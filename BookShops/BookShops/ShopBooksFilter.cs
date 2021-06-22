@@ -20,7 +20,7 @@ namespace BookShops
         {
             InitializeComponent();
             this.conn = conn;
-            fillParams();
+            loadParams();
         }
 
         private void checkBox4_CheckedChanged(object sender, EventArgs e)
@@ -44,7 +44,7 @@ namespace BookShops
         }
 
 
-        private void fillParams()
+        private void loadParams()
         {
             publish_cb.Items.Add(new IndexItem(-1, "не выбрано"));
             language_cb.Items.Add(new IndexItem(-1, "не выбран"));

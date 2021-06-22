@@ -86,6 +86,7 @@
     <Compile Include="Authorization.Designer.cs">
       <DependentUpon>Authorization.cs</DependentUpon>
     </Compile>
+    <Compile Include="SFilterParams.cs" />
     <Compile Include="BFilterParams.cs" />
     <Compile Include="BooksAdd.cs">
       <SubType>Form</SubType>
@@ -98,6 +99,12 @@
     </Compile>
     <Compile Include="Admin.Designer.cs">
       <DependentUpon>Admin.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Shops.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Shops.Designer.cs">
+      <DependentUpon>Shops.cs</DependentUpon>
     </Compile>
     <Compile Include="Librarian.cs">
       <SubType>UserControl</SubType>
@@ -158,6 +165,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Admin.resx">
       <DependentUpon>Admin.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Shops.resx">
+      <DependentUpon>Shops.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Librarian.resx">
       <DependentUpon>Librarian.cs</DependentUpon>

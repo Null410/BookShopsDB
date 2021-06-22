@@ -80,9 +80,12 @@ BEGIN
 			RAISE EXCEPTION 'Ошибка. Магазин не выбран!';
 		END IF;
 		--проверка существования роли
-		IF EXISTS(SELECT FROM pg_roles WHERE rolname = NEW.login)
+		IF OLD.login IS DISTINCT FROM NEW.login
 		THEN
-			RAISE EXCEPTION 'Ошибка. Пользователь уже существует!';
+			IF EXISTS(SELECT FROM pg_roles WHERE rolname = NEW.login)
+			THEN
+				RAISE EXCEPTION 'Ошибка. Пользователь уже существует!';
+			END IF;
 		END IF;
 		--изменить role, если нужно
 		IF OLD.role_id IS DISTINCT FROM NEW.role_id

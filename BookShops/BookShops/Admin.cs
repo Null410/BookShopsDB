@@ -15,7 +15,7 @@ namespace BookShops
     {
         NpgsqlConnection conn = null;
         int selected_shop_id = 0;
-        BFilterParams bFilter = null;
+        SFilterParams sFilter = null;
         public Admin(NpgsqlConnection conn)
         {
             InitializeComponent();
@@ -28,6 +28,7 @@ namespace BookShops
             selected_shop_id = 0;
             shop_number_tb.Clear();
             year_open_tb.Clear();
+            district_tb.Text = type_tb.Text = "";
             workers_dgv.DataSource = null;
             workers_dgv.Rows.Clear();
             workers_dgv.Enabled = false;
@@ -41,31 +42,19 @@ namespace BookShops
             {
                 conn.Open();
                 string sql = "SELECT id \"№\", shop_number \"Номер магазина\" FROM shops";
-                /*if (bFilter != null)
+                if (sFilter != null)
                 {
                     //добавить параметры фильтра
                         sql += " WHERE true";
-                    if (bFilter.Name != null)
-                        sql += $" AND b.name = '{bFilter.Name}'";
-                    if (bFilter.Language_id != -1)
-                        sql += $" AND b.language_id = {bFilter.Language_id}";
-                    if (bFilter.Author_id != -1)
-                    {
-                        if (bFilter.Author_id == 0)
-                        {
-                            sql += $" AND array_length(b.authors, 1) = 0";
-                        }
-                        else
-                        {
-                            sql += $" AND {bFilter.Author_id} = any(b.authors)";
-                        }
-                    }
-                    if (bFilter.Publish_id != -1)
-                        sql += $" AND pb.publish_id = {bFilter.Publish_id}";
-                    if (bFilter.Year_publish != -1)
-                        sql += $" AND pb.year_publish = {bFilter.Year_publish}";
-                    
-                }*/
+                    if (sFilter.Shop_number != null)
+                        sql += $" AND shop_number = '{sFilter.Shop_number}'";
+                    if (sFilter.District_id != -1)
+                        sql += $" AND district_id = {sFilter.District_id}";
+                    if (sFilter.Type_id != -1)
+                        sql += $" AND type_id = {sFilter.Type_id}";
+                    if (sFilter.Year_open != -1)
+                        sql += $" AND year_open = {sFilter.Year_open}";
+                }
                 var cmd = new NpgsqlCommand(sql, conn);
                 using (var da = new NpgsqlDataAdapter(sql, conn))
                 {
@@ -165,8 +154,8 @@ namespace BookShops
                 foreach (DataGridViewRow row in shops_dgv.SelectedRows)
                 {
                     //удаляем
-                    string b_id = row.Cells[0].Value.ToString();
-                    var sql = $"DELETE FROM books WHERE id = {b_id};";
+                    string s_id = row.Cells[0].Value.ToString();
+                    var sql = $"DELETE FROM shops WHERE id = {s_id};";
                     //shop_books_dgv.Rows.RemoveAt(row.Index);
                     var cmd = new NpgsqlCommand(sql, conn);
                     cmd.Transaction = trans;
@@ -175,7 +164,7 @@ namespace BookShops
                 trans.Commit();
                 conn.Close();
                 updateShops();
-                MessageBox.Show("Выбранные книги удалены!",
+                MessageBox.Show("Выбранные магазины удалены!",
                     "Успешно",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Information);
@@ -197,19 +186,19 @@ namespace BookShops
         private void button7_Click(object sender, EventArgs e)
         {
             //параметры фильтра
-            if (bFilter != null)
+            if (sFilter != null)
             {
                 button7.Text = "Фильтр";
-                bFilter = null;
+                sFilter = null;
                 updateShops();
                 return;
             }
             //выбор параметров
-            using (var Filter = new BooksFilter(conn))
+            using (var Filter = new Shops(conn))
             {
                 if (Filter.ShowDialog() != DialogResult.OK)
                     return;
-                bFilter = Filter.BFilter;
+                sFilter = Filter.SFilter;
             }
             button7.Text = "Сбросить";
             updateShops();
@@ -280,12 +269,12 @@ namespace BookShops
                 if (BookChange.ShowDialog() != DialogResult.OK)
                     return;
             }
-            if (bFilter != null)
-                if (bFilter.Publish_id != -1 ||
-                    bFilter.Year_publish != -1)
+            /*if (sFilter != null)
+                if (sFilter.Publish_id != -1 ||
+                    sFilter.Year_publish != -1)
                 {
                     updateShops(false);
-                }
+                }*/
             UpdateShopInfo();
             MessageBox.Show("Данные магазина изменены!",
                     "Успешно",
