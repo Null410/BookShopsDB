@@ -129,6 +129,7 @@
             this.district_cb.Size = new System.Drawing.Size(316, 21);
             this.district_cb.TabIndex = 2;
             this.district_cb.Tag = "";
+            this.district_cb.SelectedIndexChanged += new System.EventHandler(this.district_cb_SelectedIndexChanged);
             // 
             // type_cb
             // 
@@ -138,6 +139,7 @@
             this.type_cb.Name = "type_cb";
             this.type_cb.Size = new System.Drawing.Size(316, 21);
             this.type_cb.TabIndex = 3;
+            this.type_cb.SelectedIndexChanged += new System.EventHandler(this.type_cb_SelectedIndexChanged);
             // 
             // year_open_tlp
             // 

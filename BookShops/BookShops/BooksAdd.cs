@@ -1,12 +1,6 @@
 ﻿using Npgsql;
 using System;
 using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace BookShops
@@ -24,7 +18,7 @@ namespace BookShops
             //button5.Text = "Добавить";
             Text = "Добавить новую книгу";
             //загрузить данные
-            fillParams();
+            loadParams();
         }
 
         public BooksAdd(NpgsqlConnection conn, int book_id)
@@ -36,12 +30,12 @@ namespace BookShops
                     new EventHandler(button5_Click_Change);
             button5.Text = "Изменить";
             Text = "Изменить книгу";
-            fillParams();
+            loadParams();
             //загрузить данные книги по id
-            loadBooksInfo();
+            fillParams();
         }
         
-        private void loadBooksInfo()
+        private void fillParams()
         {
             if (book_id == 0) return;
             try
@@ -111,7 +105,7 @@ namespace BookShops
                 Close();
             }
         }
-        private void fillParams()
+        private void loadParams()
         {
             authors = new List<int>();
             language_cb.Items.Add(new IndexItem(-1, "не выбран"));

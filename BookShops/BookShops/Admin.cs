@@ -248,14 +248,14 @@ namespace BookShops
 
         private void button2_Click(object sender, EventArgs e)
         {
-            //Добавление книги
-            using (var BookAdd = new BooksAdd(conn))
+            //Добавление магазина
+            using (var ShopAdd = new Shops(conn, 0))
             {
-                if (BookAdd.ShowDialog() != DialogResult.OK)
+                if (ShopAdd.ShowDialog() != DialogResult.OK)
                     return;
             }
             updateShops();
-            MessageBox.Show("Книга добавлена!", "Успешно",
+            MessageBox.Show("Магазин добавлен!", "Успешно",
                 MessageBoxButtons.OK, MessageBoxIcon.Information);
             
         }

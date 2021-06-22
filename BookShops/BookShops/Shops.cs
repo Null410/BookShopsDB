@@ -15,7 +15,14 @@ namespace BookShops
     {
         NpgsqlConnection conn = null;
         public SFilterParams SFilter {get; set;}
+        int shop_id = 0;
+        int district_id = 0;
+        int type_id = 0;
 
+        /// <summary>
+        /// Фильтр для магазинов
+        /// </summary>
+        /// <param name="conn"></param>
         public Shops(NpgsqlConnection conn)
         {
             InitializeComponent();
@@ -25,23 +32,28 @@ namespace BookShops
             this.button5.Click += new 
                 EventHandler(this.button5_Click_Filter);
             checkBox1.Checked = false;
-
             loadParams();
+            
         }
-
-        public Shops(NpgsqlConnection conn, bool isAdd)
+        /// <summary>
+        /// Изменение/добавление магазина
+        /// </summary>
+        /// <param name="conn"></param>
+        /// <param name="shop_id">При добавлении положить равным 0</param>
+        public Shops(NpgsqlConnection conn, int shop_id)
         {
             InitializeComponent();
             this.conn = conn;
-            if (isAdd)
+            loadParams();
+            if (shop_id == 0)
             {
                 //добавить
                 Text = "Добавить магазин";
                 button5.Text = "Добавить";
                 --year_open_tlp.ColumnCount;
-                year_open_tlp.Enabled = true;
-                /*this.button5.Click += new
-                EventHandler(this.button5_Click_Filter);*/
+                year_open_nud.Enabled = true;
+                this.button5.Click += new
+                    EventHandler(this.button5_Click_Add);
             }
             else
             {
@@ -49,10 +61,11 @@ namespace BookShops
                 Text = "Изменить магазин";
                 button5.Text = "Изменить";
                 checkBox1.Checked = false;
+                this.shop_id = shop_id;
                 /*this.button5.Click += new
                 EventHandler(this.button5_Click_Filter);*/
+                //fillParams();
             }
-            loadParams();
         }
 
 
@@ -133,6 +146,79 @@ namespace BookShops
                 return;
             }
             DialogResult = DialogResult.OK;
+        }
+
+        private void button5_Click_Add(object sender, EventArgs e)
+        {
+            var name = getName();
+            if (name == null) return;
+            if (!checkParams()) return;
+
+            try
+            {
+                conn.Open();
+                string sql = $"INSERT INTO shops(shop_number," +
+                    $" district_id, type_id, year_open) " +
+                    $" VALUES('{name}', {district_id}," +
+                    $" {type_id}, {(int)year_open_nud.Value})";
+                
+                var cmd = new NpgsqlCommand(sql, conn);
+                cmd.ExecuteNonQuery();
+                conn.Close();
+                DialogResult = DialogResult.OK;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    ex.Message, "Ошибка",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+                conn.Close();
+            }
+        }
+        private string getName()
+        {
+            string name = name_tb.Text.Trim();
+            if (name.Length == 0)
+            {
+                //книга не выбрана
+                MessageBox.Show("Введие номер магазина!",
+                    "Ошибка",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+                return null;
+            }
+            return name;
+        }
+        private bool checkParams()
+        {
+            if (district_id == 0)
+            {
+                MessageBox.Show("Район не выбран!",
+                    "Ошибка",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+                return false;
+            }
+            if (type_id == 0)
+            {
+                MessageBox.Show("Тип собственности не выбран!",
+                    "Ошибка",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+                return false;
+            }
+            return true;
+        }
+
+        private void type_cb_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            type_id = ((IndexItem)type_cb.SelectedItem).id;
+        }
+
+        private void district_cb_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            district_id = ((IndexItem)district_cb.SelectedItem).id;
         }
     }
 }
