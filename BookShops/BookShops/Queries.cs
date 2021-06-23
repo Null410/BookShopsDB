@@ -41,6 +41,7 @@ namespace BookShops
             }
             catch (Exception ex)
             {
+                DialogResult = DialogResult.Abort;
                 Close();
             }
 
@@ -69,7 +70,7 @@ namespace BookShops
         }
     }
 
-    struct SelectItem
+    public class SelectItem
     {
         public string objName;
         public string title;

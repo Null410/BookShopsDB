@@ -19,6 +19,7 @@ namespace BookShops
         string role;
         static public int shop_id;
         string viewsFile = "views.txt";
+        string functionFile = "functions.txt";
         public MainForm(string conn_param, string role, int shop_id = 0)
         {
             InitializeComponent();
@@ -189,6 +190,11 @@ namespace BookShops
             MainPanel.Controls.Clear();
             directoriesToolStripMenuItem.Enabled = true;
             MainPanel.Controls.Add(user);
+        }
+
+        private void выборкиСУловиемToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            new Functions(conn, functionFile).ShowDialog();
         }
     }
 

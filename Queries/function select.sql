@@ -12,7 +12,7 @@ BEGIN
 		WHERE c.id = country_id_;
 END
 $$ LANGUAGE plpgsql;
---1.2--работники конкретной роли
+--1.2--Магазины работников конкретной роли
 CREATE OR REPLACE FUNCTION role_workers(role_id_ integer)
 RETURNS TABLE ("Идентификатор" integer,
 			   "Логин" TEXT,
@@ -69,7 +69,7 @@ $$ LANGUAGE plpgsql;
 CREATE OR REPLACE FUNCTION shops_workers_role_count(role_id_ integer)
 RETURNS TABLE ("Идентификатор" integer,
 			   "Номер магазина" TEXT,
-			   "Число выбранных работников" integer) AS $$
+			   "Число выбранных работников" bigint) AS $$
 BEGIN
     RETURN QUERY 
 		SELECT s.id, shop_number, COUNT(workers.id) FROM  shops s 
@@ -105,7 +105,7 @@ $$ LANGUAGE plpgsql;
 --с использованием индекса, (book_id)
 --минимальный-максимальный год издания книги
 CREATE OR REPLACE FUNCTION min_max_book_year_publish(book_id_ integer)
-RETURNS TABLE ("Книга" integer,
+RETURNS TABLE ("Книга" text,
 			   "Минимальный год издания" smallint,
 			   "Максимальный год издания" smallint) AS $$
 BEGIN

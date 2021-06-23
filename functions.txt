@@ -1,20 +1,30 @@
 ﻿Города указанной страны
 country_cities
-Работники конкретной роли
+combobox countries
+Магазины работников конкретной роли
 role_workers
+combobox roles
 Авторы с годом рождения более или равному указанного
 authors_year_birthday
+numeric
 Книги в магазинах - дата поступления в указанном интервале
 shop_books_between
+interval
 Число книг у авторов с маской по фамилии/части
 mask_author_books_count
+text
 Минимальный-максимальный год издания книги
 min_max_book_year_publish
+combobox books
 Число работников (выбранной роли) по магазинам
 shops_workers_role_count
+combobox roles
 Открыто магазинов в указанный год по районам
 shops_count_year_open
+numeric
 Максимальная стоимость книги по магазинам больше заданной
 max_shop_books_price
+numeric
 Самый ранний год открытия магазинов в каждом районе (с указанным типом собственности и >= года открытия)
 min_year_open_shops_districts
+combobox_numeric types

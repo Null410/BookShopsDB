@@ -33,6 +33,7 @@
             this.view_dgv = new System.Windows.Forms.DataGridView();
             this.label1 = new System.Windows.Forms.Label();
             this.views_cb = new System.Windows.Forms.ComboBox();
+            this.FunctionPanel = new System.Windows.Forms.Panel();
             this.panel1.SuspendLayout();
             this.QueryPanel.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.view_dgv)).BeginInit();
@@ -40,6 +41,7 @@
             // 
             // panel1
             // 
+            this.panel1.Controls.Add(this.FunctionPanel);
             this.panel1.Controls.Add(this.QueryPanel);
             this.panel1.Controls.Add(this.label1);
             this.panel1.Controls.Add(this.views_cb);
@@ -55,9 +57,9 @@
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.QueryPanel.Controls.Add(this.view_dgv);
-            this.QueryPanel.Location = new System.Drawing.Point(3, 44);
+            this.QueryPanel.Location = new System.Drawing.Point(3, 112);
             this.QueryPanel.Name = "QueryPanel";
-            this.QueryPanel.Size = new System.Drawing.Size(692, 345);
+            this.QueryPanel.Size = new System.Drawing.Size(692, 277);
             this.QueryPanel.TabIndex = 18;
             // 
             // view_dgv
@@ -74,7 +76,7 @@
             this.view_dgv.Name = "view_dgv";
             this.view_dgv.ReadOnly = true;
             this.view_dgv.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.view_dgv.Size = new System.Drawing.Size(671, 333);
+            this.view_dgv.Size = new System.Drawing.Size(671, 265);
             this.view_dgv.TabIndex = 15;
             // 
             // label1
@@ -95,15 +97,22 @@
             this.views_cb.TabIndex = 16;
             this.views_cb.SelectedIndexChanged += new System.EventHandler(this.views_cb_SelectedIndexChanged);
             // 
-            // Queries
+            // FunctionPanel
+            // 
+            this.FunctionPanel.Location = new System.Drawing.Point(15, 46);
+            this.FunctionPanel.Name = "FunctionPanel";
+            this.FunctionPanel.Size = new System.Drawing.Size(671, 60);
+            this.FunctionPanel.TabIndex = 19;
+            // 
+            // Functions
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(698, 392);
             this.Controls.Add(this.panel1);
-            this.Name = "Queries";
+            this.Name = "Functions";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.Text = "Views";
+            this.Text = "Functions";
             this.panel1.ResumeLayout(false);
             this.panel1.PerformLayout();
             this.QueryPanel.ResumeLayout(false);
@@ -119,5 +128,6 @@
         private System.Windows.Forms.ComboBox views_cb;
         private System.Windows.Forms.DataGridView view_dgv;
         private System.Windows.Forms.Panel QueryPanel;
+        private System.Windows.Forms.Panel FunctionPanel;
     }
 }

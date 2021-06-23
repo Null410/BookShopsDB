@@ -146,6 +146,7 @@
             this.выборкиСУловиемToolStripMenuItem.Name = "выборкиСУловиемToolStripMenuItem";
             this.выборкиСУловиемToolStripMenuItem.Size = new System.Drawing.Size(190, 22);
             this.выборкиСУловиемToolStripMenuItem.Text = "Выборки с условием";
+            this.выборкиСУловиемToolStripMenuItem.Click += new System.EventHandler(this.выборкиСУловиемToolStripMenuItem_Click);
             // 
             // MainPanel
             // 
