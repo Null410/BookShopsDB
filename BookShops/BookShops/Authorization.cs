@@ -44,6 +44,7 @@ namespace BookShops
             login_tb.Clear();
             password_tb.Clear();
             new MainForm(conn_param, role, shop_id).ShowDialog();
+            shop_id = 0;
             this.Show();
         }
 

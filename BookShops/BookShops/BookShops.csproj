@@ -87,6 +87,30 @@
     <Compile Include="Authorization.Designer.cs">
       <DependentUpon>Authorization.cs</DependentUpon>
     </Compile>
+    <Compile Include="FunctionComboNumeric.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="FunctionComboNumeric.Designer.cs">
+      <DependentUpon>FunctionComboNumeric.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FunctionInterval.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="FunctionInterval.Designer.cs">
+      <DependentUpon>FunctionInterval.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FunctionText.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="FunctionText.Designer.cs">
+      <DependentUpon>FunctionText.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FunctionNumeric.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="FunctionNumeric.Designer.cs">
+      <DependentUpon>FunctionNumeric.cs</DependentUpon>
+    </Compile>
     <Compile Include="FunctionComboBox.cs">
       <SubType>UserControl</SubType>
     </Compile>
@@ -202,6 +226,18 @@
     </Compile>
     <EmbeddedResource Include="Authorization.resx">
       <DependentUpon>Authorization.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FunctionComboNumeric.resx">
+      <DependentUpon>FunctionComboNumeric.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FunctionInterval.resx">
+      <DependentUpon>FunctionInterval.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FunctionText.resx">
+      <DependentUpon>FunctionText.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FunctionNumeric.resx">
+      <DependentUpon>FunctionNumeric.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="FunctionComboBox.resx">
       <DependentUpon>FunctionComboBox.cs</DependentUpon>

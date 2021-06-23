@@ -14,16 +14,18 @@ namespace BookShops
 {
     public partial class Functions : Form
     {
-        NpgsqlConnection conn = null;
+        static NpgsqlConnection conn = null;
         int functionsCount = 10;
         public static FunctionSelectItem selectedFunction;
+        static DataGridView table_dgv;
         public Functions(NpgsqlConnection conn, string fileName)
         {
             InitializeComponent();
-            this.conn = conn;
+            Functions.conn = conn;
+            Functions.table_dgv = view_dgv;
             if (MainForm.shop_id != 0)
             {
-                functionsCount = 6;
+                functionsCount = 5;
             }
             loadViews(fileName);
 
@@ -60,45 +62,53 @@ namespace BookShops
         {
             this.FunctionPanel.Controls.Clear();
             selectedFunction = (FunctionSelectItem)views_cb.SelectedItem;
-
-            //this.panel2.Controls.Add()
-            //SelectItem selectedItem = 
             UserControl control = new UserControl();
             view_dgv.Columns.Clear();
             switch (selectedFunction.type)
             {
                 case "combobox":
-                    control = new FunctionComboBox(view_dgv, conn);
+                    control = new FunctionComboBox(conn);
                     break;
                 case "interval":
+                    control = new FunctionInterval();
                     break;
                 case "numeric":
+                    control = new FunctionNumeric();
                     break;
                 case "text":
+                    control = new FunctionText();
                     break;
                 case "combobox_numeric":
+                    control = new FunctionComboNumeric(conn);
                     break;
             }
             control.Dock = DockStyle.Fill;
             this.FunctionPanel.Controls.Add(control);
-            /*string objName = ((SelectItem)views_cb.SelectedItem).objName;
+        }
+        public static void setTable(string parameters)
+        {
             try
             {
-                var sql = $"SELECT * FROM {objName}";
+                conn.Open();
+                var sql = $"SELECT * FROM {selectedFunction.objName}" +
+                    $"({parameters}); ";
+
+                var cmd = new NpgsqlCommand(sql, conn);
                 using (var da = new NpgsqlDataAdapter(sql, conn))
                 {
+                    table_dgv.Columns.Clear();
                     DataTable dt = new DataTable();
                     da.Fill(dt);
-                    view_dgv.DataSource = dt;
+                    table_dgv.DataSource = dt;
                 }
+                conn.Close();
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.Message,
-                        "Ошибка",
-                         MessageBoxButtons.OK,
-                        MessageBoxIcon.Error);
-            }*/
+                MessageBox.Show(ex.Message, "Ошибка",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+                conn.Close();
+            }
         }
     }
     public class FunctionSelectItem : SelectItem

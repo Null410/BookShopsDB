@@ -27,6 +27,7 @@ namespace BookShops
             this.conn_param = conn_param;
             MainForm.shop_id = shop_id;
             conn = new NpgsqlConnection(conn_param);
+            adminToolStripMenuItem.Visible = false;
             setUserForm();
         }
 
@@ -37,6 +38,7 @@ namespace BookShops
                 case "admin":
                     user = new Admin(conn);
                     Text = "Администратор";
+                    adminToolStripMenuItem.Visible = true;
                     break;
                 case "seller":
                     user = new Seller(conn);

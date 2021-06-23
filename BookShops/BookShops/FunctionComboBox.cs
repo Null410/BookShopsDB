@@ -13,12 +13,10 @@ namespace BookShops
 {
     public partial class FunctionComboBox : UserControl
     {
-        DataGridView table_dgv = null;
         NpgsqlConnection conn = null;
-        public FunctionComboBox(DataGridView table, NpgsqlConnection conn)
+        public FunctionComboBox(NpgsqlConnection conn)
         {
             InitializeComponent();
-            this.table_dgv = table;
             this.conn = conn;
             loadItems();
         }
@@ -50,28 +48,8 @@ namespace BookShops
         }
         private void button1_Click(object sender, EventArgs e)
         {
-            //задать параметры
             if (item_cb.SelectedIndex < 0) return;
-            try
-            {
-                conn.Open();
-                var sql = $"SELECT * FROM {Functions.selectedFunction.objName}" +
-                    $"({((IndexItem)item_cb.SelectedItem).id}); ";
-                var cmd = new NpgsqlCommand(sql, conn);
-                using (var da = new NpgsqlDataAdapter(sql, conn))
-                {
-                    table_dgv.Columns.Clear();
-                    DataTable dt = new DataTable();
-                    da.Fill(dt);
-                    table_dgv.DataSource = dt;
-                }
-                conn.Close();
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show(ex.Message);
-                conn.Close();
-            }
+            Functions.setTable((((IndexItem)item_cb.SelectedItem).id).ToString());
         }
     }
 }

@@ -1,9 +1,6 @@
 ﻿Города указанной страны
 country_cities
 combobox countries
-Магазины работников конкретной роли
-role_workers
-combobox roles
 Авторы с годом рождения более или равному указанного
 authors_year_birthday
 numeric
@@ -16,6 +13,9 @@ text
 Минимальный-максимальный год издания книги
 min_max_book_year_publish
 combobox books
+Магазины работников конкретной роли
+role_workers
+combobox roles
 Число работников (выбранной роли) по магазинам
 shops_workers_role_count
 combobox roles

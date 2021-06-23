@@ -103,7 +103,7 @@
             this.Controls.Add(this.panel1);
             this.Name = "Queries";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.Text = "Views";
+            this.Text = "Представления данных";
             this.panel1.ResumeLayout(false);
             this.panel1.PerformLayout();
             this.QueryPanel.ResumeLayout(false);
