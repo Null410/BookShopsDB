@@ -58,26 +58,26 @@
             this.button9 = new System.Windows.Forms.Button();
             this.button10 = new System.Windows.Forms.Button();
             this.language_tb = new System.Windows.Forms.TextBox();
-            this.panel1 = new System.Windows.Forms.Panel();
-            this.directory_dgv = new System.Windows.Forms.DataGridView();
             this.tabPage6 = new System.Windows.Forms.TabPage();
-            this.tabPage7 = new System.Windows.Forms.TabPage();
             this.button11 = new System.Windows.Forms.Button();
-            this.button12 = new System.Windows.Forms.Button();
             this.button13 = new System.Windows.Forms.Button();
+            this.button12 = new System.Windows.Forms.Button();
+            this.tabPage7 = new System.Windows.Forms.TabPage();
             this.button14 = new System.Windows.Forms.Button();
             this.button15 = new System.Windows.Forms.Button();
             this.button16 = new System.Windows.Forms.Button();
+            this.panel1 = new System.Windows.Forms.Panel();
+            this.directory_dgv = new System.Windows.Forms.DataGridView();
             this.tabControl1.SuspendLayout();
             this.tabPage1.SuspendLayout();
             this.tabPage2.SuspendLayout();
             this.tabPage3.SuspendLayout();
             this.tabPage4.SuspendLayout();
             this.tabPage5.SuspendLayout();
-            this.panel1.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.directory_dgv)).BeginInit();
             this.tabPage6.SuspendLayout();
             this.tabPage7.SuspendLayout();
+            this.panel1.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.directory_dgv)).BeginInit();
             this.SuspendLayout();
             // 
             // tabControl1
@@ -403,34 +403,6 @@
             this.language_tb.Size = new System.Drawing.Size(336, 20);
             this.language_tb.TabIndex = 28;
             // 
-            // panel1
-            // 
-            this.panel1.Controls.Add(this.directory_dgv);
-            this.panel1.Controls.Add(this.tabControl1);
-            this.panel1.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.panel1.Location = new System.Drawing.Point(0, 0);
-            this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(570, 289);
-            this.panel1.TabIndex = 1;
-            // 
-            // directory_dgv
-            // 
-            this.directory_dgv.AllowUserToAddRows = false;
-            this.directory_dgv.AllowUserToDeleteRows = false;
-            this.directory_dgv.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.directory_dgv.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
-            this.directory_dgv.BackgroundColor = System.Drawing.Color.White;
-            this.directory_dgv.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.directory_dgv.Location = new System.Drawing.Point(3, 65);
-            this.directory_dgv.MultiSelect = false;
-            this.directory_dgv.Name = "directory_dgv";
-            this.directory_dgv.ReadOnly = true;
-            this.directory_dgv.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.directory_dgv.Size = new System.Drawing.Size(561, 216);
-            this.directory_dgv.TabIndex = 16;
-            // 
             // tabPage6
             // 
             this.tabPage6.Controls.Add(this.button11);
@@ -443,18 +415,6 @@
             this.tabPage6.Text = "Авторы";
             this.tabPage6.UseVisualStyleBackColor = true;
             // 
-            // tabPage7
-            // 
-            this.tabPage7.Controls.Add(this.button14);
-            this.tabPage7.Controls.Add(this.button15);
-            this.tabPage7.Controls.Add(this.button16);
-            this.tabPage7.Location = new System.Drawing.Point(4, 22);
-            this.tabPage7.Name = "tabPage7";
-            this.tabPage7.Size = new System.Drawing.Size(556, 30);
-            this.tabPage7.TabIndex = 6;
-            this.tabPage7.Text = "Издательства";
-            this.tabPage7.UseVisualStyleBackColor = true;
-            // 
             // button11
             // 
             this.button11.Location = new System.Drawing.Point(3, 3);
@@ -463,6 +423,16 @@
             this.button11.TabIndex = 32;
             this.button11.Text = "Добавить";
             this.button11.UseVisualStyleBackColor = true;
+            this.button11.Click += new System.EventHandler(this.button11_Click);
+            // 
+            // button13
+            // 
+            this.button13.Location = new System.Drawing.Point(89, 3);
+            this.button13.Name = "button13";
+            this.button13.Size = new System.Drawing.Size(75, 23);
+            this.button13.TabIndex = 31;
+            this.button13.Text = "Изменить";
+            this.button13.UseVisualStyleBackColor = true;
             // 
             // button12
             // 
@@ -475,14 +445,17 @@
             this.button12.UseVisualStyleBackColor = true;
             this.button12.Click += new System.EventHandler(this.button12_Click);
             // 
-            // button13
+            // tabPage7
             // 
-            this.button13.Location = new System.Drawing.Point(89, 3);
-            this.button13.Name = "button13";
-            this.button13.Size = new System.Drawing.Size(75, 23);
-            this.button13.TabIndex = 31;
-            this.button13.Text = "Изменить";
-            this.button13.UseVisualStyleBackColor = true;
+            this.tabPage7.Controls.Add(this.button14);
+            this.tabPage7.Controls.Add(this.button15);
+            this.tabPage7.Controls.Add(this.button16);
+            this.tabPage7.Location = new System.Drawing.Point(4, 22);
+            this.tabPage7.Name = "tabPage7";
+            this.tabPage7.Size = new System.Drawing.Size(556, 30);
+            this.tabPage7.TabIndex = 6;
+            this.tabPage7.Text = "Издательства";
+            this.tabPage7.UseVisualStyleBackColor = true;
             // 
             // button14
             // 
@@ -513,6 +486,34 @@
             this.button16.UseVisualStyleBackColor = true;
             this.button16.Click += new System.EventHandler(this.button16_Click);
             // 
+            // panel1
+            // 
+            this.panel1.Controls.Add(this.directory_dgv);
+            this.panel1.Controls.Add(this.tabControl1);
+            this.panel1.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.panel1.Location = new System.Drawing.Point(0, 0);
+            this.panel1.Name = "panel1";
+            this.panel1.Size = new System.Drawing.Size(570, 289);
+            this.panel1.TabIndex = 1;
+            // 
+            // directory_dgv
+            // 
+            this.directory_dgv.AllowUserToAddRows = false;
+            this.directory_dgv.AllowUserToDeleteRows = false;
+            this.directory_dgv.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.directory_dgv.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
+            this.directory_dgv.BackgroundColor = System.Drawing.Color.White;
+            this.directory_dgv.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.directory_dgv.Location = new System.Drawing.Point(3, 65);
+            this.directory_dgv.MultiSelect = false;
+            this.directory_dgv.Name = "directory_dgv";
+            this.directory_dgv.ReadOnly = true;
+            this.directory_dgv.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
+            this.directory_dgv.Size = new System.Drawing.Size(561, 216);
+            this.directory_dgv.TabIndex = 16;
+            // 
             // SimpleDirectories
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -531,10 +532,10 @@
             this.tabPage4.PerformLayout();
             this.tabPage5.ResumeLayout(false);
             this.tabPage5.PerformLayout();
-            this.panel1.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.directory_dgv)).EndInit();
             this.tabPage6.ResumeLayout(false);
             this.tabPage7.ResumeLayout(false);
+            this.panel1.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.directory_dgv)).EndInit();
             this.ResumeLayout(false);
 
         }

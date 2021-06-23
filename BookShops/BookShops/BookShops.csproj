@@ -107,6 +107,12 @@
     <Compile Include="Admin.Designer.cs">
       <DependentUpon>Admin.cs</DependentUpon>
     </Compile>
+    <Compile Include="AuthorsAdd.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="AuthorsAdd.Designer.cs">
+      <DependentUpon>AuthorsAdd.cs</DependentUpon>
+    </Compile>
     <Compile Include="Shops.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -188,6 +194,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="ChartForm.resx">
       <DependentUpon>ChartForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="AuthorsAdd.resx">
+      <DependentUpon>AuthorsAdd.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Shops.resx">
       <DependentUpon>Shops.cs</DependentUpon>

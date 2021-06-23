@@ -287,5 +287,17 @@ namespace BookShops
             deleteRecord("publishes",
                 (int)directory_dgv.SelectedRows[0].Cells[0].Value);
         }
+
+        private void button11_Click(object sender, EventArgs e)
+        {
+            using (var AuthorAdd = new AuthorsAdd(conn))
+            {
+                if (AuthorAdd.ShowDialog() != DialogResult.OK)
+                    return;
+            }
+            loadDirectories();
+            MessageBox.Show("Автор добавлен!", "Успешно",
+                MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
     }
 }
