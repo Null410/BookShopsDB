@@ -29,7 +29,12 @@
         private void InitializeComponent()
         {
             this.panel1 = new System.Windows.Forms.Panel();
+            this.tableLayoutPanel3 = new System.Windows.Forms.TableLayoutPanel();
+            this.label2 = new System.Windows.Forms.Label();
+            this.birthday_dtp = new System.Windows.Forms.DateTimePicker();
             this.tableLayoutPanel1 = new System.Windows.Forms.TableLayoutPanel();
+            this.patronymic_tb = new System.Windows.Forms.TextBox();
+            this.name_tb = new System.Windows.Forms.TextBox();
             this.country_cb = new System.Windows.Forms.ComboBox();
             this.label1 = new System.Windows.Forms.Label();
             this.label4 = new System.Windows.Forms.Label();
@@ -41,15 +46,10 @@
             this.label3 = new System.Windows.Forms.Label();
             this.checkBox4 = new System.Windows.Forms.CheckBox();
             this.button5 = new System.Windows.Forms.Button();
-            this.patronymic_tb = new System.Windows.Forms.TextBox();
-            this.name_tb = new System.Windows.Forms.TextBox();
-            this.label2 = new System.Windows.Forms.Label();
-            this.birthday_dtp = new System.Windows.Forms.DateTimePicker();
-            this.tableLayoutPanel3 = new System.Windows.Forms.TableLayoutPanel();
             this.panel1.SuspendLayout();
+            this.tableLayoutPanel3.SuspendLayout();
             this.tableLayoutPanel1.SuspendLayout();
             this.tableLayoutPanel2.SuspendLayout();
-            this.tableLayoutPanel3.SuspendLayout();
             this.SuspendLayout();
             // 
             // panel1
@@ -64,6 +64,41 @@
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(452, 215);
             this.panel1.TabIndex = 12;
+            // 
+            // tableLayoutPanel3
+            // 
+            this.tableLayoutPanel3.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.tableLayoutPanel3.ColumnCount = 2;
+            this.tableLayoutPanel3.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 120F));
+            this.tableLayoutPanel3.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
+            this.tableLayoutPanel3.Controls.Add(this.label2, 0, 0);
+            this.tableLayoutPanel3.Controls.Add(this.birthday_dtp, 1, 0);
+            this.tableLayoutPanel3.Location = new System.Drawing.Point(6, 118);
+            this.tableLayoutPanel3.Name = "tableLayoutPanel3";
+            this.tableLayoutPanel3.RowCount = 1;
+            this.tableLayoutPanel3.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 25.00104F));
+            this.tableLayoutPanel3.Size = new System.Drawing.Size(442, 27);
+            this.tableLayoutPanel3.TabIndex = 13;
+            // 
+            // label2
+            // 
+            this.label2.Anchor = System.Windows.Forms.AnchorStyles.Left;
+            this.label2.AutoSize = true;
+            this.label2.Location = new System.Drawing.Point(3, 7);
+            this.label2.Name = "label2";
+            this.label2.Size = new System.Drawing.Size(89, 13);
+            this.label2.TabIndex = 1;
+            this.label2.Text = "Дата рождения:";
+            // 
+            // birthday_dtp
+            // 
+            this.birthday_dtp.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.birthday_dtp.Location = new System.Drawing.Point(123, 3);
+            this.birthday_dtp.Name = "birthday_dtp";
+            this.birthday_dtp.Size = new System.Drawing.Size(316, 20);
+            this.birthday_dtp.TabIndex = 12;
+            this.birthday_dtp.Value = new System.DateTime(2000, 1, 1, 10, 4, 0, 0);
             // 
             // tableLayoutPanel1
             // 
@@ -89,6 +124,24 @@
             this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 19.9985F));
             this.tableLayoutPanel1.Size = new System.Drawing.Size(442, 99);
             this.tableLayoutPanel1.TabIndex = 10;
+            // 
+            // patronymic_tb
+            // 
+            this.patronymic_tb.BackColor = System.Drawing.SystemColors.ButtonHighlight;
+            this.patronymic_tb.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.patronymic_tb.Location = new System.Drawing.Point(123, 51);
+            this.patronymic_tb.Name = "patronymic_tb";
+            this.patronymic_tb.Size = new System.Drawing.Size(316, 20);
+            this.patronymic_tb.TabIndex = 11;
+            // 
+            // name_tb
+            // 
+            this.name_tb.BackColor = System.Drawing.SystemColors.ButtonHighlight;
+            this.name_tb.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.name_tb.Location = new System.Drawing.Point(123, 27);
+            this.name_tb.Name = "name_tb";
+            this.name_tb.Size = new System.Drawing.Size(316, 20);
+            this.name_tb.TabIndex = 11;
             // 
             // country_cb
             // 
@@ -191,9 +244,9 @@
             // 
             this.checkBox4.AutoSize = true;
             this.checkBox4.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.checkBox4.Location = new System.Drawing.Point(420, 7);
+            this.checkBox4.Location = new System.Drawing.Point(420, 3);
             this.checkBox4.Name = "checkBox4";
-            this.checkBox4.Size = new System.Drawing.Size(15, 14);
+            this.checkBox4.Size = new System.Drawing.Size(19, 22);
             this.checkBox4.TabIndex = 14;
             this.checkBox4.UseVisualStyleBackColor = true;
             this.checkBox4.CheckedChanged += new System.EventHandler(this.checkBox4_CheckedChanged);
@@ -208,75 +261,23 @@
             this.button5.Text = "Добавить";
             this.button5.UseVisualStyleBackColor = true;
             // 
-            // patronymic_tb
-            // 
-            this.patronymic_tb.BackColor = System.Drawing.SystemColors.ButtonHighlight;
-            this.patronymic_tb.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.patronymic_tb.Location = new System.Drawing.Point(123, 51);
-            this.patronymic_tb.Name = "patronymic_tb";
-            this.patronymic_tb.Size = new System.Drawing.Size(316, 20);
-            this.patronymic_tb.TabIndex = 11;
-            // 
-            // name_tb
-            // 
-            this.name_tb.BackColor = System.Drawing.SystemColors.ButtonHighlight;
-            this.name_tb.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.name_tb.Location = new System.Drawing.Point(123, 27);
-            this.name_tb.Name = "name_tb";
-            this.name_tb.Size = new System.Drawing.Size(316, 20);
-            this.name_tb.TabIndex = 11;
-            // 
-            // label2
-            // 
-            this.label2.Anchor = System.Windows.Forms.AnchorStyles.Left;
-            this.label2.AutoSize = true;
-            this.label2.Location = new System.Drawing.Point(3, 7);
-            this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(89, 13);
-            this.label2.TabIndex = 1;
-            this.label2.Text = "Дата рождения:";
-            // 
-            // birthday_dtp
-            // 
-            this.birthday_dtp.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.birthday_dtp.Location = new System.Drawing.Point(123, 3);
-            this.birthday_dtp.Name = "birthday_dtp";
-            this.birthday_dtp.Size = new System.Drawing.Size(316, 20);
-            this.birthday_dtp.TabIndex = 12;
-            this.birthday_dtp.Value = new System.DateTime(2000, 1, 1, 10, 4, 0, 0);
-            // 
-            // tableLayoutPanel3
-            // 
-            this.tableLayoutPanel3.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.tableLayoutPanel3.ColumnCount = 2;
-            this.tableLayoutPanel3.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 120F));
-            this.tableLayoutPanel3.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
-            this.tableLayoutPanel3.Controls.Add(this.label2, 0, 0);
-            this.tableLayoutPanel3.Controls.Add(this.birthday_dtp, 1, 0);
-            this.tableLayoutPanel3.Location = new System.Drawing.Point(6, 118);
-            this.tableLayoutPanel3.Name = "tableLayoutPanel3";
-            this.tableLayoutPanel3.RowCount = 1;
-            this.tableLayoutPanel3.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 25.00104F));
-            this.tableLayoutPanel3.Size = new System.Drawing.Size(442, 27);
-            this.tableLayoutPanel3.TabIndex = 13;
-            // 
             // AuthorsAdd
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(452, 215);
             this.Controls.Add(this.panel1);
+            this.MinimumSize = new System.Drawing.Size(468, 253);
             this.Name = "AuthorsAdd";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Authors";
             this.panel1.ResumeLayout(false);
+            this.tableLayoutPanel3.ResumeLayout(false);
+            this.tableLayoutPanel3.PerformLayout();
             this.tableLayoutPanel1.ResumeLayout(false);
             this.tableLayoutPanel1.PerformLayout();
             this.tableLayoutPanel2.ResumeLayout(false);
             this.tableLayoutPanel2.PerformLayout();
-            this.tableLayoutPanel3.ResumeLayout(false);
-            this.tableLayoutPanel3.PerformLayout();
             this.ResumeLayout(false);
 
         }

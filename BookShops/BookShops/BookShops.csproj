@@ -87,6 +87,12 @@
     <Compile Include="Authorization.Designer.cs">
       <DependentUpon>Authorization.cs</DependentUpon>
     </Compile>
+    <Compile Include="PublishesAdd.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="PublishesAdd.Designer.cs">
+      <DependentUpon>PublishesAdd.cs</DependentUpon>
+    </Compile>
     <Compile Include="ChartForm.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -184,6 +190,9 @@
     </Compile>
     <EmbeddedResource Include="Authorization.resx">
       <DependentUpon>Authorization.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PublishesAdd.resx">
+      <DependentUpon>PublishesAdd.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="BooksAdd.resx">
       <DependentUpon>BooksAdd.cs</DependentUpon>

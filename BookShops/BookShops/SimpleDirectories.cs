@@ -316,5 +316,34 @@ namespace BookShops
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Information);
         }
+
+        private void button14_Click(object sender, EventArgs e)
+        {
+            using (var PublishAdd = new PublishesAdd(conn))
+            {
+                if (PublishAdd.ShowDialog() != DialogResult.OK)
+                    return;
+            }
+            loadDirectories();
+            MessageBox.Show("Издательство добавлено!", "Успешно",
+                MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
+
+        private void button15_Click(object sender, EventArgs e)
+        {
+            if (directory_dgv.SelectedRows.Count == 0) return;
+            int selected_publish_id = (int)directory_dgv.SelectedRows[0].Cells[0].Value;
+
+            using (var PublishChange = new PublishesAdd(conn, selected_publish_id))
+            {
+                if (PublishChange.ShowDialog() != DialogResult.OK)
+                    return;
+            }
+            loadDirectories();
+            MessageBox.Show("Данные издательства изменены!",
+                    "Успешно",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information);
+        }
     }
 }

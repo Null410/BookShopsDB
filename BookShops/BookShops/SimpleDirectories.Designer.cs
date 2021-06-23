@@ -460,26 +460,28 @@
             // 
             // button14
             // 
-            this.button14.Location = new System.Drawing.Point(3, 4);
+            this.button14.Location = new System.Drawing.Point(3, 3);
             this.button14.Name = "button14";
             this.button14.Size = new System.Drawing.Size(75, 23);
             this.button14.TabIndex = 35;
             this.button14.Text = "Добавить";
             this.button14.UseVisualStyleBackColor = true;
+            this.button14.Click += new System.EventHandler(this.button14_Click);
             // 
             // button15
             // 
-            this.button15.Location = new System.Drawing.Point(89, 4);
+            this.button15.Location = new System.Drawing.Point(89, 3);
             this.button15.Name = "button15";
             this.button15.Size = new System.Drawing.Size(75, 23);
             this.button15.TabIndex = 33;
             this.button15.Text = "Изменить";
             this.button15.UseVisualStyleBackColor = true;
+            this.button15.Click += new System.EventHandler(this.button15_Click);
             // 
             // button16
             // 
             this.button16.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.button16.Location = new System.Drawing.Point(478, 4);
+            this.button16.Location = new System.Drawing.Point(478, 3);
             this.button16.Name = "button16";
             this.button16.Size = new System.Drawing.Size(75, 23);
             this.button16.TabIndex = 34;
