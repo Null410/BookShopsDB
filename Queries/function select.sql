@@ -26,7 +26,7 @@ END
 $$ LANGUAGE plpgsql;
 --два – по датам); 
 --2.1--авторы с годом рождения >= указанного
-CREATE OR REPLACE FUNCTION authors_year_birthday(year_ smallint)
+CREATE OR REPLACE FUNCTION authors_year_birthday(year_ integer)
 RETURNS TABLE ("Идентификатор" integer,
 			   "ФИО" TEXT,
 			   "Страна" TEXT,
@@ -34,8 +34,8 @@ RETURNS TABLE ("Идентификатор" integer,
 BEGIN
     RETURN QUERY 
 		SELECT a.id,
-		CONCAT(surname,' ', LEFT(name, 1), '.', LEFT(patronymic, 1), '.')
-		country, birthday FROM authors a 
+		CONCAT(surname,' ', LEFT(name, 1), '.', LEFT(patronymic, 1), '.'),
+		country, birthday::date FROM authors a 
 		INNER JOIN countries c ON c.id = a.country_id
 		WHERE date_part('year', birthday) >= year_;
 END
@@ -46,14 +46,14 @@ CREATE OR REPLACE FUNCTION shop_books_between(start_ date, end_ date)
 RETURNS TABLE ("Идентификатор" integer,
 			   "Магазин" integer,
 			   "Книга издательства" TEXT,
-			   "Цена" integer,
+			   "Цена" numeric,
 			   "Количество" integer,
 			   "Дата поступления" date) AS $$
 BEGIN
     RETURN QUERY 
 		SELECT sb.id, shop_id, 
 		CONCAT(b.name,', ', p.name, ' - ', pb.year_publish, ' г.'),
-		price, count, date_come
+		price, count, date_come::date
 		FROM shop_books sb 
 		INNER JOIN publish_books pb ON pb.id = sb.publish_book_id
 		INNER JOIN books b ON b.id = pb.book_id
@@ -118,10 +118,10 @@ END
 $$ LANGUAGE plpgsql;
 --без использования индекса); 
 --открыто магазинов в указанный год по районам
-CREATE OR REPLACE FUNCTION shops_count_year_open(year_open_ smallint )
+CREATE OR REPLACE FUNCTION shops_count_year_open(year_open_ integer )
 RETURNS TABLE ("Идентификатор" integer,
 			   "Район" TEXT,
-			   "Открыто магазинов" integer) AS $$
+			   "Открыто магазинов" bigint) AS $$
 BEGIN
     RETURN QUERY 
 		SELECT d.id, district, COUNT(*) FROM shops 
@@ -153,7 +153,7 @@ $$ LANGUAGE plpgsql;
 --самый ранний год открытия магазинов в каждом районе 
 --(с указанным типом собственности и >= года открытия)
 CREATE OR REPLACE FUNCTION min_year_open_shops_districts
-	(type_id_ integer, year_open_ smallint)
+	(type_id_ integer, year_open_ integer)
 RETURNS TABLE ("Идентификатор" integer,
 			   "Район" TEXT,
 			   "Минимальный год открытия" smallint) AS $$
