@@ -20,6 +20,13 @@ GRANT USAGE ON SEQUENCE serial_publish_books TO librarian;
 GRANT INSERT, UPDATE, DELETE ON books TO librarian;
 GRANT USAGE ON SEQUENCE serial_books TO librarian;
 
+REVOKE ALL PRIVILEGES ON shops FROM seller, librarian;  
+REVOKE ALL PRIVILEGES ON used_districts, shop_books_view,
+	shops_without_workers, district_shops_all_and_types_count,
+	publishes_from_shops_cities
+FROM seller, librarian;
+--shops_workers - удалено
+
 ALTER TABLE workers ENABLE ROW LEVEL SECURITY;
 CREATE POLICY workers_policy ON workers
 FOR SELECT

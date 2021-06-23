@@ -15,10 +15,15 @@ namespace BookShops
     public partial class Queries : Form
     {
         NpgsqlConnection conn = null;
+        int queriesCount = 14;
         public Queries(NpgsqlConnection conn, string fileName)
         {
             InitializeComponent();
             this.conn = conn;
+            if (MainForm.shop_id != 0)
+            {
+                queriesCount = 9;
+            } 
             loadViews(fileName);
         }
 
@@ -27,7 +32,7 @@ namespace BookShops
             try
             {
                 string[] lines = File.ReadAllLines(fileName, Encoding.UTF8);
-                for(int i = 0; i < lines.Length; i += 2)
+                for(int i = 0; i < Math.Min(lines.Length, queriesCount * 2); i += 2)
                 {
                     views_cb.Items.Add(new SelectItem(lines[i + 1],
                         lines[i]));

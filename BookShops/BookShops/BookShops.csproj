@@ -99,6 +99,12 @@
     <Compile Include="ChartForm.Designer.cs">
       <DependentUpon>ChartForm.cs</DependentUpon>
     </Compile>
+    <Compile Include="Functions.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Functions.Designer.cs">
+      <DependentUpon>Functions.cs</DependentUpon>
+    </Compile>
     <Compile Include="SFilterParams.cs" />
     <Compile Include="BFilterParams.cs" />
     <Compile Include="BooksAdd.cs">
@@ -206,6 +212,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="AuthorsAdd.resx">
       <DependentUpon>AuthorsAdd.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Functions.resx">
+      <DependentUpon>Functions.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Shops.resx">
       <DependentUpon>Shops.cs</DependentUpon>

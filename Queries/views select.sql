@@ -59,7 +59,6 @@ ORDER BY  d.district;
 
 ---итоговый запрос без условия; 
 --средняя стоимость книг издательства в магазинах 
---(для работников будут показаны данные только за их магазин)
 CREATE OR REPLACE VIEW avg_publish_books_price("Идентификатор", "Название", 
 											   "Издание", "Средняя стоимость") AS
 SELECT pb.id, 
@@ -78,6 +77,8 @@ SELECT date_part('year', sb.date_come),
 SUM(sb.count),
 SUM(ROUND(price * count/1000, 2))
 FROM shop_books sb
+WHERE current_user = 'admin' OR 
+shop_id = (SELECT shop_id FROM workers WHERE login = current_user)
 GROUP BY 1
 ORDER BY 1;
 
