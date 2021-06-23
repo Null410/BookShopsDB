@@ -66,6 +66,12 @@ namespace BookShops
                 case 4:
                     sql1 = $"SELECT id \"Идентификатор\", language \"Язык\" FROM languages;";
                     break;
+                case 5:
+                    sql1 = $"SELECT * FROM authors_view;";
+                    break;
+                case 6:
+                    sql1 = $"SELECT * FROM publishes_view;";
+                    break;
             }
 
             try
@@ -256,6 +262,30 @@ namespace BookShops
             int id = ((IndexItem)city_cb.SelectedItem).id;
             insertRecord("districts", "district, city_id", $"'{val}', {id}");
             district_tb.Text = String.Empty;
+        }
+
+        private void button12_Click(object sender, EventArgs e)
+        {
+            if (directory_dgv.SelectedRows.Count == 0) return;
+            var answer = MessageBox.Show("Продолжить удаление?",
+                "Удаление автора", 
+                MessageBoxButtons.YesNo, 
+                MessageBoxIcon.Question);
+            if (answer != DialogResult.Yes) return;
+            deleteRecord("authors",
+                (int)directory_dgv.SelectedRows[0].Cells[0].Value);
+        }
+
+        private void button16_Click(object sender, EventArgs e)
+        {
+            if (directory_dgv.SelectedRows.Count == 0) return;
+            var answer = MessageBox.Show("Продолжить удаление?",
+                "Удаление издательства",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question);
+            if (answer != DialogResult.Yes) return;
+            deleteRecord("publishes",
+                (int)directory_dgv.SelectedRows[0].Cells[0].Value);
         }
     }
 }
