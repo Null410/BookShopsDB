@@ -180,6 +180,10 @@ namespace BookShops
         private void button1_Click(object sender, EventArgs e)
         {
             //Удаление книги
+            var answer = MessageBox.Show("Продолжить удаление?",
+                "Удаление книг", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+            if (answer != DialogResult.Yes) return;
+
             int selectedCount = books_dgv.SelectedRows.Count;
             if (selectedCount == 0) return;
             NpgsqlTransaction trans = null;

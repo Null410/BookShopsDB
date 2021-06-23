@@ -29,19 +29,19 @@
         private void InitializeComponent()
         {
             this.panel1 = new System.Windows.Forms.Panel();
+            this.password_tlp = new System.Windows.Forms.TableLayoutPanel();
+            this.checkBox1 = new System.Windows.Forms.CheckBox();
+            this.label7 = new System.Windows.Forms.Label();
+            this.password_tb = new System.Windows.Forms.TextBox();
             this.tableLayoutPanel1 = new System.Windows.Forms.TableLayoutPanel();
             this.label1 = new System.Windows.Forms.Label();
-            this.label7 = new System.Windows.Forms.Label();
             this.role_cb = new System.Windows.Forms.ComboBox();
             this.label2 = new System.Windows.Forms.Label();
             this.login_tb = new System.Windows.Forms.TextBox();
-            this.password_tb = new System.Windows.Forms.TextBox();
             this.button5 = new System.Windows.Forms.Button();
-            this.password_tlp = new System.Windows.Forms.TableLayoutPanel();
-            this.checkBox1 = new System.Windows.Forms.CheckBox();
             this.panel1.SuspendLayout();
-            this.tableLayoutPanel1.SuspendLayout();
             this.password_tlp.SuspendLayout();
+            this.tableLayoutPanel1.SuspendLayout();
             this.SuspendLayout();
             // 
             // panel1
@@ -55,6 +55,54 @@
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(452, 136);
             this.panel1.TabIndex = 12;
+            // 
+            // password_tlp
+            // 
+            this.password_tlp.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.password_tlp.ColumnCount = 3;
+            this.password_tlp.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 120F));
+            this.password_tlp.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
+            this.password_tlp.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 25F));
+            this.password_tlp.Controls.Add(this.checkBox1, 2, 0);
+            this.password_tlp.Controls.Add(this.label7, 0, 0);
+            this.password_tlp.Controls.Add(this.password_tb, 1, 0);
+            this.password_tlp.Location = new System.Drawing.Point(7, 69);
+            this.password_tlp.Name = "password_tlp";
+            this.password_tlp.RowCount = 1;
+            this.password_tlp.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 25.00104F));
+            this.password_tlp.Size = new System.Drawing.Size(442, 27);
+            this.password_tlp.TabIndex = 11;
+            // 
+            // checkBox1
+            // 
+            this.checkBox1.Anchor = System.Windows.Forms.AnchorStyles.Left;
+            this.checkBox1.AutoSize = true;
+            this.checkBox1.Location = new System.Drawing.Point(420, 6);
+            this.checkBox1.Name = "checkBox1";
+            this.checkBox1.Size = new System.Drawing.Size(15, 14);
+            this.checkBox1.TabIndex = 14;
+            this.checkBox1.UseVisualStyleBackColor = true;
+            this.checkBox1.CheckedChanged += new System.EventHandler(this.checkBox1_CheckedChanged);
+            // 
+            // label7
+            // 
+            this.label7.Anchor = System.Windows.Forms.AnchorStyles.Left;
+            this.label7.AutoSize = true;
+            this.label7.Location = new System.Drawing.Point(3, 7);
+            this.label7.Name = "label7";
+            this.label7.Size = new System.Drawing.Size(48, 13);
+            this.label7.TabIndex = 1;
+            this.label7.Text = "Пароль:";
+            // 
+            // password_tb
+            // 
+            this.password_tb.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
+            this.password_tb.Location = new System.Drawing.Point(123, 3);
+            this.password_tb.Name = "password_tb";
+            this.password_tb.PasswordChar = '*';
+            this.password_tb.Size = new System.Drawing.Size(291, 20);
+            this.password_tb.TabIndex = 3;
             // 
             // tableLayoutPanel1
             // 
@@ -86,16 +134,6 @@
             this.label1.TabIndex = 0;
             this.label1.Text = "Роль:";
             // 
-            // label7
-            // 
-            this.label7.Anchor = System.Windows.Forms.AnchorStyles.Left;
-            this.label7.AutoSize = true;
-            this.label7.Location = new System.Drawing.Point(3, 7);
-            this.label7.Name = "label7";
-            this.label7.Size = new System.Drawing.Size(48, 13);
-            this.label7.TabIndex = 1;
-            this.label7.Text = "Пароль:";
-            // 
             // role_cb
             // 
             this.role_cb.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
@@ -103,7 +141,7 @@
             this.role_cb.Location = new System.Drawing.Point(123, 3);
             this.role_cb.Name = "role_cb";
             this.role_cb.Size = new System.Drawing.Size(316, 21);
-            this.role_cb.TabIndex = 2;
+            this.role_cb.TabIndex = 1;
             this.role_cb.Tag = "";
             this.role_cb.SelectedIndexChanged += new System.EventHandler(this.publish_cb_SelectedIndexChanged_1);
             // 
@@ -123,16 +161,7 @@
             this.login_tb.Location = new System.Drawing.Point(123, 29);
             this.login_tb.Name = "login_tb";
             this.login_tb.Size = new System.Drawing.Size(316, 20);
-            this.login_tb.TabIndex = 5;
-            // 
-            // password_tb
-            // 
-            this.password_tb.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
-            this.password_tb.Location = new System.Drawing.Point(123, 3);
-            this.password_tb.Name = "password_tb";
-            this.password_tb.PasswordChar = '*';
-            this.password_tb.Size = new System.Drawing.Size(291, 20);
-            this.password_tb.TabIndex = 5;
+            this.login_tb.TabIndex = 2;
             // 
             // button5
             // 
@@ -140,38 +169,9 @@
             this.button5.Location = new System.Drawing.Point(370, 105);
             this.button5.Name = "button5";
             this.button5.Size = new System.Drawing.Size(75, 23);
-            this.button5.TabIndex = 10;
+            this.button5.TabIndex = 4;
             this.button5.Text = "Добавить";
             this.button5.UseVisualStyleBackColor = true;
-            // 
-            // password_tlp
-            // 
-            this.password_tlp.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.password_tlp.ColumnCount = 3;
-            this.password_tlp.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 120F));
-            this.password_tlp.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
-            this.password_tlp.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 25F));
-            this.password_tlp.Controls.Add(this.checkBox1, 2, 0);
-            this.password_tlp.Controls.Add(this.label7, 0, 0);
-            this.password_tlp.Controls.Add(this.password_tb, 1, 0);
-            this.password_tlp.Location = new System.Drawing.Point(7, 69);
-            this.password_tlp.Name = "password_tlp";
-            this.password_tlp.RowCount = 1;
-            this.password_tlp.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 25.00104F));
-            this.password_tlp.Size = new System.Drawing.Size(442, 27);
-            this.password_tlp.TabIndex = 11;
-            // 
-            // checkBox1
-            // 
-            this.checkBox1.Anchor = System.Windows.Forms.AnchorStyles.Left;
-            this.checkBox1.AutoSize = true;
-            this.checkBox1.Location = new System.Drawing.Point(420, 6);
-            this.checkBox1.Name = "checkBox1";
-            this.checkBox1.Size = new System.Drawing.Size(15, 14);
-            this.checkBox1.TabIndex = 14;
-            this.checkBox1.UseVisualStyleBackColor = true;
-            this.checkBox1.CheckedChanged += new System.EventHandler(this.checkBox1_CheckedChanged);
             // 
             // WorkersAdd
             // 
@@ -184,10 +184,10 @@
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Workers";
             this.panel1.ResumeLayout(false);
-            this.tableLayoutPanel1.ResumeLayout(false);
-            this.tableLayoutPanel1.PerformLayout();
             this.password_tlp.ResumeLayout(false);
             this.password_tlp.PerformLayout();
+            this.tableLayoutPanel1.ResumeLayout(false);
+            this.tableLayoutPanel1.PerformLayout();
             this.ResumeLayout(false);
 
         }

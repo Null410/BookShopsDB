@@ -142,9 +142,14 @@ namespace BookShops
 
         private void button1_Click(object sender, EventArgs e)
         {
-            //Удаление книги
+            //Удаление магазина
             int selectedCount = shops_dgv.SelectedRows.Count;
             if (selectedCount == 0) return;
+
+            var answer = MessageBox.Show("Продолжить удаление?",
+                "Удаление магазинов", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+            if (answer != DialogResult.Yes) return;
+
             NpgsqlTransaction trans = null;
             try
             {

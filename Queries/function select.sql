@@ -66,7 +66,7 @@ $$ LANGUAGE plpgsql;
 ---итоговые запросы с условием на данные 
 --(по значению, 
 --число работников (выбранной роли) по магазинам
-CREATE OR REPLACE FUNCTION mask_author_books_count(role_id_ integer)
+CREATE OR REPLACE FUNCTION shops_workers_role_count(role_id_ integer)
 RETURNS TABLE ("Идентификатор" integer,
 			   "Номер магазина" TEXT,
 			   "Число выбранных работников" integer) AS $$

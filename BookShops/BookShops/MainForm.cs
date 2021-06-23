@@ -172,6 +172,24 @@ namespace BookShops
         {
             new Queries(conn, viewsFile).ShowDialog();
         }
+
+        private void справочникиToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            MainPanel.Controls.Clear();
+            var directories = new SimpleDirectories(conn);
+            directories.Dock = DockStyle.Fill;
+            MainPanel.Controls.Add(directories);
+            directoriesToolStripMenuItem.Enabled = false;
+            mainToolStripMenuItem.Enabled = true;
+
+        }
+
+        private void mainToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            MainPanel.Controls.Clear();
+            directoriesToolStripMenuItem.Enabled = true;
+            MainPanel.Controls.Add(user);
+        }
     }
 
     struct IndexItem
