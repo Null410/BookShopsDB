@@ -102,6 +102,7 @@ namespace BookShops
                             MessageBoxButtons.OK,
                             MessageBoxIcon.Error);
                 conn.Close();
+                DialogResult = DialogResult.Abort;
                 Close();
             }
         }
@@ -188,6 +189,7 @@ namespace BookShops
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Error);
                 conn.Close();
+                DialogResult = DialogResult.Abort;
                 Close();
             }
 

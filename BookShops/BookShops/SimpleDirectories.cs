@@ -299,5 +299,22 @@ namespace BookShops
             MessageBox.Show("Автор добавлен!", "Успешно",
                 MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
+
+        private void button13_Click(object sender, EventArgs e)
+        {
+            if (directory_dgv.SelectedRows.Count == 0) return;
+            int selected_author_id = (int)directory_dgv.SelectedRows[0].Cells[0].Value;
+
+            using (var AuthorChange = new AuthorsAdd(conn, selected_author_id))
+            {
+                if (AuthorChange.ShowDialog() != DialogResult.OK)
+                    return;
+            }
+            loadDirectories();
+            MessageBox.Show("Данные автора изменены!",
+                    "Успешно",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information);
+        }
     }
 }

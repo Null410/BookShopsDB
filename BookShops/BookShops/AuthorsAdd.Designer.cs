@@ -45,7 +45,6 @@
             this.name_tb = new System.Windows.Forms.TextBox();
             this.label2 = new System.Windows.Forms.Label();
             this.birthday_dtp = new System.Windows.Forms.DateTimePicker();
-            this.checkBox1 = new System.Windows.Forms.CheckBox();
             this.tableLayoutPanel3 = new System.Windows.Forms.TableLayoutPanel();
             this.panel1.SuspendLayout();
             this.tableLayoutPanel1.SuspendLayout();
@@ -172,7 +171,6 @@
             // 
             // death_dtp
             // 
-            this.death_dtp.Dock = System.Windows.Forms.DockStyle.Fill;
             this.death_dtp.Enabled = false;
             this.death_dtp.Location = new System.Drawing.Point(123, 3);
             this.death_dtp.Name = "death_dtp";
@@ -191,8 +189,8 @@
             // 
             // checkBox4
             // 
-            this.checkBox4.Anchor = System.Windows.Forms.AnchorStyles.Left;
             this.checkBox4.AutoSize = true;
+            this.checkBox4.Dock = System.Windows.Forms.DockStyle.Fill;
             this.checkBox4.Location = new System.Drawing.Point(420, 7);
             this.checkBox4.Name = "checkBox4";
             this.checkBox4.Size = new System.Drawing.Size(15, 14);
@@ -243,30 +241,17 @@
             this.birthday_dtp.Dock = System.Windows.Forms.DockStyle.Fill;
             this.birthday_dtp.Location = new System.Drawing.Point(123, 3);
             this.birthday_dtp.Name = "birthday_dtp";
-            this.birthday_dtp.Size = new System.Drawing.Size(291, 20);
+            this.birthday_dtp.Size = new System.Drawing.Size(316, 20);
             this.birthday_dtp.TabIndex = 12;
             this.birthday_dtp.Value = new System.DateTime(2000, 1, 1, 10, 4, 0, 0);
-            // 
-            // checkBox1
-            // 
-            this.checkBox1.Anchor = System.Windows.Forms.AnchorStyles.Left;
-            this.checkBox1.AutoSize = true;
-            this.checkBox1.Location = new System.Drawing.Point(420, 6);
-            this.checkBox1.Name = "checkBox1";
-            this.checkBox1.Size = new System.Drawing.Size(15, 14);
-            this.checkBox1.TabIndex = 14;
-            this.checkBox1.UseVisualStyleBackColor = true;
-            this.checkBox1.CheckedChanged += new System.EventHandler(this.checkBox1_CheckedChanged);
             // 
             // tableLayoutPanel3
             // 
             this.tableLayoutPanel3.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.tableLayoutPanel3.ColumnCount = 3;
+            this.tableLayoutPanel3.ColumnCount = 2;
             this.tableLayoutPanel3.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 120F));
             this.tableLayoutPanel3.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
-            this.tableLayoutPanel3.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 25F));
-            this.tableLayoutPanel3.Controls.Add(this.checkBox1, 2, 0);
             this.tableLayoutPanel3.Controls.Add(this.label2, 0, 0);
             this.tableLayoutPanel3.Controls.Add(this.birthday_dtp, 1, 0);
             this.tableLayoutPanel3.Location = new System.Drawing.Point(6, 118);
@@ -315,7 +300,6 @@
         private System.Windows.Forms.TextBox patronymic_tb;
         private System.Windows.Forms.TextBox name_tb;
         private System.Windows.Forms.Label label2;
-        private System.Windows.Forms.CheckBox checkBox1;
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanel3;
     }
 }

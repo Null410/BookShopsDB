@@ -433,6 +433,7 @@
             this.button13.TabIndex = 31;
             this.button13.Text = "Изменить";
             this.button13.UseVisualStyleBackColor = true;
+            this.button13.Click += new System.EventHandler(this.button13_Click);
             // 
             // button12
             // 
