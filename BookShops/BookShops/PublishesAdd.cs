@@ -108,7 +108,8 @@ namespace BookShops
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.Message);
+                MessageBox.Show(ex.Message, "Ошибка", 
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
                 conn.Close();
             }
         }

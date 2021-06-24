@@ -8,7 +8,6 @@ INNER JOIN roles r ON role_id = r.id;
 --)*/
 --1--
 --Книги магазинов
---(для работника конкретно по его магазину)
 CREATE OR REPLACE VIEW shop_books_view ("Идентификатор", "Магазин",
 			"Название книги", "Издательство", "Год издания") AS
 SELECT pb.id, s.shop_number, b.name, p.name, pb.year_publish

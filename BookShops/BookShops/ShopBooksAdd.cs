@@ -68,16 +68,6 @@ namespace BookShops
             try
             {
                 conn.Open();
-                //основная информация
-                /*string sql = "SELECT pb.id, b.name " +
-                    " FROM publish_books pb" +
-                    " JOIN books b ON b.id = pb.book_id;";
-                string sql = "SELECT DISTINCT(pb.id), b.name " +
-                    " FROM publish_books pb" +
-                    " JOIN books b ON b.id = pb.book_id " +
-                    " WHERE pb.id NOT IN " +
-                    " (SELECT DISTINCT(publish_book_id) FROM shop_books)" +
-                    " ORDER BY 2; ";//изменить*/
                 string sql = "SELECT DISTINCT(b.id), b.name" +
                     " FROM publish_books pb" +
                     " JOIN books b ON b.id = pb.book_id" +
@@ -110,7 +100,6 @@ namespace BookShops
         private void loadPublishes()
         {
             if (book_id == 0) return;
-
             publish_book_cb.Items.Clear();
             try
             {
